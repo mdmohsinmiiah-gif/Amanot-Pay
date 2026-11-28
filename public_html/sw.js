@@ -1,7 +1,7 @@
 // আমানত পে: অফলাইনে অ্যাপের খোলস দেখানোর জন্য সার্ভিস ওয়ার্কার।
 // পেমেন্ট বা API কল কখনো ক্যাশ হয় না, সবসময় সরাসরি সার্ভারে যায়।
 const CACHE = 'amanatpay-shell-v2';
-const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

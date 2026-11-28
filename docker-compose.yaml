@@ -1,0 +1,53 @@
+name: amanatpay
+# আমানত পে: অ্যাপ + MariaDB + স্বয়ংক্রিয় নিষ্পত্তির ক্রন
+# চালু হওয়ার সময় app কন্টেইনার GitHub থেকে সর্বশেষ কোড নামিয়ে নেয়।
+# আপডেট: GitHub-এ push করে প্রজেক্ট রিস্টার্ট দিন।
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: amanatpay
+      MARIADB_USER: amanatpay
+      MARIADB_PASSWORD: ${DB_PASS}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  app:
+    image: php:8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8088}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: amanatpay
+      DB_USER: amanatpay
+      DB_PASS: ${DB_PASS}
+      ADMIN_PHONE: ${ADMIN_PHONE}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
+      DEMO_MODE: "1"
+      FORCE_HTTPS: "${FORCE_HTTPS:-0}"
+      CODE_URL: "${CODE_URL:-https://codeload.github.com/mdmohsinmiiah-gif/amanatpay/tar.gz/refs/heads/main}"
+    command: ["sh", "-c", "rm -rf /opt/app && mkdir -p /opt/app && curl -fsSL \"$${CODE_URL}\" | tar xz --strip-components=1 -C /opt/app && sh /opt/app/deploy/start.sh"]
+    volumes:
+      - uploads:/var/www/html/api/uploads
+  cron:
+    image: alpine:3.20
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
+    command: ["sh", "-c", "while true; do sleep 600; wget -q -O /dev/null \"http://app/api/cron?key=$${WEBHOOK_SECRET}\" || true; done"]
+volumes:
+  dbdata:
+  uploads:
