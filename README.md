@@ -8,7 +8,7 @@
 
 অ্যাপটা VPS-এ Docker দিয়ে চলে: `app` (PHP + Apache), `db` (MariaDB/MySQL), আর `cron` (প্রতি ১০ মিনিটে স্বয়ংক্রিয় নিষ্পত্তি)। চালু হওয়ার সময় `app` এই GitHub রিপো থেকে সর্বশেষ কোড নিজে নামিয়ে নেয়।
 
-- **প্রথমবার:** hPanel › VPS › Docker Manager-এ `docker-compose.yaml` দিয়ে `amanatpay` নামে প্রজেক্ট বানান। পরিবেশ ভেরিয়েবল দিন: `DB_PASS`, `DB_ROOT_PASS`, `ADMIN_PHONE`, `ADMIN_PASSWORD`, `WEBHOOK_SECRET`, `APP_PORT` (এখন `8088`)।
+- **প্রথমবার:** hPanel › VPS › Docker Manager-এ `docker-compose.yaml` দিয়ে `amanatpay` নামে প্রজেক্ট বানান। পরিবেশ ভেরিয়েবল দিন: `DB_PASS`, `DB_ROOT_PASS`, `ADMIN_PHONE`, `ADMIN_PASSWORD`, `WEBHOOK_SECRET`, `APP_PORT` (এখন `18088`; সার্ভারের ৮০ আর ৮০৮৮ পোর্টে অন্য সেবা চলছে)।
 - **আপডেট:** কোড বদলে GitHub-এ push করুন, তারপর Docker Manager থেকে `amanatpay` প্রজেক্ট Restart দিন। ডাটাবেস আর আপলোড করা ফাইল আলাদা ভলিউমে থাকে, রিস্টার্টে মোছে না।
 - **ডোমেইন ও SSL:** ডোমেইন পাওয়ার পর একটা রিভার্স প্রক্সি (যেমন Caddy) যোগ করে ৮০/৪৪৩ পোর্টে স্বয়ংক্রিয় SSL দেওয়া হবে, আর `FORCE_HTTPS=1` করা হবে।
 - **ব্যাকআপ:** কোড থাকে GitHub-এ। ডাটাবেসের জন্য hPanel-এর VPS ব্যাকআপ চালু রাখুন।
