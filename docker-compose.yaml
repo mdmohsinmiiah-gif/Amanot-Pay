@@ -36,7 +36,7 @@ services:
       WEBHOOK_SECRET: ${WEBHOOK_SECRET}
       DEMO_MODE: "1"
       FORCE_HTTPS: "${FORCE_HTTPS:-0}"
-      CODE_URL: "${CODE_URL:-https://codeload.github.com/mdmohsinmiiah-gif/amanatpay/tar.gz/refs/heads/main}"
+      CODE_URL: "${CODE_URL:-https://codeload.github.com/mdmohsinmiiah-gif/Amanot-Pay/tar.gz/refs/heads/main}"
     command: ["sh", "-c", "rm -rf /opt/app && mkdir -p /opt/app && curl -fsSL \"$${CODE_URL}\" | tar xz --strip-components=1 -C /opt/app && sh /opt/app/deploy/start.sh"]
     volumes:
       - uploads:/var/www/html/api/uploads
