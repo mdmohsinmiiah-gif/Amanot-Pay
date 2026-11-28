@@ -1,0 +1,8 @@
+# আমানত পে: বাইরের ঠিকানা থেকে অ্যাপ সাড়া দিচ্ছে কি না দেখার ছোট পরীক্ষা।
+# Docker Manager-এ চালিয়ে লগ দেখুন, তারপর প্রজেক্টটা মুছে দিন।
+services:
+  check:
+    image: alpine:3.20
+    environment:
+      TARGET: "${TARGET:-http://187.124.140.120:18088}"
+    command: ["sh", "-c", "echo CONFIG; wget -q -O - $${TARGET}/api/config; echo; echo HOME; wget -q -O /tmp/i $${TARGET}/ && wc -c < /tmp/i; echo SECRET; wget -q -O /tmp/s $${TARGET}/api/config.php && echo EXPOSED || echo PROTECTED; echo DONE"]
