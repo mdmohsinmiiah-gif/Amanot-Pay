@@ -1,0 +1,7 @@
+# গোপন তথ্য: কখনো GitHub-এ তুলবেন না
+public_html/api/config.php
+# ব্যবহারকারীদের আপলোড করা NID ও ভিডিও
+public_html/api/uploads/*
+!public_html/api/uploads/.htaccess
+!public_html/api/uploads/.gitkeep
+.DS_Store

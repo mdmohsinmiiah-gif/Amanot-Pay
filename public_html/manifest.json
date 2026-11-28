@@ -1,0 +1,19 @@
+{
+  "name": "আমানত পে",
+  "short_name": "আমানত পে",
+  "description": "অনলাইনে কেনাবেচায় ক্রেতা ও বিক্রেতা দুজনের নিরাপত্তা। পণ্য হাতে পেয়ে সন্তুষ্ট হলে তবেই বিক্রেতা টাকা পান।",
+  "id": "/",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "bn",
+  "background_color": "#00463c",
+  "theme_color": "#00463c",
+  "categories": ["finance", "shopping"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

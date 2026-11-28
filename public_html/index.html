@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00463c">
+<meta name="description" content="আমানত পে: অনলাইনে কেনাবেচায় ক্রেতা ও বিক্রেতা দুজনের নিরাপত্তা। পণ্য হাতে পেয়ে সন্তুষ্ট হলে তবেই বিক্রেতা টাকা পান।">
+<title>আমানত পে</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a money app that must feel as trustworthy as a bank, calm and exact
+   IDEA a sealed amanat envelope travelling five stations: paid, held, shipped, received, settled
+   PICTURE the escrow card on each home screen: amount held, station track, 24-hour release ring
+   COLOUR deep green #00463c field, white surface, lime-white #e6f5c8, coral #ff6f59 only for disputes
+   TYPE Anek Bangla 800 display + Noto Sans Bengali text
+   LAYOUT phone: app bar, green hero, content, bottom nav; laptop: the app column on green with a how-it-works rail */
+:root{color-scheme:light dark;--field:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#00463c,#03211c);--surf:light-dark(#ffffff,#0b1a17);--ink:light-dark(#0f1f1b,#e8f1ed);--mut:light-dark(#566661,#9db1a9);--line:light-dark(#dde6e2,#1d332e);--soft:light-dark(#f1f6f3,#11241f);--warnbg:light-dark(#fff6f4,#2a1511)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{display:grid;grid-template-columns:minmax(0,480px);justify-content:center;gap:40px;min-height:100%}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,340px) minmax(0,480px);padding:32px 24px}.app{border-radius:28px;min-height:calc(100vh - 64px)!important;box-shadow:0 30px 60px -30px #0008}}
+.rail{display:none;color:#e9f4ee;align-self:start;position:sticky;top:32px}
+@media(min-width:980px){.rail{display:block}}
+.rail h1{font:800 44px/1.05 "Anek Bangla",sans-serif;margin:8px 0 12px;letter-spacing:-.02em}
+.rail p{color:#bcd6cc;margin:0 0 20px}
+.rail ol{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.rail li{display:grid;grid-template-columns:36px 1fr;gap:12px}
+.rail li b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--field);font:700 16px "Anek Bangla"}
+.rail small{display:block;color:#a9c7bb;font-size:14px}
+.app{background:var(--surf);min-height:100%;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--field);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;align-items:center;gap:10px}
+header .nm{font:800 22px/1 "Anek Bangla"}
+header .tag{margin-inline-start:auto;font-size:13px;background:#ffffff1f;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.bell{position:relative;border:0;background:#ffffff1f;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.bell svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
+.bell i{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#2a0b05;font:600 12px/18px "Noto Sans Bengali";font-style:normal;padding:0 4px}
+main{flex:1;padding:0 16px 24px}
+.hero{background:var(--field);color:#fff;margin:0 -16px;padding:4px 18px 22px;border-radius:0 0 26px 26px}
+.held{font-size:14px;color:#cfe5dc}
+.big{font:800 clamp(34px,9vw,44px)/1.05 "Anek Bangla";letter-spacing:-.02em;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.kp div{background:#ffffff14;border-radius:14px;padding:10px 12px}.kp b{display:block;font:700 19px "Anek Bangla";white-space:nowrap}.kp span{font-size:13px;color:#cfe5dc}
+.card{background:#ffffff12;border:1px solid #ffffff26;border-radius:18px;padding:14px;margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.card .t{font-weight:600}.card .s{font-size:14px;color:#cfe5dc}
+.ring text{font:700 15px "Anek Bangla";fill:#fff}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px;position:relative}
+.track::before{content:"";position:absolute;top:13px;left:10%;right:10%;height:3px;background:#ffffff33}
+.st{display:grid;justify-items:center;gap:6px;text-align:center;font-size:13px;color:#cfe5dc;position:relative}
+.st i{width:28px;height:28px;border-radius:50%;background:#2b6b60;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;border:3px solid var(--field)}
+.st.on i{background:var(--lime);color:var(--field)}.st.on{color:#fff}
+.st.now i{background:#fff;color:var(--field);box-shadow:0 0 0 4px #e6f5c855}
+.light .track::before{background:var(--line)}.light .st{color:var(--mut)}.light .st i{background:var(--soft);color:var(--mut);border-color:var(--surf)}.light .st.on{color:var(--ink)}.light .st.on i{background:var(--field);color:#fff}.light .st.now i{background:var(--lime);color:var(--field);box-shadow:0 0 0 4px #00463c22}
+h2{font:700 20px/1.2 "Anek Bangla";margin:22px 0 10px}
+h3{font:700 17px/1.3 "Anek Bangla";margin:18px 0 6px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start}
+.row:hover{background:var(--soft)}
+.row .p{font-weight:600;white-space:nowrap;text-align:end}
+.row .m{font-size:14px;color:var(--mut)}
+.pill{justify-self:end;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.pill.held,.pill.shipped{background:#e6f5c8;color:#00463c}.pill.delivered{background:#00463c;color:#fff}.pill.disputed,.pill.refunded{background:#ffe1dc;color:#9a2a17}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.filters button{flex:none;border:1.5px solid var(--line);background:var(--surf);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surf)}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #00845c66;outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.chk input{width:20px;height:20px;flex:none;margin-top:3px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--field);color:#fff;font-weight:600;cursor:pointer;margin-top:10px;padding:10px 14px;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.alt{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.btn.warn{background:var(--coral);color:#2a0b05}
+.btn.lime{background:var(--lime);color:var(--field)}
+.role{font-size:12px;font-weight:600;color:var(--mut);margin:16px 0 -4px}
+.sum{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.sum div b{white-space:nowrap;text-align:end}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:600}
+.link{display:flex;gap:8px;align-items:center;background:var(--lime);color:var(--field);padding:10px 12px;border-radius:12px;margin-top:12px;font-weight:600}
+.link code{flex:1;overflow-wrap:anywhere;font-size:14px}
+.link button{border:0;background:var(--field);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.chip{background:var(--soft);border-radius:14px;padding:10px}.chip b{display:block;font:700 19px "Anek Bangla";white-space:nowrap}.chip span{font-size:13px;color:var(--mut)}
+.ev{border:1.5px solid #ffb7a9;background:var(--warnbg);border-radius:14px;padding:12px;margin-top:10px}
+.ev .m,.muted{font-size:14px;color:var(--mut)}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.menu{display:grid;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.menu button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:0;border-bottom:1px solid var(--line);background:var(--surf);cursor:pointer;text-align:start}
+.menu button:last-child{border-bottom:0}.menu button span{color:var(--mut);font-size:14px;white-space:nowrap}
+.gw{display:grid;gap:8px;margin-top:8px}
+.gw label{display:flex;gap:10px;align-items:center;margin:0;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer}
+.gw input{width:20px;height:20px;flex:none}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button,.methods button{min-height:48px;border:1.5px solid var(--line);background:var(--surf);border-radius:12px;cursor:pointer;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true],.methods button[aria-pressed=true]{border-color:var(--field);background:var(--lime);color:var(--field)}
+.methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+pre{background:#0b1a17;color:#d9efe5;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;overflow-x:auto;margin:8px 0 0}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+details{border-bottom:1px solid var(--line);padding:10px 2px}summary{cursor:pointer;font-weight:600;min-height:28px}
+.alert{display:grid;grid-template-columns:10px 1fr;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.alert i{width:10px;height:10px;border-radius:50%;background:var(--line);margin-top:8px}.alert.new i{background:var(--coral)}
+.alert small{color:var(--mut);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:28px 8px}
+nav{position:sticky;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surf);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;background:none;min-height:52px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--mut);cursor:pointer;border-radius:12px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button[aria-current=true]{color:#00463c;background:var(--lime)}
+.dim{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.dim.open{display:flex}
+.sheet{background:var(--surf);width:min(100%,480px);max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;padding:10px 16px calc(28px + env(safe-area-inset-bottom,0px));animation:up .25s ease-out}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.x{float:inline-end;border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);width:min(448px,calc(100% - 32px));top:calc(16px + env(safe-area-inset-top,0px));background:#0f1f1b;color:#fff;padding:12px 14px;border-radius:14px;z-index:9;display:none;font-size:15px}
+.toast.show{display:block;animation:fade .2s ease-out}
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 20px 40px}
+.login .big{color:var(--ink)}
+.sample{font-size:13px;color:var(--mut);margin:14px 0 0}
+.prod{background:var(--soft);border-radius:18px;padding:16px;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.prod svg{width:72px;height:72px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sheet,.toast.show{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="rail">
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="14" width="44" height="32" rx="7" fill="#e6f5c8"/><path d="M6 20l22 14 22-14" fill="none" stroke="#00463c" stroke-width="3"/><circle cx="28" cy="34" r="7" fill="#ff6f59"/><path d="M25 34l2 2 4-4" stroke="#fff" stroke-width="2" fill="none"/></svg>
+    <h1>আমানত পে</h1>
+    <p>ক্রেতার টাকা থাকে লাইসেন্সধারী গেটওয়ের এসক্রোতে। পণ্য হাতে পেয়ে ক্রেতা সন্তুষ্ট হলে তবেই বিক্রেতা টাকা পান।</p>
+    <ol>
+      <li><b>১</b><div>বিক্রেতা লিংক বানান<small>পণ্য, দাম, রিটার্ন নীতি</small></div></li>
+      <li><b>২</b><div>ক্রেতা পেমেন্ট করেন<small>টাকা গেটওয়ের এসক্রোতে জমা থাকে</small></div></li>
+      <li><b>৩</b><div>কুরিয়ারে পাঠানো<small>ট্র্যাকিং নম্বর যুক্ত হয়</small></div></li>
+      <li><b>৪</b><div>কুরিয়ার জানায় "ডেলিভার্ড"<small>২৪ ঘণ্টার নিশ্চিতকরণ সময় শুরু</small></div></li>
+      <li><b>৫</b><div>নিষ্পত্তি<small>কমিশন কেটে বিক্রেতাকে, অথবা প্রমাণসহ অভিযোগে রিটার্ন</small></div></li>
+    </ol>
+  </aside>
+  <div class="app" id="app"><div class="login"><p class="muted">লোড হচ্ছে…</p></div></div>
+</div>
+<div class="dim" id="dim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const API='api/';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>Number(n).toLocaleString('bn-BD');
+const tk=n=>'৳'+bn(Math.round(n));
+const H=3600e3;
+const bnToEn=s=>String(s).replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
+let token=null;try{token=localStorage.getItem('ap-token')}catch(e){}
+const setToken=t=>{token=t;try{t?localStorage.setItem('ap-token',t):localStorage.removeItem('ap-token')}catch(e){}};
+let CFG={demo:false,feeRate:.025,feeMin:20,holdHours:24,gateway:''},U=null,ORD=[],NOTES=[],STATS=null;
+let view='home',filter='all',draft=null,payMethod='bKash',login={step:1,phone:'',role:'seller',existing:false,admin:false,demoCode:''};
+const fee=p=>Math.max(CFG.feeMin,Math.round(p*CFG.feeRate));
+
+async function api(path,opt={}){
+  const h={};if(token)h['X-Auth-Token']=token;
+  let body=opt.body;if(body&&!(body instanceof FormData)){h['Content-Type']='application/json';body=JSON.stringify(body)}
+  let r;try{r=await fetch(API+path,{method:opt.method||(body?'POST':'GET'),headers:h,body})}catch(e){throw new Error('ইন্টারনেট সংযোগ দেখুন')}
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&token){setToken(null);U=null;render()}
+  if(!r.ok)throw new Error(j.error||'সার্ভার ত্রুটি ('+r.status+')');return j}
+const post=(p,b)=>api(p,{method:'POST',body:b||{}});
+const toast=msg=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)};
+async function refresh(){if(!U)return;const [o,n]=await Promise.all([api('orders'),api('notes')]);ORD=o.orders;NOTES=n.notes;if(U.role==='admin')STATS=await api('admin/stats')}
+
+const LBL={created:'পেমেন্টের অপেক্ষায়',held:'টাকা আমানতে জমা',shipped:'কুরিয়ারে আছে',delivered:'নিশ্চিত করার অপেক্ষায়',released:'বিক্রেতাকে পরিশোধিত',disputed:'অভিযোগ পর্যালোচনায়',refunded:'ক্রেতাকে ফেরত'};
+const STEP={created:0,held:1,shipped:2,delivered:3,disputed:3,released:4,refunded:4};
+const STEPS=['পেমেন্ট','আমানতে','কুরিয়ারে','হাতে পেয়েছেন','নিষ্পত্তি'];
+const LIVE=['held','shipped','delivered','disputed'];
+const ROLE={seller:'বিক্রেতা',buyer:'ক্রেতা',admin:'অ্যাডমিন'};
+const left=o=>Math.max(0,(o.deliveredAt||0)+(o.holdMs||CFG.holdHours*H)-Date.now());
+const hrs=ms=>bn(Math.floor(ms/H))+' ঘ '+bn(Math.floor(ms%H/60000))+' মি';
+const ago=t=>{const h=Math.round((Date.now()-t)/H);return h<1?'এইমাত্র':h<24?bn(h)+' ঘণ্টা আগে':bn(Math.round(h/24))+' দিন আগে'};
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',new:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',orders:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',alerts:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>'};
+const NAV={seller:[['home','হোম'],['new','নতুন লিংক'],['orders','অর্ডার'],['me','প্রোফাইল']],buyer:[['home','হোম'],['orders','আমার কেনা'],['alerts','নোটিফিকেশন'],['me','প্রোফাইল']],admin:[['home','অভিযোগ'],['orders','সব লেনদেন'],['alerts','নোটিফিকেশন'],['me','প্রোফাইল']]};
+
+const track=o=>{const k=STEP[o.status];return'<div class="track">'+STEPS.map((s,i)=>'<div class="st'+(i<k?' on':'')+(i===k?' now':'')+'"><i>'+(i<k?'✓':bn(i+1))+'</i>'+s+'</div>').join('')+'</div>'};
+const ring=o=>{const r=30,c=2*Math.PI*r,f=left(o)/(o.holdMs||CFG.holdHours*H);return'<svg class="ring" width="76" height="76" viewBox="0 0 76 76" aria-label="বাকি সময়"><circle cx="38" cy="38" r="'+r+'" stroke="#ffffff2e" stroke-width="7" fill="none"/><circle cx="38" cy="38" r="'+r+'" stroke="#e6f5c8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-f))+'" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle">'+bn(Math.ceil(left(o)/H))+'ঘ</text></svg>'};
+const row=o=>'<button class="row" data-open="'+esc(o.id)+'"><span>'+esc(o.item)+'</span><span class="p">'+tk(o.price)+'</span><span class="m">'+esc(o.seller)+(o.buyer?' → '+esc(o.buyer):'')+' · '+ago(o.created)+'</span><span class="pill '+o.status+'">'+LBL[o.status]+'</span></button>';
+const feature=(list,title)=>{const f=list.find(o=>o.status==='delivered')||list.find(o=>['held','shipped','created'].includes(o.status));if(!f)return'';
+  return'<div class="card"><div><div class="t">'+esc(f.item)+'</div><div class="s">'+tk(f.price)+' · '+LBL[f.status]+(f.status==='delivered'?' · '+hrs(left(f))+' পরে নিজে থেকেই বিক্রেতার কাছে যাবে':'')+'</div></div>'+(f.status==='delivered'?ring(f):'<span></span>')+'<div style="grid-column:1/-1">'+track(f)+'</div><button class="btn lime" style="grid-column:1/-1" data-open="'+esc(f.id)+'">'+esc(title)+'</button></div>'};
+const sum=(list,fn)=>list.reduce((a,o)=>a+fn(o),0);
+const empty=t=>'<p class="empty">'+t+'</p>';
+
+/* ---------- লগইন ---------- */
+function loginView(){
+  const s=login.step,demo=CFG.demo?'<p class="note">পরীক্ষামূলক সংস্করণ: কোনো আসল টাকা লেনদেন হয় না। OTP কোড SMS-এর বদলে স্ক্রিনে দেখানো হয়।</p>':'';
+  const logo='<svg width="64" height="64" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="14" width="44" height="32" rx="7" fill="#00463c"/><path d="M6 20l22 14 22-14" fill="none" stroke="#e6f5c8" stroke-width="3"/><circle cx="28" cy="34" r="7" fill="#ff6f59"/></svg><div class="big" style="margin-top:12px">আমানত পে</div><p class="muted" style="margin:6px 0 18px">অনলাইনে কেনাবেচায় দুই পক্ষেরই নিরাপত্তা। পণ্য হাতে না পাওয়া পর্যন্ত টাকা আমানতে থাকে।</p>';
+  if(login.admin)return'<div class="login">'+logo+'<form id="af"><label for="aph">অ্যাডমিন মোবাইল নম্বর</label><input id="aph" inputmode="numeric" maxlength="11" required><label for="apw">পাসওয়ার্ড</label><input id="apw" type="password" required autocomplete="current-password"><button class="btn" type="submit">অ্যাডমিন লগইন</button><button class="btn alt" type="button" id="toUser">সাধারণ লগইনে ফিরুন</button></form></div>';
+  if(s===1)return'<div class="login">'+logo+'<form id="lf1"><label for="ph">মোবাইল নম্বর</label><input id="ph" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="01XXXXXXXXX" value="'+esc(login.phone)+'"><button class="btn" type="submit">OTP পাঠান</button></form>'+demo+'<button class="btn alt" id="toAdmin" style="margin-top:24px">অ্যাডমিন লগইন</button></div>';
+  return'<div class="login">'+logo+'<form id="lf2"><label for="otp">'+esc(login.phone)+' নম্বরে পাঠানো ৬ অঙ্কের কোড</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="১২৩৪৫৬">'+(login.demoCode?'<p class="note">পরীক্ষামূলক কোড: <b>'+esc(login.demoCode)+'</b></p>':'')+
+   (login.existing?'':'<label for="nm">আপনার নাম</label><input id="nm" maxlength="40"><label>আপনি অ্যাপটা কীভাবে ব্যবহার করবেন</label><div class="seg" style="grid-template-columns:1fr 1fr">'+['seller','buyer'].map(k=>'<button type="button" data-role="'+k+'" aria-pressed="'+(login.role===k)+'">'+ROLE[k]+'</button>').join('')+'</div><div id="shopw"'+(login.role==='seller'?'':' hidden')+'><label for="sh">দোকান বা Facebook পেজের নাম</label><input id="sh" maxlength="50"></div><label class="chk" style="margin-top:16px"><input id="tc" type="checkbox"><span>আমি শর্তাবলি, রিটার্ন নীতি আর গোপনীয়তা নীতি পড়ে রাজি আছি</span></label>')+
+   '<button class="btn" type="submit">'+(login.existing?'লগইন':'অ্যাকাউন্ট খুলুন')+'</button><button class="btn alt" type="button" id="back1">নম্বর বদলান</button></form></div>'}
+
+/* ---------- পাতা ---------- */
+function sellerHome(){
+  const mine=ORD.filter(o=>o.isSeller);
+  return'<section class="hero"><div class="held">আপনার আমানতে আটকে আছে</div><div class="big">'+tk(sum(mine.filter(o=>LIVE.includes(o.status)),o=>o.price-o.fee))+'</div><div class="kp"><div><b>'+tk(sum(mine.filter(o=>o.status==='released'),o=>o.price-o.fee))+'</b><span>পেয়ে গেছেন</span></div><div><b>'+bn(mine.filter(o=>o.status==='created').length)+'টা</b><span>লিংক পেমেন্টের অপেক্ষায়</span></div></div>'+feature(mine,'বিস্তারিত ও পদক্ষেপ')+'</section>'+
+  (U.kyc!=='verified'?'<div class="ev"><b>'+(U.kyc==='pending'?'আপনার পরিচয় যাচাই চলছে':'টাকা পেতে পরিচয় যাচাই করুন')+'</b><div class="m">'+(U.kyc==='pending'?'সাধারণত ১ কার্যদিবস লাগে।':'NID আর পেআউট অ্যাকাউন্ট না দিলে বিক্রির টাকা আপনার অ্যাকাউন্টে পাঠানো যাবে না।')+'</div>'+(U.kyc==='pending'?'':'<button class="btn" data-go="kyc">এখনই যাচাই করুন</button>')+'</div>':'')+
+  '<h2>সাম্প্রতিক অর্ডার</h2>'+(mine.length?mine.slice(0,4).map(row).join('')+'<button class="btn alt" data-go="orders">সব অর্ডার দেখুন</button>':empty('এখনো কোনো অর্ডার নেই। "নতুন লিংক" থেকে প্রথম লিংক বানান।'))}
+function newLink(){
+  if(draft)return'<h2>লিংক তৈরি হয়েছে</h2><p>লিংকটা Facebook ইনবক্স বা WhatsApp-এ ক্রেতাকে পাঠান। ক্রেতা পেমেন্ট করলে টাকা এসক্রোতে জমা থাকবে, আপনি নোটিফিকেশন পাবেন।</p><div class="link"><code id="lk">'+esc(location.origin+location.pathname+'#p-'+draft)+'</code><button data-copy="lk">কপি</button></div><p class="note">কোড: <b>'+esc(draft)+'</b>। ক্রেতা অ্যাপে এই কোড দিয়েও খুলতে পারবেন।</p><button class="btn" data-open="'+esc(draft)+'">অর্ডারটা দেখুন</button><button class="btn alt" id="again">আরেকটা লিংক বানান</button>';
+  return'<h2>নিরাপদ পেমেন্ট লিংক বানান</h2><form id="f"><label for="it">পণ্যের নাম</label><input id="it" required maxlength="80" placeholder="যেমন: Samsung Galaxy A15, 6/128GB"><label for="ds">বিবরণ</label><textarea id="ds" maxlength="300" placeholder="রং, সাইজ, ওয়ারেন্টি, অবস্থা"></textarea><label for="pr">দাম (টাকা)</label><input id="pr" type="number" inputmode="numeric" min="50" max="500000" required placeholder="১০০০"><label for="bnm">ক্রেতার নাম (ঐচ্ছিক)</label><input id="bnm" maxlength="50"><label for="po">রিটার্ন নীতি</label><select id="po"><option>ভুল বা ক্ষতিগ্রস্ত হলে রিটার্ন</option><option>৭ দিনে পছন্দ না হলে ফেরত</option></select><div class="sum" id="calc">'+calc(0)+'</div><button class="btn" type="submit">লিংক তৈরি করুন</button></form><p class="note">ফি বিক্রেতার অংশ থেকে কাটা হয়: দামের '+bn(CFG.feeRate*100)+'%, সর্বনিম্ন ৳'+bn(CFG.feeMin)+'। ক্রেতা শুধু পণ্যের দাম দেন।</p>'}
+const calc=p=>p>0?'<div><span>পণ্যের দাম</span><b>'+tk(p)+'</b></div><div><span>আমানত পে ফি</span><b>− '+tk(fee(p))+'</b></div><div class="tot"><span>আপনি পাবেন</span><b>'+tk(p-fee(p))+'</b></div>':'<div><span>দাম লিখলে হিসাব দেখাবে</span></div>';
+function buyerHome(){
+  const mine=ORD.filter(o=>o.isBuyer),act=mine.filter(o=>LIVE.includes(o.status));
+  return'<section class="hero"><div class="held">আপনার যত টাকা আমানতে সুরক্ষিত</div><div class="big">'+tk(sum(act,o=>o.price))+'</div><div class="kp"><div><b>'+bn(act.length)+'টা</b><span>চলমান কেনাকাটা</span></div><div><b>'+bn(mine.filter(o=>o.status==='delivered').length)+'টা</b><span>নিশ্চিত করা বাকি</span></div></div>'+feature(mine,'পণ্য দেখে নিশ্চিত করুন')+'</section>'+
+  '<h2>বিক্রেতার লিংক খুলুন</h2><form id="of"><label for="ol">বিক্রেতা যে লিংক বা কোড পাঠিয়েছেন</label><input id="ol" placeholder="যেমন: AP-482913"><button class="btn" type="submit">খুলুন ও পেমেন্ট করুন</button></form>'+
+  '<div class="box"><b>কেনার আগে মনে রাখুন</b><ul style="margin:6px 0 0;padding-inline-start:20px"><li>বিক্রেতার ব্যক্তিগত বিকাশে কখনো অগ্রিম টাকা পাঠাবেন না।</li><li>প্যাকেট খোলার আগে থেকে টানা ভিডিও করুন। অভিযোগে এটাই প্রমাণ।</li><li>পণ্য ঠিক থাকলে তবেই "টাকা ছাড়ুন" চাপুন।</li></ul></div>'}
+function adminHome(){
+  const d=ORD.filter(o=>o.status==='disputed'),s=STATS||{};
+  return'<h2>অভিযোগ মীমাংসা</h2><div class="chips"><div class="chip"><b>'+tk(s.escrow||0)+'</b><span>এসক্রোতে মোট</span></div><div class="chip"><b>'+bn(d.length)+'</b><span>খোলা অভিযোগ</span></div><div class="chip"><b>'+tk(s.commission||0)+'</b><span>আয় করা কমিশন</span></div></div><p class="note">মোট ব্যবহারকারী: '+bn(s.users||0)+' · চলমান লেনদেন: '+bn(s.live||0)+'</p>'+
+   (d.length?d.map(o=>'<div class="ev"><b>'+esc(o.item)+' · '+tk(o.price)+'</b><div class="m">'+esc(o.buyer)+' অভিযোগ করেছেন '+ago(o.dispute.at)+' · কারণ: '+esc(o.dispute.reason)+'</div><p style="margin:8px 0">'+esc(o.dispute.note)+'</p><button class="btn alt" data-open="'+esc(o.id)+'">প্রমাণ দেখে সিদ্ধান্ত নিন</button></div>').join(''):empty('এখন কোনো খোলা অভিযোগ নেই।'))+
+   '<h2>KYC যাচাইয়ের অপেক্ষায়</h2>'+((s.kycPending||[]).length?s.kycPending.map(k=>'<div class="box"><b>'+esc(k.shop||k.name)+'</b><div class="muted">'+esc(k.name)+' · '+esc(k.phone)+'</div><div class="seg" style="grid-template-columns:1fr 1fr;margin-top:8px"><button data-kyc="'+k.id+'" data-d="approve">অনুমোদন</button><button data-kyc="'+k.id+'" data-d="reject">বাতিল</button></div></div>').join(''):empty('কোনো KYC অপেক্ষায় নেই।'))}
+function ordersView(){
+  const F={all:['সব',()=>true],live:['চলমান',o=>LIVE.includes(o.status)||o.status==='created'],dispute:['অভিযোগ',o=>o.status==='disputed'],done:['সম্পন্ন',o=>['released','refunded'].includes(o.status)]};
+  const list=ORD.filter(F[filter][1]);
+  return'<h2>'+(U.role==='buyer'?'আমার কেনা':U.role==='admin'?'সব লেনদেন':'অর্ডার')+'</h2><div class="filters">'+Object.entries(F).map(([k,v])=>'<button data-f="'+k+'" aria-pressed="'+(filter===k)+'">'+v[0]+'</button>').join('')+'</div>'+(list.length?list.map(row).join(''):empty('এই তালিকায় কিছু নেই।'))}
+function alertsView(){
+  if(NOTES.some(n=>!n.read))post('notes/read').catch(()=>{});
+  const h='<h2>নোটিফিকেশন</h2>'+(NOTES.length?NOTES.map(n=>'<div class="alert'+(n.read?'':' new')+'"><i></i><div>'+esc(n.msg)+'<br><small>'+ago(n.t)+'</small></div></div>').join(''):empty('কোনো নোটিফিকেশন নেই।'));
+  NOTES.forEach(n=>n.read=true);return h}
+function meView(){
+  const k={none:'যাচাই হয়নি',pending:'যাচাই চলছে',verified:'যাচাইকৃত'}[U.kyc];
+  return'<h2>প্রোফাইল</h2><div class="box"><b>'+esc(U.name)+'</b><div class="muted">'+esc(U.phone)+' · '+ROLE[U.role]+(U.shop?' · '+esc(U.shop):'')+'</div></div>'+
+  '<div class="menu">'+(U.role==='seller'?'<button data-go="kyc">পরিচয় যাচাই (KYC)<span>'+k+'</span></button><button data-go="payout">টাকা পাওয়ার অ্যাকাউন্ট<span>'+(U.payout?esc(U.payout.method):'যোগ করা হয়নি')+'</span></button>':'')+
+  '<button data-go="alerts">নোটিফিকেশন<span>'+bn(NOTES.filter(n=>!n.read).length)+' নতুন</span></button><button data-go="help">ফি, রিটার্ন নীতি ও প্রশ্নোত্তর<span>›</span></button></div>'+
+  (U.role!=='admin'?'<h3>আপনি এখন কী হিসেবে ব্যবহার করছেন</h3><div class="seg" style="grid-template-columns:1fr 1fr">'+['seller','buyer'].map(r=>'<button data-sw="'+r+'" aria-pressed="'+(U.role===r)+'">'+ROLE[r]+'</button>').join('')+'</div>':'')+
+  '<button class="btn alt" id="logout">লগ আউট</button>'+(CFG.demo?'<p class="sample">পরীক্ষামূলক সংস্করণ: কোনো আসল টাকা লেনদেন হয় না।</p>':'')}
+function kycView(){
+  if(U.kyc!=='none')return'<h2>পরিচয় যাচাই</h2><div class="box"><b>'+(U.kyc==='pending'?'কাগজ জমা হয়েছে, যাচাই চলছে':'আপনার পরিচয় যাচাইকৃত')+'</b><div class="muted">জমা দেওয়া ফাইল: '+bn((U.kycFiles||[]).length)+'টা</div></div><button class="btn alt" data-go="me">প্রোফাইলে ফিরুন</button>';
+  return'<h2>পরিচয় যাচাই (KYC)</h2><p class="note" style="margin-top:0">বিক্রেতার পরিচয় যাচাই বাধ্যতামূলক। আপনার তথ্য শুধু যাচাই আর পেমেন্টের কাজে ব্যবহার হবে।</p><form id="kf"><label for="n1">জাতীয় পরিচয়পত্রের সামনের ছবি</label><input id="n1" name="nid_front" type="file" accept="image/*" required><label for="n2">পেছনের ছবি</label><input id="n2" name="nid_back" type="file" accept="image/*" required><label for="tl">ট্রেড লাইসেন্স বা DBID (থাকলে)</label><input id="tl" name="license" type="file" accept="image/*,application/pdf"><label for="ad">দোকান বা গুদামের ঠিকানা</label><textarea id="ad" name="address" required maxlength="200"></textarea><button class="btn" type="submit">যাচাইয়ের জন্য জমা দিন</button></form>'}
+function payoutView(){
+  const p=U.payout||{method:'bKash মার্চেন্ট',acct:'',name:U.name};
+  return'<h2>টাকা পাওয়ার অ্যাকাউন্ট</h2><p class="note" style="margin-top:0">নিষ্পত্তি হলে আপনার অংশ এই অ্যাকাউন্টে যাবে। অ্যাকাউন্টটা আপনার নিজের নামে হতে হবে।</p><form id="pf"><label for="pm">মাধ্যম</label><select id="pm">'+['bKash মার্চেন্ট','Nagad মার্চেন্ট','ব্যাংক অ্যাকাউন্ট'].map(m=>'<option'+(p.method===m?' selected':'')+'>'+m+'</option>').join('')+'</select><label for="pa">অ্যাকাউন্ট নম্বর</label><input id="pa" inputmode="numeric" required maxlength="20" value="'+esc(p.acct)+'"><label for="pn">অ্যাকাউন্টধারীর নাম</label><input id="pn" required maxlength="50" value="'+esc(p.name)+'"><button class="btn" type="submit">সংরক্ষণ করুন</button></form>'}
+function helpView(){
+  const qa=[['ফি কত?','প্রতি লেনদেনে দামের '+bn(CFG.feeRate*100)+'%, সর্বনিম্ন ৳'+bn(CFG.feeMin)+'। ফি বিক্রেতার অংশ থেকে কাটা হয়। ক্রেতার কোনো বাড়তি খরচ নেই।'],['টাকা কোথায় থাকে?','লাইসেন্সধারী পেমেন্ট গেটওয়ের এসক্রো অ্যাকাউন্টে। আমানত পে নিজের অ্যাকাউন্টে গ্রাহকের টাকা রাখে না, আর ধরে রাখা টাকায় কোনো সুদ নেয় না।'],['বিক্রেতা কখন টাকা পান?','কুরিয়ার ডেলিভারি নিশ্চিত করার পর ক্রেতা "টাকা ছাড়ুন" চাপলে, অথবা '+bn(CFG.holdHours)+' ঘণ্টায় কোনো অভিযোগ না এলে।'],['রিটার্ন কখন হবে?','ভুল পণ্য, ক্ষতিগ্রস্ত পণ্য, বিবরণের সাথে না মেলা বা নকল পণ্য হলে। প্যাকেট খোলার আগে থেকে টানা আনবক্সিং ভিডিও বাধ্যতামূলক। "পছন্দ হয়নি" কারণে রিটার্ন শুধু বিক্রেতা সেই নীতি দিলে।'],['ফেরত কুরিয়ার খরচ কে দেবেন?','দোষ বিক্রেতার হলে বিক্রেতা, প্রমাণ ছাড়া অভিযোগ হলে ক্রেতা। বারবার ভুয়া অভিযোগে অ্যাকাউন্ট বন্ধ হতে পারে।'],['অভিযোগের সিদ্ধান্ত কত দিনে?','৫ কার্যদিবসের মধ্যে। ফেরত পণ্য বিক্রেতার কাছে পৌঁছানো নিশ্চিত হলে তবেই ক্রেতার রিফান্ড।'],['আমার তথ্য কি নিরাপদ?','NID ও অ্যাকাউন্টের তথ্য শুধু যাচাই ও পেমেন্টের কাজে ব্যবহার হয়, কারো কাছে বিক্রি করা হয় না।']];
+  return'<h2>ফি, নীতি ও প্রশ্নোত্তর</h2>'+qa.map(([q,a])=>'<details><summary>'+q+'</summary><p style="margin:6px 0 0">'+a+'</p></details>').join('')+'<button class="btn alt" data-go="me">প্রোফাইলে ফিরুন</button>'}
+
+/* ---------- অর্ডার শিট ---------- */
+const prodPic='<svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="18" width="60" height="44" rx="8" fill="#00463c"/><path d="M6 26l30 18 30-18" fill="none" stroke="#e6f5c8" stroke-width="3"/><rect x="26" y="8" width="20" height="14" rx="3" fill="#e6f5c8"/><circle cx="36" cy="46" r="8" fill="#ff6f59"/></svg>';
+async function openOrder(id){try{const {order}=await api('orders/'+encodeURIComponent(id));const i=ORD.findIndex(o=>o.id===order.id);i>=0?ORD[i]=order:ORD.unshift(order);sheet(order)}catch(e){toast(e.message)}}
+function sheet(o){
+  const s=o.status,S=o.isSeller,B=o.isBuyer,A=U.role==='admin';let a='';
+  const demo=CFG.demo?'<div class="role">পরীক্ষামূলক · কুরিয়ার API-র বদলে</div>':'';
+  if(s==='created')a=S?'<p class="note">ক্রেতার পেমেন্টের অপেক্ষায়। লিংকটা ক্রেতাকে পাঠান।</p>':A?'<p class="note">ক্রেতার পেমেন্টের অপেক্ষায়।</p>':'<label>পেমেন্ট পদ্ধতি</label><div class="methods">'+['bKash','Nagad','Rocket','কার্ড'].map(m=>'<button data-m="'+m+'" aria-pressed="'+(m===payMethod)+'">'+m+'</button>').join('')+'</div><label class="chk" style="margin-top:12px"><input id="pc" type="checkbox"><span>রিটার্ন নীতি পড়েছি। প্যাকেট খোলার সময় ভিডিও করব।</span></label><button class="btn" data-act="pay">'+tk(o.price)+' পরিশোধ করুন</button><p class="note">টাকা '+esc(CFG.gateway)+'-এর এসক্রোতে জমা থাকবে। পণ্য হাতে পেয়ে নিশ্চিত না করা পর্যন্ত বিক্রেতা পাবেন না।</p>';
+  if(s==='held')a=S?'<div class="role">বিক্রেতা</div><label for="cr">কুরিয়ার</label><select id="cr"><option>Steadfast</option><option>Pathao</option><option>RedX</option><option>eCourier</option><option>সুন্দরবন</option></select><label for="tr">ট্র্যাকিং নম্বর</label><input id="tr" placeholder="যেমন: STD-55821903"><button class="btn" data-act="ship">কুরিয়ারে পাঠিয়েছি</button>':'<p class="note">বিক্রেতা পণ্য পাঠালে ট্র্যাকিং নম্বর এখানে দেখাবে।</p>';
+  if(s==='shipped')a='<p class="note">কুরিয়ার: '+esc(o.courier||'')+' · ট্র্যাকিং '+esc(o.tracking)+'</p>'+(CFG.demo?demo+'<button class="btn alt" data-act="deliver">কুরিয়ার "ডেলিভার্ড" জানিয়েছে ধরে নিন</button>':'');
+  if(s==='delivered')a=(B?'<div class="role">ক্রেতা · বাকি '+hrs(left(o))+'</div><button class="btn" data-act="confirm">পণ্য ঠিক আছে, টাকা ছাড়ুন</button><button class="btn warn" data-act="prob">সমস্যা আছে, রিটার্ন চাই</button><div id="dz"></div>':'<p class="note">ক্রেতার হাতে '+hrs(left(o))+' বাকি। অভিযোগ না এলে টাকা নিজে থেকেই বিক্রেতার অ্যাকাউন্টে যাবে।</p>')+(CFG.demo?'<div class="role">পরীক্ষামূলক</div><button class="btn alt" data-act="fastforward">'+bn(CFG.holdHours)+' ঘণ্টা পার হয়েছে ধরে নিন</button>':'');
+  if(s==='disputed')a=(A?'<button class="btn alt" data-vid="'+esc(o.dispute.file)+'">প্রমাণের ভিডিও দেখুন</button><div id="vbox"></div>':'<div class="m">প্রমাণের ভিডিও জমা আছে</div>')+(o.dispute.reply?'<div class="m" style="margin-top:6px">বিক্রেতার জবাব: '+esc(o.dispute.reply)+'</div>':'')+'</div>'+
+    (A?'<div class="role">অ্যাডমিন</div><button class="btn warn" data-act="refund">ফেরত পণ্য পৌঁছেছে, ক্রেতাকে রিফান্ড</button><button class="btn" data-act="release">প্রমাণ যথেষ্ট নয়, বিক্রেতাকে পরিশোধ</button>':S?(o.dispute.reply?'<p class="note">আপনার জবাব জমা হয়েছে। ৫ কার্যদিবসের মধ্যে সিদ্ধান্ত।</p>':'<label for="rp">আপনার জবাব</label><textarea id="rp" placeholder="যেমন: পাঠানোর আগে সিরিয়ালসহ ছবি তোলা আছে"></textarea><button class="btn" data-act="reply">জবাব জমা দিন</button><button class="btn alt" data-act="accept">অভিযোগ মেনে নিচ্ছি, রিটার্ন নেব</button>'):'<p class="note">আমানত পে টিম প্রমাণ দেখছে। সিদ্ধান্ত ৫ কার্যদিবসের মধ্যে। ততক্ষণ টাকা আটকে থাকবে।</p>');
+  if(s==='released')a='<p class="note">'+(o.auto?'অভিযোগ না আসায় নিজে থেকেই ':'')+'বিক্রেতাকে '+tk(o.price-o.fee)+' পাঠানো হয়েছে।</p>';
+  if(s==='refunded')a='<p class="note">ক্রেতাকে '+tk(o.price)+' ফেরত দেওয়া হয়েছে।</p>';
+  $('#sheet').className='sheet light';
+  $('#sheet').innerHTML='<div class="grab"></div><button class="x" data-close aria-label="বন্ধ করুন">✕</button><div class="role" style="margin-top:4px">'+esc(o.id)+' · '+LBL[s]+'</div><div class="prod" style="margin-top:14px">'+prodPic+'<div><b>'+esc(o.item)+'</b><div class="muted">'+esc(o.desc||'')+'</div><div style="font:700 22px Anek Bangla">'+tk(o.price)+'</div></div></div>'+track(o)+
+   '<div class="sum"><div><span>বিক্রেতা</span><b>'+esc(o.seller)+'</b></div>'+(o.buyer?'<div><span>ক্রেতা</span><b>'+esc(o.buyer)+'</b></div>':'')+'<div><span>রিটার্ন নীতি</span><b>'+esc(o.policy)+'</b></div>'+(o.tracking?'<div><span>ট্র্যাকিং</span><b>'+esc(o.tracking)+'</b></div>':'')+(o.method?'<div><span>পেমেন্ট</span><b>'+esc(o.method)+'</b></div>':'')+'</div>'+
+   (S||A?'<div class="sum"><div><span>পণ্যের দাম</span><b>'+tk(o.price)+'</b></div><div><span>আমানত পে ফি</span><b>− '+tk(o.fee)+'</b></div><div class="tot"><span>বিক্রেতা পাবেন</span><b>'+tk(o.price-o.fee)+'</b></div></div>':'')+a;
+  $('#sheet').dataset.id=o.id;$('#dim').classList.add('open')}
+const closeSheet=()=>{$('#dim').classList.remove('open');if(location.hash.startsWith('#p-'))try{history.replaceState(null,'','#'+view)}catch(e){}render()};
+const dzForm='<form id="dzf" class="ev"><label for="rs" style="margin-top:0">কারণ</label><select id="rs" name="reason"><option>ভুল পণ্য পাঠানো হয়েছে</option><option>ক্ষতিগ্রস্ত পণ্য</option><option>বিবরণের সাথে মেলে না</option><option>নকল পণ্য</option></select><label for="vd">আনবক্সিং ভিডিও (বাধ্যতামূলক, ১০০ MB পর্যন্ত)</label><input id="vd" name="video" type="file" accept="video/*" required><label for="nt">কী সমস্যা, বিস্তারিত লিখুন</label><textarea id="nt" name="note" placeholder="কমপক্ষে ২০ অক্ষর"></textarea><label class="chk"><input id="ck" name="agree" value="1" type="checkbox"><span>ভিডিও প্যাকেট খোলার আগে থেকে, কাটা ছাড়া</span></label><button class="btn warn" type="submit">অভিযোগ জমা দিন</button></form>';
+
+async function act(k,btn){
+  const id=$('#sheet').dataset.id,P='orders/'+encodeURIComponent(id)+'/';
+  if(k==='prob'){$('#dz').innerHTML=dzForm;$('#rs').focus();return}
+  let req;
+  if(k==='pay'){if(!$('#pc').checked)return toast('রিটার্ন নীতির শর্তে টিক দিন');req=post(P+'pay',{method:payMethod,agree:1})}
+  if(k==='ship')req=post(P+'ship',{courier:$('#cr').value,tracking:$('#tr').value});
+  if(k==='deliver'||k==='fastforward'||k==='confirm')req=post(P+k);
+  if(k==='reply')req=post(P+'reply',{reply:$('#rp').value});
+  if(k==='accept')req=post(P+'reply',{accept:1});
+  if(k==='refund'||k==='release')req=post(P+'resolve',{decision:k});
+  btn.disabled=true;
+  try{const {order}=await req;const MSG={pay:'পেমেন্ট সফল। টাকা এসক্রোতে জমা আছে।',ship:'ক্রেতাকে ট্র্যাকিং নম্বর জানানো হয়েছে',deliver:'ডেলিভার্ড। ক্রেতার নিশ্চিতকরণের সময় শুরু।',fastforward:'সময় পার হয়েছে ধরে নেওয়া হলো',confirm:'ধন্যবাদ! বিক্রেতাকে টাকা পাঠানো হচ্ছে।',reply:'জবাব জমা হয়েছে',accept:'রিটার্নে রাজি হয়েছেন',refund:'ক্রেতাকে রিফান্ড দেওয়া হয়েছে',release:'বিক্রেতাকে পরিশোধ করা হয়েছে'};
+    toast(MSG[k]);await refresh();sheet(ORD.find(o=>o.id===order.id)||order)}catch(e){btn.disabled=false;toast(e.message)}
+}
+
+/* ---------- রেন্ডার ---------- */
+function render(){
+  const app=$('#app');
+  if(!U){app.innerHTML=loginView();return}
+  const nav=NAV[U.role];if(!['kyc','payout','help','alerts','me',...nav.map(n=>n[0])].includes(view))view='home';
+  const body=view==='home'?(U.role==='seller'?sellerHome():U.role==='buyer'?buyerHome():adminHome()):view==='new'?newLink():view==='orders'?ordersView():view==='alerts'?alertsView():view==='me'?meView():view==='kyc'?kycView():view==='payout'?payoutView():helpView();
+  const unread=NOTES.filter(n=>!n.read).length;
+  app.innerHTML='<header><svg width="30" height="30" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="14" width="44" height="32" rx="7" fill="#e6f5c8"/><path d="M6 20l22 14 22-14" fill="none" stroke="#00463c" stroke-width="3"/><circle cx="28" cy="34" r="7" fill="#ff6f59"/></svg><span class="nm">আমানত পে</span><span class="tag">'+(CFG.demo?'পরীক্ষামূলক':esc(ROLE[U.role]))+'</span><button class="bell" data-go="alerts" aria-label="নোটিফিকেশন"><svg viewBox="0 0 24 24">'+ICON.alerts+'</svg>'+(unread?'<i>'+bn(unread)+'</i>':'')+'</button></header><main id="view">'+body+'</main><nav>'+nav.map(([k,l])=>'<button data-go="'+k+'" aria-current="'+(view===k)+'"><svg viewBox="0 0 24 24">'+ICON[k]+'</svg>'+l+'</button>').join('')+'</nav>';
+  if(!location.hash.startsWith('#p-')&&location.hash.slice(1)!==view)try{history.replaceState(null,'','#'+view)}catch(e){}}
+const go=v=>{view=v;if(v!=='new')draft=null;render();window.scrollTo(0,0)};
+const busy=async(btn,fn)=>{if(btn)btn.disabled=true;try{await fn()}catch(e){toast(e.message)}finally{if(btn&&btn.isConnected)btn.disabled=false}};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-open]');if(!t)return;const d=t.dataset;
+  if(d.go){go(d.go);return}
+  if(d.open){openOrder(d.open);return}
+  if(t.hasAttribute('data-close')){closeSheet();return}
+  if(d.role){login.role=d.role;$$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#shopw').hidden=d.role!=='seller';return}
+  if(d.m){payMethod=d.m;$$('.methods button').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+  if(d.f){filter=d.f;render();return}
+  if(d.sw){busy(t,async()=>{const r=await post('me/role',{role:d.sw});U=r.user;view='home';await refresh();render();toast(ROLE[d.sw]+' হিসেবে দেখছেন')});return}
+  if(d.kyc){busy(t,async()=>{await post('admin/kyc',{userId:+d.kyc,decision:d.d});await refresh();render();toast(d.d==='approve'?'KYC অনুমোদিত':'KYC বাতিল')});return}
+  if(d.vid){busy(t,async()=>{const r=await fetch(API+'file/'+encodeURIComponent(d.vid),{headers:{'X-Auth-Token':token}});if(!r.ok)throw new Error('ভিডিও খোলা যায়নি');const u=URL.createObjectURL(await r.blob());$('#vbox').innerHTML='<video controls playsinline style="width:100%;border-radius:12px;margin-top:8px" src="'+u+'"></video>'});return}
+  if(d.act){act(d.act,t);return}
+  if(d.copy){const txt=$('#'+d.copy).textContent;Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>toast('কপি হয়েছে'),()=>toast('কপি করা যায়নি, হাতে সিলেক্ট করে নিন'));return}
+  if(t.id==='back1'){login.step=1;render();return}
+  if(t.id==='toAdmin'){login.admin=true;render();return}
+  if(t.id==='toUser'){login.admin=false;render();return}
+  if(t.id==='again'){draft=null;render();return}
+  if(t.id==='logout'){post('auth/logout').catch(()=>{});setToken(null);U=null;ORD=[];NOTES=[];login={step:1,phone:'',role:'seller',existing:false,admin:false,demoCode:''};render()}
+});
+$('#dim').addEventListener('click',e=>{if(e.target.id==='dim')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dim').classList.contains('open'))closeSheet()});
+document.addEventListener('input',e=>{if(e.target.id==='pr')$('#calc').innerHTML=calc(+e.target.value||0)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.id,btn=f.querySelector('button[type=submit]');
+  busy(btn,async()=>{
+    if(id==='lf1'){const p=bnToEn($('#ph').value.trim());if(!/^01[3-9]\d{8}$/.test(p))return toast('সঠিক ১১ অঙ্কের মোবাইল নম্বর দিন');const r=await post('auth/otp',{phone:p});Object.assign(login,{phone:p,step:2,existing:r.existing,demoCode:r.demoCode||''});render();toast('কোড পাঠানো হয়েছে')}
+    if(id==='lf2'){const b={phone:login.phone,code:bnToEn($('#otp').value.trim())};if(!login.existing){Object.assign(b,{name:$('#nm').value.trim(),role:login.role,shop:$('#sh')?.value.trim()||'',agree:$('#tc').checked?1:0});if(!b.agree)return toast('শর্তাবলিতে রাজি হতে টিক দিন')}
+      const r=await post('auth/verify',b);setToken(r.token);U=r.user;await afterLogin();toast('স্বাগতম, '+U.name)}
+    if(id==='af'){const r=await post('auth/admin',{phone:bnToEn($('#aph').value.trim()),password:$('#apw').value});setToken(r.token);U=r.user;await afterLogin()}
+    if(id==='f'){const r=await post('orders',{item:$('#it').value,desc:$('#ds').value,price:+$('#pr').value,buyer:$('#bnm').value,policy:$('#po').value});draft=r.order.id;await refresh();render();toast('লিংক তৈরি হয়েছে')}
+    if(id==='of'){const m=bnToEn($('#ol').value).toUpperCase().match(/AP-\d+/);if(!m)return toast('লিংকে AP- দিয়ে শুরু হওয়া কোড থাকতে হবে');await openOrder(m[0])}
+    if(id==='kf'){const r=await api('me/kyc',{method:'POST',body:new FormData(f)});U=r.user;await refresh();render();toast('জমা হয়েছে। সাধারণত ১ কার্যদিবস লাগে।')}
+    if(id==='pf'){const r=await post('me/payout',{method:$('#pm').value,acct:$('#pa').value,name:$('#pn').value});U=r.user;go('me');toast('অ্যাকাউন্ট সংরক্ষণ হয়েছে')}
+    if(id==='dzf'){const vd=$('#vd').files[0];if(!vd)return toast('আনবক্সিং ভিডিও যুক্ত করুন');if($('#nt').value.trim().length<20)return toast('সমস্যাটা কমপক্ষে ২০ অক্ষরে লিখুন');if(!$('#ck').checked)return toast('ভিডিওর শর্তটা নিশ্চিত করুন');
+      toast('ভিডিও আপলোড হচ্ছে…');const r=await api('orders/'+encodeURIComponent($('#sheet').dataset.id)+'/dispute',{method:'POST',body:new FormData(f)});await refresh();sheet(ORD.find(o=>o.id===r.order.id)||r.order);toast('অভিযোগ জমা হয়েছে। সিদ্ধান্ত ৫ কার্যদিবসে।')}
+  })});
+async function afterLogin(){view='home';await refresh();render();const h=location.hash;if(h.startsWith('#p-'))openOrder(h.slice(3))}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!U)return;if(h.startsWith('p-'))openOrder(h.slice(2));else if(h&&h!==view){view=h;render()}});
+setInterval(()=>{if(U&&!$('#dim').classList.contains('open')&&view==='home')refresh().then(render).catch(()=>{})},60000);
+(async()=>{
+  try{CFG=await api('config')}catch(e){$('#app').innerHTML='<div class="login"><p>সার্ভারের সাথে সংযোগ হয়নি। একটু পরে আবার চেষ্টা করুন।</p></div>';return}
+  const h=location.hash.slice(1);if(h&&!h.startsWith('p-'))view=h;if(h.startsWith('p-'))login.role='buyer';
+  if(token){try{U=(await api('me')).user;await refresh()}catch(e){U=null}}
+  render();if(U&&h.startsWith('p-'))openOrder(h.slice(2));
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>

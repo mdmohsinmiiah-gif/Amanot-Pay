@@ -1,0 +1,12 @@
+RewriteEngine On
+# Authorization হেডার PHP পর্যন্ত পৌঁছানোর জন্য
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# সব অনুরোধ index.php-তে
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?r=$1 [QSA,L]
+
+# গোপন ফাইল আর আপলোড সরাসরি খোলা যাবে না
+<FilesMatch "^(config|config\.sample|gateway)\.php$">
+  Require all denied
+</FilesMatch>
