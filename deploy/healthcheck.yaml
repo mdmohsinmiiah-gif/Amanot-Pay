@@ -4,6 +4,9 @@ services:
   check:
     image: alpine:3.20
     restart: "no"
+    environment:
+      CHECK_PHONE: "${CHECK_PHONE:-}"
+      CHECK_PW: "${CHECK_PW:-}"
     command:
       - sh
       - -c
@@ -17,5 +20,6 @@ services:
           echo "== https://$$h (সরাসরি সার্ভারে) $$(curl -s -o /dev/null -w '%{http_code} %{size_download}B ssl=%{ssl_verify_result}' --max-time 25 --resolve $$h:443:187.124.140.120 https://$$h/)"
           echo "   api: $$(curl -s --max-time 20 --resolve $$h:443:187.124.140.120 "https://$$h/api/?r=restaurants" | head -c 80)"
         done
+        if [ -n "$$CHECK_PW" ]; then echo "== লগইন পরীক্ষা: $$(curl -s --max-time 20 -H 'Content-Type: application/json' -d "{\"phone\":\"$$CHECK_PHONE\",\"password\":\"$$CHECK_PW\"}" 'https://dhakakitchen.my/api/?r=auth/login' | grep -o '"role":"[a-z]*"\|"error":"[^"]*"')"; fi
         echo "== DNS"; nslookup dhakakitchen.my 1.1.1.1 | grep Address | tail -2
         echo "== done"
