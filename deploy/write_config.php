@@ -8,6 +8,7 @@ $cfg = [
   'admin_phone' => $e('ADMIN_PHONE'),
   'admin_password_hash' => $e('ADMIN_PASSWORD') !== '' ? password_hash($e('ADMIN_PASSWORD'), PASSWORD_DEFAULT) : '',
   'demo_password_hash' => $e('DEMO_PASSWORD') !== '' ? password_hash($e('DEMO_PASSWORD'), PASSWORD_DEFAULT) : '',
+  'admin_reset' => $e('ADMIN_RESET', '0') === '1',
   'demo_seed' => $e('DEMO_SEED', '1') === '1',
 ];
 echo "<?php\nreturn " . var_export($cfg, true) . ";\n";

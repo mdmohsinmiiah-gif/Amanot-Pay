@@ -64,6 +64,7 @@ function migrate() {
   if ($ap && $hash) {
     $u = one('SELECT id FROM users WHERE phone=?', [norm_phone($ap)]);
     if (!$u) ins('users', ['name' => 'অ্যাডমিন', 'phone' => norm_phone($ap), 'pass' => $hash, 'role' => 'admin', 'status' => 'active', 'created_at' => now()]);
+    elseif (cfg('admin_reset')) q("UPDATE users SET role='admin', status='active', pass=? WHERE id=?", [$hash, $u['id']]);
     else q("UPDATE users SET role='admin', status='active' WHERE id=?", [$u['id']]);
   }
 }
