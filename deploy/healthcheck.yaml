@@ -1,0 +1,20 @@
+name: dkcheck
+# ঢাকা কিচেন: সার্ভারের ভেতর থেকে ছোট যাচাই (কাজ শেষে নিজে থেমে যায়)
+services:
+  check:
+    image: alpine:3.20
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        H=http://187.124.140.120:18090
+        echo "== config"; wget -qO- "$$H/api/?r=config" | head -c 300; echo
+        echo "== restaurants"; wget -qO- "$$H/api/?r=restaurants" | head -c 300; echo
+        echo "== restaurant 1"; wget -qO- "$$H/api/?r=restaurant/1" | head -c 200; echo
+        echo "== home bytes"; wget -qO- "$$H/" | wc -c
+        echo "== config.php (403 হওয়া উচিত)"; wget -S -qO- "$$H/api/config.php" 2>&1 | grep HTTP | head -1
+        echo "== private (403)"; wget -S -qO- "$$H/api/uploads/private/" 2>&1 | grep HTTP | head -1
+        echo "== login wrong pw"; wget -qO- --header 'Content-Type: application/json' --post-data '{"phone":"0100000001","password":"x"}' "$$H/api/?r=auth/login" 2>&1 | head -c 200; echo
+        echo "== DNS"; nslookup dhakakitchen.my 1.1.1.1 | tail -4; nslookup www.dhakakitchen.my 1.1.1.1 | tail -3
+        echo "== done"
