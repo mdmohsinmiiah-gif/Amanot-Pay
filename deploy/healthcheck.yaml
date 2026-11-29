@@ -24,5 +24,6 @@ services:
         echo "== logo.png $$(curl -s -o /dev/null -w '%{http_code} %{size_download}B' https://dhakakitchen.my/logo.png)"
         echo "== WhatsApp: $$(curl -s https://dhakakitchen.my/api/?r=config | grep -o '"whatsapp":"[0-9]*"' | head -1)"
         echo "== নতুন কোড: $$(curl -s https://dhakakitchen.my/ | grep -c 'phoneField')"
+        echo "== i18n.js $$(curl -s -o /dev/null -w "%{http_code} %{size_download}B" https://dhakakitchen.my/i18n.js) langMenu=$$(curl -s https://dhakakitchen.my/ | grep -c langMenu)"
         echo "== DNS"; nslookup dhakakitchen.my 1.1.1.1 | grep Address | tail -2
         echo "== done"
