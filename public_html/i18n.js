@@ -368,6 +368,8 @@ window.DK_DICT = {
   'বিক্রি': ['Sale', 'Jualan', 'Fa’an'],
   'কমিশন বাকি': ['Commission due', 'Komisen tertunggak', 'Komisaun tusan'],
   'পরিশোধ': ['Payout', 'Bayaran', 'Selu'],
+  'অ্যাডমিন প্যানেল': ['Admin panel', 'Panel admin', 'Painel admin'],
+  'আমার দোকান': ['My shop', 'Kedai saya', 'Ha’u-nia loja'],
   'সমন্বয়': ['Adjustment', 'Pelarasan', 'Ajustamentu'],
   'এখনো কোনো লেনদেন নেই': ['No transactions yet', 'Belum ada transaksi', 'Seidauk iha tranzasaun'],
   'অনুরোধ': ['Requests', 'Permintaan', 'Pedidu'],

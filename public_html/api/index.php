@@ -57,7 +57,18 @@ function route($M, $r, $P) {
   }
 
   if ($r === 'auth/login' && $M === 'POST') {
-    $u = one('SELECT * FROM users WHERE phone=?', [norm_phone(inp('phone'))]);
+    $ph = norm_phone(inp('phone'));
+    $u = one('SELECT * FROM users WHERE phone=?', [$ph]);
+    if (!$u) {
+      // ভুল দেশের কোড বেছে নিলেও নম্বরের শেষ অংশ মিলিয়ে খোঁজা (পাসওয়ার্ড তো লাগবেই)
+      $nat = preg_replace('/^(880|670|60|65|62|91)/', '', $ph);
+      $nat = ltrim($nat, '0');
+      if (strlen($nat) >= 8) {
+        $c = all('SELECT * FROM users WHERE phone LIKE ? LIMIT 3', ['%' . $nat]);
+        $c = array_values(array_filter($c, fn($x) => password_verify((string)inp('password'), $x['pass'])));
+        if (count($c) === 1) $u = $c[0];
+      }
+    }
     if (!$u || !password_verify((string)inp('password'), $u['pass'])) { usleep(600000); fail('নম্বর বা পাসওয়ার্ড ভুল'); }
     if ($u['status'] === 'blocked') fail('এই অ্যাকাউন্ট বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
     $t = bin2hex(random_bytes(24));
