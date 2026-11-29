@@ -7,7 +7,7 @@
 <meta name="description" content="মালয়েশিয়ার বাংলা রেস্টুরেন্ট ও হোমমেড খাবার এক জায়গায়। অর্ডার করুন Touch 'n Go, ব্যাংক বা ক্যাশ অন ডেলিভারিতে।">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:title" content="ঢাকা কিচেন — বাংলা খাবার">
 <meta property="og:description" content="মালয়েশিয়ায় ঘরের স্বাদের বাংলা খাবার">
@@ -19,7 +19,7 @@
 @font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
-:root{--g:#d4600a;--g2:#1f3354;--gl:#fff0e0;--s:#f5b323;--sl:#fff5dc;--r:#c0392b;--bg:#fffaf2;--card:#fff;--t:#1f2a24;--m:#6b7770;--b:#ece5d8;--sh:0 4px 18px rgba(40,30,10,.08)}
+:root{--g:#1d6b3c;--g2:#14482a;--gl:#e7f3eb;--s:#f2a516;--sl:#fff4d9;--r:#c0392b;--bg:#fffaf2;--card:#fff;--t:#1f2a24;--m:#6b7770;--b:#ece5d8;--sh:0 4px 18px rgba(40,30,10,.08)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--t);font-family:NB,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5}
 h1,h2,h3,.hd{font-family:AB,NB,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;line-height:1.25}
@@ -30,11 +30,12 @@ img{max-width:100%;display:block}
 header.top{position:sticky;top:0;z-index:30;background:#fff;color:var(--g2);box-shadow:0 2px 12px rgba(31,51,84,.12)}
 header.top .wrap{display:flex;align-items:center;gap:10px;height:70px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--g2);font-family:AB,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:800;font-size:18px;line-height:1.1}
-.brand img{height:62px;width:auto}
+.brand img{height:58px;width:auto}
+.brand div{display:none!important}
 .brand small{display:block;font-family:NB;font-weight:400;font-size:11px;color:var(--m)}
 @media(max-width:380px){.brand div{display:none}}
 @media(max-width:480px){html:not([lang=bn]) .brand div{display:none}}
-@media(max-width:520px){body.staff .brand div{display:none}#dashBtn{font-size:13px;padding:8px 10px!important}}
+@media(max-width:520px){body.staff .brand div{display:none}#dashBtn{font-size:13px;padding:8px 10px!important;white-space:nowrap}#dashTxt{display:none}}
 .sp{flex:1}
 .icbtn{position:relative;background:var(--gl);border:0;color:var(--g2);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:19px}
 .icbtn .dot{position:absolute;top:-4px;right:-4px;background:var(--s);color:#222;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
@@ -49,7 +50,7 @@ main{padding:16px 0 96px;min-height:70vh}
 .grid{display:grid;gap:14px}
 .g4{grid-template-columns:1fr 1fr}
 @media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
-.hero{background:linear-gradient(135deg,#1f3354,#2b4a78 50%,#d4600a 130%);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#14482a,#1d6b3c 55%,#f2a516 140%);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;margin-bottom:16px}
 .hero h1{font-size:27px;font-weight:800}.hero p{opacity:.92;margin-top:4px}
 .hero .deco{position:absolute;right:-10px;bottom:-26px;font-size:110px;opacity:.22;transform:rotate(-12deg)}
 .search{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
@@ -114,7 +115,7 @@ th{font-size:12.5px;color:var(--m);font-weight:700}
 .tabs a.on{background:var(--g);color:#fff;border-color:var(--g)}
 .soc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .soc a{border-radius:20px;padding:6px 14px;color:#fff;font-weight:700;font-size:13px}
-footer{background:#1f3354;color:#d8e8e0;padding:26px 0 110px;margin-top:20px;text-align:center}
+footer{background:#14482a;color:#d8e8e0;padding:26px 0 110px;margin-top:20px;text-align:center}
 footer a{color:#fff}
 .empty{text-align:center;padding:40px 10px;color:var(--m)}.empty div{font-size:52px}
 .skel{height:180px;border-radius:18px;background:linear-gradient(90deg,#f2ece1,#faf6ee,#f2ece1);background-size:200% 100%;animation:sk 1.2s infinite}
@@ -220,7 +221,7 @@ const ROLE_BN = { customer: 'কাস্টমার', partner: 'পার্�
 
 async function api(path, opt = {}) {
   const o = { method: opt.method || (opt.body || opt.form ? 'POST' : 'GET'), headers: {} };
-  if (S.token) o.headers.Authorization = 'Bearer ' + S.token;
+  if (S.token) { o.headers.Authorization = 'Bearer ' + S.token; o.headers['X-DK-Token'] = S.token; }
   if (opt.form) o.body = opt.form;
   else if (opt.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opt.body); }
   const [p, qs] = path.split('?');
@@ -304,7 +305,7 @@ function drawFoot() {
   const links = Object.keys(names).filter(k => so[k]).map(k => `<a target="_blank" rel="noopener" style="background:${col[k]}" href="${esc(k === 'whatsapp' && !/^https?:/.test(so[k]) ? 'https://wa.me/' + so[k].replace(/\D/g, '') : so[k])}">${names[k]}</a>`).join('');
   const wa = String(c.app?.whatsapp || so.whatsapp || '').replace(/\D/g, '');
   const waB = $('#waBtn'); if (wa) { waB.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('আসসালামু আলাইকুম, ঢাকা কিচেন সম্পর্কে জানতে চাই।'); waB.classList.remove('hide'); }
-  $('#foot').innerHTML = `<div class="wrap"><img src="logo.png" alt="Dhaka Kitchen" style="height:86px;margin:0 auto 8px;background:#fff;border-radius:16px;padding:6px 10px"><div class="hd" style="font-size:20px;color:#fff">${esc(c.app?.name || 'ঢাকা কিচেন')}</div><p class="small" style="margin:4px 0 12px">${esc(c.app?.tagline || '')}</p>
+  $('#foot').innerHTML = `<div class="wrap"><img src="logo.png" alt="Dhaka Kitchen" style="height:90px;margin:0 auto 8px;background:#fff;border-radius:16px;padding:8px 14px"><div class="hd" style="font-size:20px;color:#fff">${esc(c.app?.name || 'ঢাকা কিচেন')}</div><p class="small" style="margin:4px 0 12px">${esc(c.app?.tagline || '')}</p>
   ${wa ? `<p style="margin:0 0 12px"><a href="https://wa.me/${wa}" target="_blank" rel="noopener" style="color:#7dffb0;font-weight:700">WhatsApp: +${wa}</a></p>` : ''}${links ? `<div class="soc">${links}</div>` : ''}<p class="small" style="margin-top:14px">পেমেন্ট: Touch ’n Go · ব্যাংক/DuitNow · ক্যাশ অন ডেলিভারি<br>রেস্টুরেন্ট বা হোমমেড খাবার বিক্রি করতে চান? <a href="#/join">পার্টনার হোন</a></p>
   <p class="small" style="opacity:.7;margin-top:10px">© ${BN(new Date().getFullYear())} ঢাকা কিচেন</p></div>`;
 }
@@ -344,7 +345,7 @@ on(/^#\/?$/, async () => {
   loadList();
 });
 function banner(r, h = 130) {
-  const bg = r.banner ? `background-image:url('${img(r.banner)}')` : `background:linear-gradient(135deg,${r.kind === 'home' ? '#f5b323,#d4600a' : '#1f3354,#3b6aa0'})`;
+  const bg = r.banner ? `background-image:url('${img(r.banner)}')` : `background:linear-gradient(135deg,${r.kind === 'home' ? '#f2a516,#e07b12' : '#14482a,#2e8a52'})`;
   return `<div class="ban" style="${bg};height:${h}px">${r.kind === 'home' ? '<span class="tag">🏠 হোমমেড</span>' : '<span class="tag">🏪 রেস্টুরেন্ট</span>'}
   ${r.logo ? `<img class="logo" src="${img(r.logo)}" alt="">` : `<div class="logo">${esc((r.name || '?').trim()[0])}</div>`}
   ${r.banner ? '' : `<span class="deco">${r.kind === 'home' ? '🍲' : '🍛'}</span>`}${+r.is_open ? '' : '<div class="closed">এখন বন্ধ</div>'}</div>`;

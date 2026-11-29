@@ -92,7 +92,7 @@ function route($M, $r, $P) {
     if ($c2 !== 200 || empty($me['id'])) fail('Facebook থেকে তথ্য পাওয়া যায়নি');
     social_user('facebook', $me['id'], $me['name'] ?? '', $me['email'] ?? null, 'https://graph.facebook.com/' . $me['id'] . '/picture?type=large');
   }
-  if ($r === 'auth/logout') { $u = current_user(); if ($u) q('DELETE FROM tokens WHERE user_id=? AND token=?', [$u['id'], substr($_SERVER['HTTP_AUTHORIZATION'] ?? '', 7)]); out(['ok' => true]); }
+  if ($r === 'auth/logout') { $u = current_user(); if ($u) q('DELETE FROM tokens WHERE user_id=? AND token=?', [$u['id'], $_SERVER['HTTP_X_DK_TOKEN'] ?? substr($_SERVER['HTTP_AUTHORIZATION'] ?? '', 7)]); out(['ok' => true]); }
 
   if ($r === 'me') {
     $u = need();

@@ -142,7 +142,9 @@ function current_user() {
   static $u = false;
   if ($u !== false) return $u;
   $h = $_SERVER['HTTP_AUTHORIZATION'] ?? ($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
-  $t = str_starts_with($h, 'Bearer ') ? substr($h, 7) : ($_GET['t'] ?? '');
+  if (!$h && function_exists('apache_request_headers')) { foreach (apache_request_headers() as $k => $v) if (strtolower($k) === 'authorization') $h = $v; }
+  $t = $_SERVER['HTTP_X_DK_TOKEN'] ?? '';
+  if (!$t) $t = str_starts_with($h, 'Bearer ') ? substr($h, 7) : ($_GET['t'] ?? '');
   $u = null;
   if ($t) {
     $u = one('SELECT u.* FROM tokens t JOIN users u ON u.id=t.user_id WHERE t.token=?', [$t]);
