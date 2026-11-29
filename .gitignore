@@ -1,0 +1,7 @@
+public_html/api/config.php
+public_html/api/uploads/private/*
+!public_html/api/uploads/private/.keep
+public_html/uploads/*
+!public_html/uploads/.htaccess
+!public_html/uploads/.keep
+*.sqlite

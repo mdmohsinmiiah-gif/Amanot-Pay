@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ঢাকা কিচেন — মালয়েশিয়ায় বাংলা খাবার</title>
+<meta name="description" content="মালয়েশিয়ার বাংলা রেস্টুরেন্ট ও হোমমেড খাবার এক জায়গায়। অর্ডার করুন Touch 'n Go, ব্যাংক বা ক্যাশ অন ডেলিভারিতে।">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta property="og:title" content="ঢাকা কিচেন — বাংলা খাবার">
+<meta property="og:description" content="মালয়েশিয়ায় ঘরের স্বাদের বাংলা খাবার">
+<style>
+@font-face{font-family:AB;src:url(fonts/anek-bangla-bengali-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:AB;src:url(fonts/anek-bangla-bengali-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:AB;src:url(fonts/anek-bangla-bengali-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--g:#0b6e4f;--g2:#085a40;--gl:#e6f3ee;--s:#f4a300;--sl:#fff3d6;--r:#c0392b;--bg:#fffaf2;--card:#fff;--t:#1f2a24;--m:#6b7770;--b:#ece5d8;--sh:0 4px 18px rgba(40,30,10,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--t);font-family:NB,system-ui,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3,.hd{font-family:AB,NB,sans-serif;font-weight:700;line-height:1.25}
+a{color:var(--g);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:30;background:var(--g);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-family:AB;font-weight:800;font-size:21px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{display:block;font-family:NB;font-weight:400;font-size:11px;opacity:.85;margin-top:-3px}
+.sp{flex:1}
+.icbtn{position:relative;background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:19px}
+.icbtn .dot{position:absolute;top:-4px;right:-4px;background:var(--s);color:#222;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--g);color:#fff;font-family:AB;font-size:16px;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn.s{background:var(--s);color:#2a1f00}.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.r{background:var(--r)}.btn.ghost{background:transparent;color:var(--g);padding:8px 10px}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}.btn.full{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+main{padding:16px 0 96px;min-height:70vh}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px;border:1px solid var(--b)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:1fr 1fr}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.hero{background:linear-gradient(135deg,#0b6e4f,#13895f 55%,#f4a300 160%);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero h1{font-size:27px;font-weight:800}.hero p{opacity:.92;margin-top:4px}
+.hero .deco{position:absolute;right:-10px;bottom:-26px;font-size:110px;opacity:.22;transform:rotate(-12deg)}
+.search{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.search input,.search select{flex:1;min-width:140px;border:0;border-radius:12px;padding:12px 14px;background:#fff;color:#222}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1.5px solid var(--b);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.rc{overflow:hidden;padding:0;cursor:pointer;transition:.15s}
+.rc:hover{transform:translateY(-2px)}
+.ban{height:130px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:10px}
+.ban .tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.95);color:var(--g);border-radius:9px;padding:2px 9px;font-size:12px;font-weight:700}
+.ban .deco{position:absolute;right:14px;bottom:6px;font-size:64px;opacity:.9;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+.ban .closed{position:absolute;inset:0;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;font-family:AB;font-size:20px}
+.logo{width:56px;height:56px;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:var(--sh);object-fit:cover;display:grid;place-items:center;font-family:AB;font-weight:800;color:var(--g);font-size:22px;overflow:hidden}
+.rc .body{padding:12px 14px 14px}
+.rc h3{font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--m);font-size:13px;margin-top:4px}
+.mini{display:flex;gap:6px;margin-top:10px;overflow:hidden}
+.mini span{background:var(--sl);border-radius:8px;padding:3px 8px;font-size:12.5px;white-space:nowrap}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--b)}
+.item:last-child{border:0}
+.thumb{width:88px;height:88px;border-radius:14px;flex:none;object-fit:cover;background:var(--sl);display:grid;place-items:center;font-size:40px}
+.item h4{font-family:AB;font-size:17px}
+.item .d{color:var(--m);font-size:13px}
+.price{font-family:AB;font-weight:800;color:var(--g);font-size:17px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--g);border-radius:11px;overflow:hidden}
+.qty button{border:0;background:var(--gl);color:var(--g);width:34px;height:32px;font-size:18px;font-weight:700;cursor:pointer}
+.qty b{min-width:30px;text-align:center}
+.cartbar{position:fixed;left:12px;right:12px;bottom:76px;z-index:25;max-width:680px;margin:0 auto;background:var(--s);color:#2a1f00;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer;font-family:AB;font-weight:700}
+nav.bot{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.bot a{flex:1;text-align:center;color:var(--m);font-size:11.5px;padding:4px 0;border-radius:10px}
+nav.bot a i{display:block;font-style:normal;font-size:21px;line-height:1.2}
+nav.bot a.on{color:var(--g);font-weight:700;background:var(--gl)}
+label{display:block;font-weight:600;font-size:13.5px;margin:10px 0 4px}
+input.f,select.f,textarea.f{width:100%;border:1.5px solid var(--b);border-radius:12px;padding:11px 12px;background:#fff}
+input.f:focus,select.f:focus,textarea.f:focus{outline:0;border-color:var(--g)}
+textarea.f{min-height:80px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--m)}.small{font-size:13px}.center{text-align:center}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:700;background:var(--gl);color:var(--g)}
+.pill.w{background:#fff1d0;color:#8a5a00}.pill.r{background:#fde2df;color:#a3291c}.pill.gr{background:#eee;color:#555}.pill.b{background:#e3ecff;color:#2346a0}
+.stat{padding:14px}.stat b{display:block;font-family:AB;font-size:24px;color:var(--g)}.stat span{color:var(--m);font-size:13px}
+.tl{border-left:3px solid var(--gl);margin-left:8px;padding-left:16px}
+.tl div{position:relative;padding:4px 0 10px}
+.tl div:before{content:'';position:absolute;left:-23px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--g)}
+.steps{display:flex;gap:4px;margin:12px 0}.steps i{flex:1;height:7px;border-radius:5px;background:var(--b)}.steps i.on{background:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--b);vertical-align:top}
+th{font-size:12.5px;color:var(--m);font-weight:700}
+.tbl{overflow-x:auto}
+.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:60;background:#1f2a24;color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;font-weight:600;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 28px}
+@media(min-width:700px){.modal{align-items:center}.modal .sheet{border-radius:22px}}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--b);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer}
+.opt.on{border-color:var(--g);background:var(--gl)}
+.opt input{margin-top:4px;accent-color:var(--g)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tabs a{white-space:nowrap;padding:8px 14px;border-radius:12px;background:#fff;border:1px solid var(--b);font-weight:600;color:var(--t);font-size:14px}
+.tabs a.on{background:var(--g);color:#fff;border-color:var(--g)}
+.soc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.soc a{border-radius:20px;padding:6px 14px;color:#fff;font-weight:700;font-size:13px}
+footer{background:#163b2e;color:#d8e8e0;padding:26px 0 110px;margin-top:20px;text-align:center}
+footer a{color:#fff}
+.empty{text-align:center;padding:40px 10px;color:var(--m)}.empty div{font-size:52px}
+.skel{height:180px;border-radius:18px;background:linear-gradient(90deg,#f2ece1,#faf6ee,#f2ece1);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.kv{display:flex;justify-content:space-between;padding:5px 0}
+.kv.tot{border-top:2px solid var(--b);margin-top:6px;padding-top:9px;font-family:AB;font-weight:800;font-size:18px}
+.note{background:var(--sl);border-radius:12px;padding:10px 12px;font-size:14px}
+.hide{display:none!important}
+.sw{position:relative;display:inline-block;width:50px;height:28px}.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s;cursor:pointer}
+.sw span:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--g)}.sw input:checked+span:before{transform:translateX(22px)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><img src="icon.svg" alt=""><div>ঢাকা কিচেন<small>বাংলা খাবার · মালয়েশিয়া</small></div></a>
+  <div class="sp"></div>
+  <button class="icbtn" id="bellBtn" title="নোটিফিকেশন" onclick="go('#/notifications')">🔔<span class="dot hide" id="bellDot"></span></button>
+  <button class="icbtn" id="userBtn" title="অ্যাকাউন্ট" onclick="go(S.user?'#/profile':'#/login')">👤</button>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<div id="cartbar"></div>
+<footer id="foot"></footer>
+<nav class="bot" id="nav"></nav>
+<div id="modal"></div>
+<script>
+'use strict';
+// ================== মৌলিক ==================
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BN = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const rm = v => 'RM ' + Number(v || 0).toFixed(2);
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const S = { token: store.get('dk_token', ''), user: store.get('dk_user', null), cfg: null, cart: store.get('dk_cart', { rid: null, rname: '', items: {} }), lastNotif: store.get('dk_ln', 0), restaurant: null };
+const EMO = { 'বিরিয়ানি': '🍛', 'ভাত-তরকারি': '🍚', 'পিঠা': '🥮', 'নাস্তা': '🥟', 'মিষ্টি': '🍮', 'পানীয়': '🥤', 'আচার': '🫙', 'মাছ': '🐟', 'মাংস': '🍖' };
+const emo = c => EMO[c] || '🍽️';
+const PM = { tng: 'Touch ’n Go eWallet', bank: 'ব্যাংক / DuitNow ট্রান্সফার', cod: 'ক্যাশ অন ডেলিভারি' };
+const PAYST = { unpaid: ['পেমেন্ট বাকি', 'r'], submitted: ['যাচাই হচ্ছে', 'w'], paid: ['পেমেন্ট হয়েছে', ''], cod: ['নগদ — ডেলিভারিতে', 'b'], refund_due: ['টাকা ফেরত দিতে হবে', 'r'], refunded: ['টাকা ফেরত দেওয়া হয়েছে', 'gr'] };
+const DMODE = { own_rider: 'নিজস্ব ডেলিভারি ম্যান', courier: 'কুরিয়ার', partner_self: 'রেস্টুরেন্ট নিজে', pickup: 'কাস্টমার নিজে নেবেন' };
+const ST_ORDER = ['pending', 'accepted', 'preparing', 'ready', 'on_the_way', 'delivered'];
+const stCls = s => ({ pending: 'w', delivered: '', cancelled: 'gr', rejected: 'r', on_the_way: 'b' }[s] ?? 'w');
+const fmtT = t => { if (!t) return ''; const d = new Date(t.replace(' ', 'T')); return BN(d.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })); };
+const img = p => p ? esc(p) : '';
+const ROLE_BN = { customer: 'কাস্টমার', partner: 'পার্টনার', rider: 'ডেলিভারি ম্যান', admin: 'অ্যাডমিন' };
+
+async function api(path, opt = {}) {
+  const o = { method: opt.method || (opt.body || opt.form ? 'POST' : 'GET'), headers: {} };
+  if (S.token) o.headers.Authorization = 'Bearer ' + S.token;
+  if (opt.form) o.body = opt.form;
+  else if (opt.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opt.body); }
+  const [p, qs] = path.split('?');
+  let res, data;
+  try { res = await fetch('api/?r=' + p + (qs ? '&' + qs : ''), o); data = await res.json(); }
+  catch (e) { throw new Error('ইন্টারনেট সংযোগ দেখুন'); }
+  if (res.status === 401 && S.token) { logout(true); }
+  if (!res.ok || data.error) throw new Error(data.error || 'সমস্যা হয়েছে');
+  return data;
+}
+function toast(m, ms = 3200) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
+function go(h) { location.hash = h; }
+function modal(html) { $('#modal').innerHTML = `<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`; }
+function closeModal() { $('#modal').innerHTML = ''; }
+async function act(fn, btn) { if (btn) btn.disabled = true; try { await fn(); } catch (e) { toast('⚠️ ' + e.message, 4500); } finally { if (btn) btn.disabled = false; } }
+function setSession(t, u) { S.token = t; S.user = u; store.set('dk_token', t); store.set('dk_user', u); }
+function logout(silent) { api('auth/logout').catch(() => {}); setSession('', null); S.restaurant = null; if (!silent) toast('লগআউট হয়েছে'); go('#/'); }
+const fd = (formEl, extra = {}) => { const f = new FormData(formEl); for (const k in extra) f.append(k, extra[k]); return f; };
+const empty = (e, m, extra = '') => `<div class="empty"><div>${e}</div><p>${m}</p>${extra}</div>`;
+
+// ================== কার্ট ==================
+function saveCart() { store.set('dk_cart', S.cart); drawCartBar(); }
+function cartCount() { return Object.values(S.cart.items).reduce((a, x) => a + x.qty, 0); }
+function cartTotal() { return Object.values(S.cart.items).reduce((a, x) => a + x.qty * x.price, 0); }
+function addItem(r, it, d) {
+  if (S.cart.rid && S.cart.rid !== r.id && cartCount()) {
+    if (!confirm(`কার্টে "${S.cart.rname}"-এর খাবার আছে। নতুন রেস্টুরেন্ট থেকে অর্ডার করলে আগের কার্ট খালি হবে। চালিয়ে যাবেন?`)) return;
+    S.cart = { rid: null, rname: '', items: {} };
+  }
+  S.cart.rid = r.id; S.cart.rname = r.name;
+  const c = S.cart.items[it.id] || { id: it.id, name: it.name, price: +it.price, unit: it.unit, qty: 0 };
+  c.qty += d; if (c.qty <= 0) delete S.cart.items[it.id]; else S.cart.items[it.id] = c;
+  if (!cartCount()) S.cart = { rid: null, rname: '', items: {} };
+  saveCart();
+}
+function drawCartBar() {
+  const n = cartCount(), h = location.hash;
+  $('#cartbar').innerHTML = n && !h.startsWith('#/cart') && !h.startsWith('#/order') && (!S.user || S.user.role === 'customer') ?
+    `<div class="cartbar" onclick="go('#/cart')"><span>🛒 ${BN(n)}টি খাবার · ${esc(S.cart.rname)}</span><span class="sp"></span><span>${rm(cartTotal())} ➜</span></div>` : '';
+}
+
+// ================== ন্যাভিগেশন ==================
+function drawNav() {
+  const r = S.user?.role || 'guest', h = location.hash || '#/';
+  const sets = {
+    guest: [['#/', '🏠', 'হোম'], ['#/cart', '🛒', 'কার্ট'], ['#/join', '🤝', 'পার্টনার হোন'], ['#/login', '👤', 'লগইন']],
+    customer: [['#/', '🏠', 'হোম'], ['#/cart', '🛒', 'কার্ট'], ['#/orders', '🧾', 'আমার অর্ডার'], ['#/profile', '👤', 'প্রোফাইল']],
+    partner: [['#/partner', '📊', 'ড্যাশবোর্ড'], ['#/partner/orders', '🧾', 'অর্ডার'], ['#/partner/menu', '🍛', 'মেনু'], ['#/partner/wallet', '👛', 'ওয়ালেট'], ['#/partner/profile', '🏪', 'দোকান']],
+    rider: [['#/rider', '🛵', 'ডেলিভারি'], ['#/', '🏠', 'হোম'], ['#/notifications', '🔔', 'নোটিফিকেশন'], ['#/profile', '👤', 'প্রোফাইল']],
+    admin: [['#/admin', '📊', 'ড্যাশবোর্ড'], ['#/admin/orders', '🧾', 'অর্ডার'], ['#/admin/partners', '🏪', 'পার্টনার'], ['#/admin/wallets', '👛', 'হিসাব'], ['#/admin/settings', '⚙️', 'সেটিংস']],
+  };
+  $('#nav').innerHTML = sets[r].map(([href, i, t]) => `<a href="${href}" class="${h === href || (href !== '#/' && h.startsWith(href + '/') && href.split('/').length > 2) ? 'on' : ''}"><i>${i}</i>${t}</a>`).join('');
+}
+function drawFoot() {
+  const c = S.cfg; if (!c) return;
+  const so = c.social || {}, col = { facebook: '#1877f2', tiktok: '#111', youtube: '#e62117', linkedin: '#0a66c2', instagram: '#c13584', whatsapp: '#25d366' };
+  const names = { facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', linkedin: 'LinkedIn', instagram: 'Instagram', whatsapp: 'WhatsApp' };
+  const links = Object.keys(names).filter(k => so[k]).map(k => `<a target="_blank" rel="noopener" style="background:${col[k]}" href="${esc(k === 'whatsapp' && !/^https?:/.test(so[k]) ? 'https://wa.me/' + so[k].replace(/\D/g, '') : so[k])}">${names[k]}</a>`).join('');
+  $('#foot').innerHTML = `<div class="wrap"><div class="hd" style="font-size:20px;color:#fff">${esc(c.app?.name || 'ঢাকা কিচেন')}</div><p class="small" style="margin:4px 0 12px">${esc(c.app?.tagline || '')}</p>
+  ${links ? `<div class="soc">${links}</div>` : ''}<p class="small" style="margin-top:14px">পেমেন্ট: Touch ’n Go · ব্যাংক/DuitNow · ক্যাশ অন ডেলিভারি<br>রেস্টুরেন্ট বা হোমমেড খাবার বিক্রি করতে চান? <a href="#/join">পার্টনার হোন</a></p>
+  <p class="small" style="opacity:.7;margin-top:10px">© ${BN(new Date().getFullYear())} ঢাকা কিচেন</p></div>`;
+}
+
+// ================== রাউটার ==================
+const routes = [];
+const on = (re, fn) => routes.push([re, fn]);
+async function router() {
+  const h = location.hash || '#/';
+  drawNav(); drawCartBar(); closeModal();
+  window.scrollTo(0, 0);
+  for (const [re, fn] of routes) { const m = h.match(re); if (m) { $('#app').innerHTML = '<div class="skel"></div>'; try { await fn(...m.slice(1)); } catch (e) { $('#app').innerHTML = empty('😕', esc(e.message), `<a class="btn o" href="#/">হোমে ফিরুন</a>`); } return; } }
+  $('#app').innerHTML = empty('🤔', 'পাতাটি পাওয়া যায়নি', `<a class="btn" href="#/">হোম</a>`);
+}
+window.addEventListener('hashchange', router);
+function needLogin(roles) { if (!S.user) { store.set('dk_after', location.hash); go('#/login'); throw new Error('লগইন করুন'); } if (roles && !roles.includes(S.user.role)) throw new Error('এই পাতাটি আপনার জন্য নয়'); }
+
+// ================== হোম ==================
+let homeF = { district: store.get('dk_district', ''), kind: '', q: '' };
+on(/^#\/?$/, async () => {
+  if (S.user?.role === 'partner') return go('#/partner');
+  if (S.user?.role === 'admin' && !store.get('dk_admin_home', 0)) { store.set('dk_admin_home', 1); }
+  const c = S.cfg;
+  $('#app').innerHTML = `
+  <section class="hero"><div class="deco">🍛</div>
+    <h1>ঘরের স্বাদ, মালয়েশিয়ায় 🇲🇾</h1><p>বাংলা রেস্টুরেন্ট আর হোমমেড খাবার — এক জায়গায়, আপনার দরজায়।</p>
+    <div class="search"><input id="q" placeholder="খাবার বা রেস্টুরেন্ট খুঁজুন… (যেমন: বিরিয়ানি)" value="${esc(homeF.q)}">
+    <select id="dist"><option value="">📍 সব এলাকা</option>${c.districts.map(d => `<option ${d === homeF.district ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></div>
+  </section>
+  <div class="chips"><span class="chip ${!homeF.kind ? 'on' : ''}" data-k="">সব</span><span class="chip ${homeF.kind === 'restaurant' ? 'on' : ''}" data-k="restaurant">🏪 রেস্টুরেন্ট</span><span class="chip ${homeF.kind === 'home' ? 'on' : ''}" data-k="home">🏠 হোমমেড</span></div>
+  <div class="between" style="margin:6px 0 10px"><h2 style="font-size:20px">রেস্টুরেন্ট ও রাঁধুনি</h2><span class="muted small" id="cnt"></span></div>
+  <div class="grid g3" id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`;
+  let tm;
+  $('#q').oninput = e => { clearTimeout(tm); tm = setTimeout(() => { homeF.q = e.target.value.trim(); loadList(); }, 350); };
+  $('#dist').onchange = e => { homeF.district = e.target.value; store.set('dk_district', homeF.district); loadList(); };
+  document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => { homeF.kind = ch.dataset.k; document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === ch)); loadList(); });
+  loadList();
+});
+function banner(r, h = 130) {
+  const bg = r.banner ? `background-image:url('${img(r.banner)}')` : `background:linear-gradient(135deg,${r.kind === 'home' ? '#f4a300,#e36c0a' : '#0b6e4f,#2a9d72'})`;
+  return `<div class="ban" style="${bg};height:${h}px">${r.kind === 'home' ? '<span class="tag">🏠 হোমমেড</span>' : '<span class="tag">🏪 রেস্টুরেন্ট</span>'}
+  ${r.logo ? `<img class="logo" src="${img(r.logo)}" alt="">` : `<div class="logo">${esc((r.name || '?').trim()[0])}</div>`}
+  ${r.banner ? '' : `<span class="deco">${r.kind === 'home' ? '🍲' : '🍛'}</span>`}${+r.is_open ? '' : '<div class="closed">এখন বন্ধ</div>'}</div>`;
+}
+async function loadList() {
+  const p = new URLSearchParams(); if (homeF.district) p.set('district', homeF.district); if (homeF.kind) p.set('kind', homeF.kind); if (homeF.q) p.set('q', homeF.q);
+  const { restaurants } = await api('restaurants?' + p);
+  if (!$('#list')) return;
+  $('#cnt').textContent = BN(restaurants.length) + 'টি';
+  $('#list').innerHTML = restaurants.length ? restaurants.map(r => `
+   <div class="card rc" onclick="go('#/r/${r.id}')">${banner(r)}
+    <div class="body"><h3>${esc(r.name)}</h3>
+     <div class="meta"><span>📍 ${esc(r.district || '')}</span><span>⏱ ${BN(r.eta)}–${BN(r.eta + 15)} মিনিট</span><span>🛵 ${+r.delivery_fee ? rm(r.delivery_fee) : 'ফ্রি ডেলিভারি'}</span>${+r.min_order ? `<span>ন্যূনতম ${rm(r.min_order)}</span>` : ''}</div>
+     <div class="mini">${r.top_items.map(i => `<span>${esc(i.name)} · ${rm(i.price)}</span>`).join('')}</div>
+    </div></div>`).join('') : `<div class="card" style="grid-column:1/-1">${empty('🍽️', homeF.q || homeF.district ? 'এই খোঁজে কিছু পাওয়া যায়নি। অন্য এলাকা বা শব্দ দিয়ে দেখুন।' : 'শিগগিরই রেস্টুরেন্ট যুক্ত হবে।')}</div>`;
+}
+
+// ================== রেস্টুরেন্ট পাতা ==================
+on(/^#\/r\/(\d+)$/, async id => {
+  const r = await api('restaurant/' + id); S.restaurant = r;
+  const cats = [...new Set(r.items.map(i => i.category || 'অন্যান্য'))];
+  const so = r.social || {}; const sl = Object.entries(so).filter(([, v]) => v);
+  const share = encodeURIComponent(location.href);
+  $('#app').innerHTML = `
+  <div class="card rc" style="cursor:default">${banner(r, 170)}
+   <div class="body"><h1 style="font-size:24px">${esc(r.name)}</h1>
+    <p class="muted">${esc(r.description || '')}</p>
+    <div class="meta"><span>📍 ${esc(r.district || '')}${r.address ? ', ' + esc(r.address) : ''}</span><span>🕒 ${esc(r.hours || '')}</span><span>⏱ রান্না ও ডেলিভারি ${BN(r.eta)}–${BN(r.eta + 15)} মিনিট</span><span>🛵 ডেলিভারি ${+r.delivery_fee ? rm(r.delivery_fee) : 'ফ্রি'}</span>${+r.min_order ? `<span>ন্যূনতম অর্ডার ${rm(r.min_order)}</span>` : ''}</div>
+    <div class="row" style="margin-top:10px">${sl.map(([k, v]) => `<a class="pill" target="_blank" rel="noopener" href="${esc(k === 'whatsapp' && !/^https?:/.test(v) ? 'https://wa.me/' + v.replace(/\D/g, '') : v)}">${esc(k)}</a>`).join('')}
+     <a class="pill w" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${share}">Facebook-এ শেয়ার</a>
+     <a class="pill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(r.name + ' — ঢাকা কিচেন ')}${share}">WhatsApp-এ শেয়ার</a></div>
+    ${+r.is_open ? '' : '<p class="note" style="margin-top:10px">⏸ রেস্টুরেন্টটি এখন অর্ডার নিচ্ছে না। পরে আবার দেখুন।</p>'}
+   </div></div>
+  <div class="chips" style="margin-top:14px">${cats.map(c => `<a class="chip" href="javascript:void 0" onclick="document.getElementById('c-${btoa(unescape(encodeURIComponent(c))).replace(/=/g, '')}').scrollIntoView({behavior:'smooth',block:'start'})">${emo(c)} ${esc(c)}</a>`).join('')}</div>
+  ${cats.map(c => `<div class="card" style="margin-top:12px;scroll-margin-top:70px" id="c-${btoa(unescape(encodeURIComponent(c))).replace(/=/g, '')}"><h2 style="font-size:19px">${emo(c)} ${esc(c)}</h2>
+    ${r.items.filter(i => (i.category || 'অন্যান্য') === c).map(i => itemRow(r, i)).join('')}</div>`).join('') || `<div class="card">${empty('🍽️', 'মেনু শিগগিরই আসছে')}</div>`}`;
+});
+function itemRow(r, i) {
+  const q = S.cart.rid === r.id ? (S.cart.items[i.id]?.qty || 0) : 0;
+  const ok = +i.is_available && +r.is_open;
+  return `<div class="item" id="it-${i.id}">
+   ${i.image ? `<img class="thumb" src="${img(i.image)}" alt="" loading="lazy">` : `<div class="thumb">${emo(i.category)}</div>`}
+   <div style="flex:1;min-width:0"><h4>${esc(i.name)}</h4>
+    <div class="d">${esc(i.description || '')}</div>
+    <div class="meta">${i.unit ? `<span>📦 ${esc(i.unit)}</span>` : ''}<span>⏱ ${BN(i.prep_minutes || r.prep_minutes)} মিনিটে প্রস্তুত</span></div>
+    <div class="between" style="margin-top:6px"><span class="price">${rm(i.price)}</span>
+     ${!ok ? `<span class="pill gr">${+i.is_available ? 'বন্ধ' : 'শেষ'}</span>` : q ? `<span class="qty"><button onclick="chg(${i.id},-1)">−</button><b>${BN(q)}</b><button onclick="chg(${i.id},1)">+</button></span>` : `<button class="btn sm" onclick="chg(${i.id},1)">+ যোগ করুন</button>`}
+    </div></div></div>`;
+}
+function chg(id, d) {
+  if (S.user && S.user.role !== 'customer' && S.user.role !== 'admin') { toast('অর্ডার করতে কাস্টমার অ্যাকাউন্ট দিয়ে লগইন করুন'); return; }
+  const r = S.restaurant, it = r.items.find(x => x.id == id);
+  addItem(r, it, d);
+  $('#it-' + id).outerHTML = itemRow(r, it);
+}
+
+// ================== কার্ট ও চেকআউট ==================
+on(/^#\/cart$/, async () => {
+  const items = Object.values(S.cart.items);
+  if (!items.length) { $('#app').innerHTML = `<div class="card">${empty('🛒', 'কার্ট খালি। পছন্দের খাবার যোগ করুন।', '<a class="btn" href="#/">খাবার দেখুন</a>')}</div>`; return; }
+  const r = await api('restaurant/' + S.cart.rid); S.restaurant = r;
+  const c = S.cfg, u = S.user || {};
+  const sub = cartTotal(); let fee = +r.delivery_fee; if (+c.delivery.free_above && sub >= +c.delivery.free_above) fee = 0;
+  const pay = c.payment;
+  const pmOpt = (k, title, inner) => pay[k]?.enabled ? `<label class="opt" data-pm="${k}"><input type="radio" name="payment_method" value="${k}"><div style="flex:1"><b>${title}</b><div class="small muted">${esc(pay[k].note || '')}</div><div class="pmx hide" style="margin-top:8px">${inner}</div></div></label>` : '';
+  $('#app').innerHTML = `
+  <div class="grid g2">
+  <div>
+   <div class="card"><div class="between"><h2 style="font-size:19px">🛒 ${esc(r.name)}</h2><a class="small" href="#/r/${r.id}">+ আরও যোগ করুন</a></div>
+    ${items.map(i => `<div class="between" style="padding:9px 0;border-bottom:1px dashed var(--b)"><div><b>${esc(i.name)}</b><div class="small muted">${esc(i.unit || '')} · ${rm(i.price)}</div></div>
+     <div class="row"><span class="qty"><button onclick="cartChg(${i.id},-1)">−</button><b>${BN(i.qty)}</b><button onclick="cartChg(${i.id},1)">+</button></span><b style="min-width:72px;text-align:right">${rm(i.qty * i.price)}</b></div></div>`).join('')}
+    <div style="margin-top:10px"><div class="kv"><span>খাবারের দাম</span><b>${rm(sub)}</b></div><div class="kv"><span>ডেলিভারি চার্জ</span><b>${fee ? rm(fee) : 'ফ্রি'}</b></div>
+    <div class="kv tot"><span>মোট</span><span>${rm(sub + fee)}</span></div>
+    <p class="small muted">⏱ আনুমানিক ${BN(r.eta)}–${BN(r.eta + 15)} মিনিটে পৌঁছাবে${+r.min_order && sub < +r.min_order ? `<br><b style="color:var(--r)">ন্যূনতম অর্ডার ${rm(r.min_order)} — আরও ${rm(r.min_order - sub)} যোগ করুন</b>` : ''}</p></div>
+   </div>
+  </div>
+  <form class="card" id="co" onsubmit="return false">
+   <h2 style="font-size:19px">📍 ডেলিভারির তথ্য</h2>
+   ${!S.user ? `<p class="note" style="margin-top:8px">অর্ডার করতে <a href="#/login" onclick="store.set('dk_after','#/cart')">লগইন</a> বা <a href="#/join?c=1" onclick="store.set('dk_after','#/cart')">নতুন অ্যাকাউন্ট খুলুন</a> (মাত্র ৩০ সেকেন্ড)।</p>` : ''}
+   <label>নাম</label><input class="f" name="name" value="${esc(u.name || '')}" required>
+   <label>মোবাইল (WhatsApp)</label><input class="f" name="phone" inputmode="tel" value="${esc(u.phone ? '+' + u.phone : '')}" placeholder="+60 1x-xxx xxxx" required>
+   <label>এলাকা</label><select class="f" name="district">${c.districts.map(d => `<option ${d === (u.district || homeF.district || r.district) ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+   <label>পূর্ণ ঠিকানা (বাসা/ইউনিট, রাস্তা, এলাকা)</label><textarea class="f" name="address" required placeholder="যেমন: Unit 12-3, Block B, Jalan Ipoh, Kuala Lumpur">${esc(u.address || '')}</textarea>
+   <div class="row" style="margin-top:6px"><button type="button" class="btn o sm" id="locBtn">📍 আমার লোকেশন দিন</button><span class="small muted" id="locTxt">রাইডারের সুবিধার জন্য (ঐচ্ছিক)</span></div>
+   <input type="hidden" name="lat"><input type="hidden" name="lng">
+   <label>রাঁধুনি/রাইডারের জন্য নোট (ঐচ্ছিক)</label><input class="f" name="note" placeholder="যেমন: ঝাল কম, গেটের সামনে কল দিন">
+   <h2 style="font-size:19px;margin-top:16px">💳 পেমেন্ট</h2>
+   ${pmOpt('tng', 'Touch ’n Go eWallet', `${pay.tng.qr ? `<img src="${img(pay.tng.qr)}" alt="QR" style="width:180px;border-radius:12px;border:1px solid var(--b);margin-bottom:6px">` : ''}<div class="small">নাম: <b>${esc(pay.tng.name || '—')}</b><br>নম্বর: <b>${esc(pay.tng.number || '—')}</b><br>পরিমাণ: <b>${rm(sub + fee)}</b></div><label>ট্রানজেকশন রেফারেন্স নম্বর</label><input class="f" name="ref_tng" placeholder="TNG Ref No.">`)}
+   ${pmOpt('bank', 'ব্যাংক / DuitNow ট্রান্সফার', `<div class="small">ব্যাংক: <b>${esc(pay.bank.bank || '—')}</b><br>অ্যাকাউন্টের নাম: <b>${esc(pay.bank.account_name || '—')}</b><br>অ্যাকাউন্ট নম্বর: <b>${esc(pay.bank.account_no || '—')}</b><br>পরিমাণ: <b>${rm(sub + fee)}</b></div><label>ট্রান্সফারের রেফারেন্স নম্বর</label><input class="f" name="ref_bank" placeholder="Reference No.">`)}
+   ${pmOpt('cod', 'ক্যাশ অন ডেলিভারি', '')}
+   <p class="small muted" style="margin-top:8px">TNG বা ব্যাংকে পাঠানোর পর অর্ডার পাতায় স্ক্রিনশটও দিতে পারবেন। পেমেন্ট যাচাই হলে নোটিফিকেশন পাবেন।</p>
+   <button class="btn s full" style="margin-top:14px;font-size:18px" id="placeBtn">✅ অর্ডার নিশ্চিত করুন · ${rm(sub + fee)}</button>
+  </form></div>`;
+  document.querySelectorAll('.opt').forEach(o => o.onclick = () => { document.querySelectorAll('.opt').forEach(x => { x.classList.toggle('on', x === o); x.querySelector('.pmx')?.classList.toggle('hide', x !== o); }); o.querySelector('input').checked = true; });
+  $('#locBtn').onclick = () => { if (!navigator.geolocation) return toast('এই ডিভাইসে লোকেশন নেই'); $('#locTxt').textContent = 'খুঁজছি…'; navigator.geolocation.getCurrentPosition(p => { const f = $('#co'); f.lat.value = p.coords.latitude.toFixed(6); f.lng.value = p.coords.longitude.toFixed(6); $('#locTxt').textContent = '✅ লোকেশন যুক্ত হয়েছে'; }, () => { $('#locTxt').textContent = 'লোকেশন পাওয়া যায়নি (অনুমতি দিন)'; }, { enableHighAccuracy: true, timeout: 12000 }); };
+  $('#placeBtn').onclick = e => act(async () => {
+    if (!S.user) { store.set('dk_after', '#/cart'); go('#/login'); throw new Error('অর্ডার করতে আগে লগইন করুন'); }
+    const f = $('#co'); const pm = f.payment_method?.value || (document.querySelector('input[name=payment_method]:checked') || {}).value;
+    if (!pm) throw new Error('পেমেন্টের পদ্ধতি বাছাই করুন');
+    if (!f.address.value.trim()) throw new Error('ঠিকানা লিখুন');
+    const body = { restaurant_id: S.cart.rid, items: items.map(i => ({ id: i.id, qty: i.qty })), name: f.name.value, phone: f.phone.value, district: f.district.value, address: f.address.value, note: f.note.value, lat: f.lat.value, lng: f.lng.value, payment_method: pm, payment_ref: pm === 'tng' ? f.ref_tng?.value : pm === 'bank' ? f.ref_bank?.value : '' };
+    const res = await api('orders', { body });
+    S.cart = { rid: null, rname: '', items: {} }; saveCart();
+    toast('🎉 অর্ডার পাঠানো হয়েছে! ' + res.code);
+    go('#/order/' + res.id);
+  }, e.target);
+});
+function cartChg(id, d) { const it = S.cart.items[id]; addItem({ id: S.cart.rid, name: S.cart.rname }, it, d); router(); }
+
+// ================== লগইন / যোগদান ==================
+on(/^#\/login$/, async () => {
+  $('#app').innerHTML = `<div class="card" style="max-width:440px;margin:10px auto"><h1 style="font-size:24px">স্বাগতম 👋</h1><p class="muted">মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
+  <form id="lf" onsubmit="return false"><label>মোবাইল নম্বর</label><input class="f" name="phone" inputmode="tel" placeholder="01x-xxx xxxx" required autocomplete="username">
+  <label>পাসওয়ার্ড</label><input class="f" type="password" name="password" required autocomplete="current-password">
+  <button class="btn full" style="margin-top:14px" id="lb">লগইন</button></form>
+  <p class="center" style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="#/join?c=1"><b>কাস্টমার অ্যাকাউন্ট খুলুন</b></a></p>
+  <p class="center small muted" style="margin-top:6px">রেস্টুরেন্ট/হোমমেড বিক্রেতা? <a href="#/join">পার্টনার হিসেবে যোগ দিন</a></p></div>`;
+  $('#lb').onclick = e => act(async () => { const f = $('#lf'); const r = await api('auth/login', { body: { phone: f.phone.value, password: f.password.value } }); afterLogin(r); }, e.target);
+});
+function afterLogin(r) {
+  setSession(r.token, r.user); toast('স্বাগতম, ' + r.user.name); startPolling(); askNotifPermission();
+  const after = store.get('dk_after', ''); store.set('dk_after', '');
+  go(after || { partner: '#/partner', admin: '#/admin', rider: '#/rider' }[r.user.role] || '#/');
+}
+on(/^#\/join(\?c=1)?$/, async c => {
+  const asCust = !!c, d = S.cfg.districts;
+  $('#app').innerHTML = `<div class="card" style="max-width:520px;margin:10px auto">
+  <div class="tabs"><a href="#/join?c=1" class="${asCust ? 'on' : ''}">🍽️ কাস্টমার</a><a href="#/join" class="${asCust ? '' : 'on'}">🤝 পার্টনার (বিক্রেতা)</a></div>
+  ${asCust ? `<h1 style="font-size:22px">নতুন অ্যাকাউন্ট</h1><p class="muted">অর্ডার করতে ও অর্ডারের খবর পেতে</p>` :
+  `<h1 style="font-size:22px">ঢাকা কিচেনে বিক্রি করুন</h1><p class="muted">আপনার রেস্টুরেন্ট বা বাসার রান্না হাজারো বাংলাভাষী কাস্টমারের কাছে পৌঁছে দিন। প্রতি বিক্রিতে মাত্র ${BN(10)}% সার্ভিস চার্জ, বাকি সব আপনার।</p>`}
+  <form id="jf" onsubmit="return false">
+   ${asCust ? '' : `<label>রেস্টুরেন্ট / কিচেনের নাম</label><input class="f" name="restaurant_name" required placeholder="যেমন: আম্মার হেঁশেল">
+   <label>ধরন</label><select class="f" name="kind"><option value="restaurant">🏪 রেস্টুরেন্ট</option><option value="home">🏠 হোমমেড (বাসা থেকে)</option></select>
+   <label>ছোট বিবরণ</label><input class="f" name="description" placeholder="কী ধরনের খাবার রান্না করেন">`}
+   <label>আপনার নাম</label><input class="f" name="name" required>
+   <label>মোবাইল নম্বর (WhatsApp)</label><input class="f" name="phone" inputmode="tel" required placeholder="01x-xxx xxxx">
+   <label>এলাকা</label><select class="f" name="district">${d.map(x => `<option>${esc(x)}</option>`).join('')}</select>
+   <label>ঠিকানা</label><input class="f" name="address" placeholder="${asCust ? 'ডেলিভারির ঠিকানা' : 'রান্নাঘর/দোকানের ঠিকানা'}">
+   <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input class="f" type="password" name="password" required autocomplete="new-password">
+   <button class="btn ${asCust ? '' : 's'} full" style="margin-top:14px" id="jb">${asCust ? 'অ্যাকাউন্ট খুলুন' : 'আবেদন পাঠান'}</button>
+   ${asCust ? '' : '<p class="small muted" style="margin-top:8px">অ্যাডমিন অনুমোদন দিলে আপনার দোকান হোমপেজে দেখা যাবে। এর মধ্যে মেনু সাজিয়ে রাখতে পারবেন।</p>'}
+  </form><p class="center" style="margin-top:12px">আগেই অ্যাকাউন্ট আছে? <a href="#/login">লগইন</a></p></div>`;
+  $('#jb').onclick = e => act(async () => { const f = $('#jf'); const b = Object.fromEntries(new FormData(f)); b.role = asCust ? 'customer' : 'partner'; afterLogin(await api('auth/register', { body: b })); }, e.target);
+});
+
+// ================== প্রোফাইল ==================
+on(/^#\/profile$/, async () => {
+  needLogin(); const { user } = await api('me'); S.user = user; store.set('dk_user', user);
+  $('#app').innerHTML = `<div class="card" style="max-width:520px;margin:0 auto"><div class="between"><h1 style="font-size:22px">👤 ${esc(user.name)}</h1><span class="pill">${ROLE_BN[user.role]}</span></div>
+  <p class="muted">+${esc(user.phone)}</p>
+  <form id="pf" onsubmit="return false"><label>নাম</label><input class="f" name="name" value="${esc(user.name)}">
+  <label>ইমেইল (ঐচ্ছিক)</label><input class="f" name="email" value="${esc(user.email || '')}">
+  <label>এলাকা</label><select class="f" name="district">${S.cfg.districts.map(d => `<option ${d === user.district ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+  <label>ঠিকানা</label><textarea class="f" name="address">${esc(user.address || '')}</textarea>
+  <label>নতুন পাসওয়ার্ড (বদলাতে চাইলে)</label><input class="f" type="password" name="password" autocomplete="new-password">
+  <button class="btn full" style="margin-top:12px" id="sb">সংরক্ষণ করুন</button></form>
+  <div class="row" style="margin-top:14px">${user.role === 'customer' ? '<a class="btn o sm" href="#/orders">🧾 আমার অর্ডার</a>' : ''}<button class="btn o sm" onclick="askNotifPermission(true)">🔔 নোটিফিকেশন চালু</button><button class="btn r sm" onclick="logout()">লগআউট</button></div></div>`;
+  $('#sb').onclick = e => act(async () => { const r = await api('me', { body: Object.fromEntries(new FormData($('#pf'))) }); S.user = r.user; store.set('dk_user', r.user); toast('✅ সংরক্ষণ হয়েছে'); }, e.target);
+});
+
+// ================== অর্ডার তালিকা (সব ভূমিকা) ==================
+function orderCard(o, showRest = true) {
+  const p = PAYST[o.payment_status] || ['', ''];
+  return `<div class="card" style="cursor:pointer;padding:13px" onclick="go('#/order/${o.id}')"><div class="between"><b class="hd">${esc(o.code)}</b><span class="pill ${stCls(o.status)}">${esc(o.status_bn)}</span></div>
+  <div class="meta">${showRest ? `<span>🏪 ${esc(o.restaurant_name)}</span>` : `<span>👤 ${esc(o.customer_name)}</span>`}<span>🧺 ${BN(o.item_count)}টি</span><span>🕒 ${fmtT(o.created_at)}</span><span>📍 ${esc(o.district || '')}</span></div>
+  <div class="between" style="margin-top:6px"><span class="pill ${p[1]}">${PM[o.payment_method]?.split(' ')[0] || ''} · ${p[0]}</span><b class="price">${rm(o.total)}</b></div></div>`;
+}
+on(/^#\/orders$/, async () => {
+  needLogin(); const { orders } = await api('orders');
+  $('#app').innerHTML = `<h1 style="font-size:22px;margin-bottom:12px">🧾 আমার অর্ডার</h1><div class="grid g2">${orders.map(o => orderCard(o)).join('') || `<div class="card">${empty('🧾', 'এখনো কোনো অর্ডার নেই', '<a class="btn" href="#/">খাবার দেখুন</a>')}</div>`}</div>`;
+});
+
+// ================== অর্ডারের বিস্তারিত ==================
+on(/^#\/order\/(\d+)$/, async id => {
+  needLogin(); const o = await api('orders/' + id); const c = o.can;
+  const idx = ST_ORDER.indexOf(o.status); const p = PAYST[o.payment_status] || ['', ''];
+  const mapUrl = o.lat ? `https://www.google.com/maps?q=${o.lat},${o.lng}` : `https://www.google.com/maps/search/${encodeURIComponent(o.address + ' ' + (o.district || ''))}`;
+  const nextBtns = [];
+  const B = (st, label, cls = '') => nextBtns.push(`<button class="btn ${cls}" onclick="setStatus(${o.id},'${st}',this)">${label}</button>`);
+  if (c.partner && !c.admin) {
+    if (o.status === 'pending') { B('accepted', '✅ অর্ডার গ্রহণ করুন'); B('rejected', '✖ নিতে পারছি না', 'r'); }
+    if (o.status === 'accepted') { B('preparing', '👩‍🍳 রান্না শুরু'); }
+    if (o.status === 'preparing') B('ready', '📦 খাবার প্রস্তুত');
+    if (o.status === 'ready' && o.delivery_mode === 'partner_self') B('on_the_way', '🛵 ডেলিভারিতে পাঠালাম');
+    if (o.status === 'ready' && o.delivery_mode === 'pickup') B('delivered', '🤝 কাস্টমার নিয়ে গেছেন');
+    if (o.status === 'on_the_way' && o.delivery_mode === 'partner_self') B('delivered', '✅ পৌঁছে দিয়েছি');
+  }
+  if (c.rider && !c.admin) { if (['ready', 'preparing'].includes(o.status)) B('on_the_way', '🛵 খাবার নিয়েছি, রওনা দিচ্ছি'); if (o.status === 'on_the_way') B('delivered', o.payment_method === 'cod' ? `✅ পৌঁছে দিয়েছি ও ${rm(o.total)} নগদ নিয়েছি` : '✅ পৌঁছে দিয়েছি'); }
+  if (c.customer && !c.admin && o.status === 'pending') B('cancelled', 'অর্ডার বাতিল করুন', 'o');
+  $('#app').innerHTML = `
+  <div class="grid g2"><div>
+   <div class="card"><div class="between"><div><div class="muted small">অর্ডার</div><h1 style="font-size:24px">${esc(o.code)}</h1></div><span class="pill ${stCls(o.status)}" style="font-size:15px">${esc(o.status_bn)}</span></div>
+    ${idx >= 0 ? `<div class="steps">${ST_ORDER.map((s, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+    <p class="small muted">🕒 ${fmtT(o.created_at)} · আনুমানিক ${BN(o.eta_minutes)} মিনিট · ${DMODE[o.delivery_mode]}</p>
+    ${o.tracking_url ? `<a class="btn o sm" style="margin-top:8px" target="_blank" rel="noopener" href="${esc(o.tracking_url)}">📍 কুরিয়ার ট্র্যাক করুন</a>` : ''}
+    ${o.rider ? `<p class="note" style="margin-top:10px">🛵 ডেলিভারি ম্যান: <b>${esc(o.rider.name)}</b> · <a href="tel:+${esc(o.rider.phone)}">+${esc(o.rider.phone)}</a> ${o.rider.vehicle ? '· ' + esc(o.rider.vehicle) : ''}</p>` : ''}
+    ${nextBtns.length ? `<div class="row" style="margin-top:12px">${nextBtns.join('')}</div>` : ''}
+   </div>
+   <div class="card" style="margin-top:12px"><h3>🏪 ${esc(o.restaurant.name)}</h3><p class="small muted">${esc(o.restaurant.address || '')} ${esc(o.restaurant.district || '')}</p>
+    ${o.restaurant.phone ? `<div class="row" style="margin-top:6px"><a class="btn o sm" href="tel:+${esc(o.restaurant.phone)}">📞 কল</a><a class="btn o sm" target="_blank" href="https://wa.me/${esc(o.restaurant.phone)}">WhatsApp</a></div>` : ''}
+    <div style="margin-top:10px">${o.items.map(i => `<div class="kv"><span>${esc(i.name)} <span class="muted small">${esc(i.unit || '')}</span> × ${BN(i.qty)}</span><b>${rm(i.subtotal)}</b></div>`).join('')}
+    <div class="kv"><span>ডেলিভারি চার্জ</span><b>${rm(o.delivery_fee)}</b></div><div class="kv tot"><span>মোট</span><span>${rm(o.total)}</span></div>
+    ${o.commission !== undefined ? `<div class="kv small muted"><span>কমিশন (${BN(+o.commission_rate)}%)</span><span>− ${rm(o.commission)}</span></div><div class="kv small"><span>পার্টনার পাবেন</span><b>${rm(o.partner_net)}</b></div>` : ''}</div>
+   </div>
+  </div><div>
+   <div class="card"><h3>📍 ডেলিভারি</h3><p><b>${esc(o.customer_name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></p><p class="small">${esc(o.address)}, ${esc(o.district || '')}</p>${o.note ? `<p class="note small" style="margin-top:6px">📝 ${esc(o.note)}</p>` : ''}
+    ${(c.rider || c.admin || c.partner) ? `<div class="row" style="margin-top:8px"><a class="btn o sm" target="_blank" rel="noopener" href="${mapUrl}">🗺️ ম্যাপে দেখুন</a><a class="btn o sm" target="_blank" href="https://wa.me/${esc(String(o.phone).replace(/\D/g, ''))}">WhatsApp</a></div>` : ''}
+   </div>
+   <div class="card" style="margin-top:12px"><div class="between"><h3>💳 পেমেন্ট</h3><span class="pill ${p[1]}">${p[0]}</span></div>
+    <p class="small">${PM[o.payment_method]}${o.payment_ref ? ` · রেফ: <b>${esc(o.payment_ref)}</b>` : ''}</p>
+    ${o.payment_proof && (c.admin || c.customer) ? `<a target="_blank" href="api/?r=file/${esc(o.payment_proof)}&t=${esc(S.token)}"><img src="api/?r=file/${esc(o.payment_proof)}&t=${esc(S.token)}" style="max-height:220px;border-radius:12px;margin-top:8px;border:1px solid var(--b)" alt="প্রমাণ"></a>` : ''}
+    ${c.customer && o.payment_method !== 'cod' && ['unpaid', 'submitted'].includes(o.payment_status) ? `<form id="prf" onsubmit="return false" style="margin-top:8px"><label>রেফারেন্স নম্বর</label><input class="f" name="payment_ref" value="${esc(o.payment_ref || '')}"><label>পেমেন্টের স্ক্রিনশট</label><input class="f" type="file" name="proof" accept="image/*"><button class="btn sm" style="margin-top:8px" id="prb">জমা দিন</button></form>` : ''}
+    ${c.admin && o.payment_method !== 'cod' ? `<div class="row" style="margin-top:10px"><button class="btn sm" onclick="payAct(${o.id},'confirm',this)">✅ পেমেন্ট পেয়েছি</button><button class="btn r sm" onclick="payAct(${o.id},'reject',this)">✖ পাইনি</button>${o.payment_status === 'refund_due' ? `<button class="btn o sm" onclick="payAct(${o.id},'refunded',this)">ফেরত দিয়েছি</button>` : ''}</div>` : ''}
+   </div>
+   ${c.admin || (c.partner && ['pending', 'accepted', 'preparing', 'ready'].includes(o.status)) ? deliveryBox(o) : ''}
+   ${c.admin ? `<div class="card" style="margin-top:12px"><h3>⚙️ অ্যাডমিন: স্ট্যাটাস বদল</h3><div class="row" style="margin-top:8px"><select class="f" id="adSt" style="flex:1">${Object.entries(S.cfg.status_bn).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select><button class="btn sm" onclick="setStatus(${o.id},$('#adSt').value,this)">বদলান</button></div></div>` : ''}
+   <div class="card" style="margin-top:12px"><h3>🕒 অর্ডারের ধাপ</h3><div class="tl" style="margin-top:8px">${o.events.map(e => `<div><b>${esc(S.cfg.status_bn[e.status] || ({ delivery: 'ডেলিভারি', payment_paid: 'পেমেন্ট নিশ্চিত', payment_unpaid: 'পেমেন্ট মেলেনি', payment_refunded: 'টাকা ফেরত' }[e.status] || e.status))}</b> <span class="small muted">${fmtT(e.created_at)}</span>${e.note ? `<div class="small">${esc(e.note)}</div>` : ''}</div>`).join('')}</div></div>
+  </div></div>`;
+  if ($('#prb')) $('#prb').onclick = e => act(async () => { await api(`orders/${o.id}/proof`, { form: fd($('#prf')) }); toast('✅ জমা হয়েছে, যাচাই হলে জানানো হবে'); router(); }, e.target);
+  if ($('#dvb')) bindDelivery(o);
+});
+function deliveryBox(o) {
+  const c = o.can, isA = c.admin;
+  const modes = isA ? DMODE : { own_rider: 'ঢাকা কিচেনের রাইডার চাই', partner_self: 'আমি নিজে ডেলিভারি দেব' };
+  return `<div class="card" style="margin-top:12px"><h3>🛵 ডেলিভারির ব্যবস্থা</h3><p class="small muted">এখন: ${DMODE[o.delivery_mode]}${o.courier_provider ? ' · ' + esc(S.cfg.all_couriers[o.courier_provider] || o.courier_provider) : ''}${o.courier_ref ? ' · ' + esc(o.courier_ref) : ''}</p>
+  <form id="dvf" onsubmit="return false"><select class="f" name="mode" style="margin-top:6px">${Object.entries(modes).map(([k, v]) => `<option value="${k}" ${k === o.delivery_mode ? 'selected' : ''}>${v}</option>`).join('')}</select>
+  ${isA ? `<div id="dvRider"><label>ডেলিভারি ম্যান</label><select class="f" name="rider_id"><option value="">— বাছাই করুন —</option>${(o.riders || []).map(r => `<option value="${r.id}" ${r.id == o.rider_id ? 'selected' : ''}>${esc(r.name)} (+${esc(r.phone)})</option>`).join('')}</select>${(o.riders || []).length ? '' : '<p class="small muted">এখনো কোনো ডেলিভারি ম্যান নেই — অ্যাডমিন > ব্যবহারকারী থেকে যোগ করুন।</p>'}</div>
+  <div id="dvCour" class="hide"><label>কুরিয়ার</label><select class="f" name="provider">${Object.entries(S.cfg.all_couriers).map(([k, v]) => `<option value="${k}" ${k === o.courier_provider ? 'selected' : ''}>${esc(v)}${S.cfg.couriers[k] ? ' ✓ API চালু' : ''}</option>`).join('')}</select>
+   <label>বুকিং রেফারেন্স (ম্যানুয়াল বুক করলে)</label><input class="f" name="courier_ref" value="${esc(o.courier_ref || '')}"><label>ট্র্যাকিং লিংক</label><input class="f" name="tracking_url" value="${esc(o.tracking_url || '')}">
+   <button class="btn s sm" style="margin-top:8px" id="dvBook">⚡ API দিয়ে স্বয়ংক্রিয় বুক করুন</button></div>` : ''}
+  <button class="btn sm" style="margin-top:10px" id="dvb">সংরক্ষণ</button></form></div>`;
+}
+function bindDelivery(o) {
+  const f = $('#dvf');
+  const upd = () => { $('#dvRider')?.classList.toggle('hide', f.mode.value !== 'own_rider'); $('#dvCour')?.classList.toggle('hide', f.mode.value !== 'courier'); };
+  f.mode.onchange = upd; upd();
+  const send = async (book, btn) => act(async () => { const b = Object.fromEntries(new FormData(f)); if (book) { b.book = 1; delete b.courier_ref; delete b.tracking_url; } const r = await api(`orders/${o.id}/delivery`, { body: b }); if (r.ok === false) { toast('⚠️ ' + r.error, 6000); return; } toast('✅ ' + (r.message || 'সংরক্ষণ হয়েছে')); router(); }, btn);
+  $('#dvb').onclick = e => send(false, e.target);
+  if ($('#dvBook')) $('#dvBook').onclick = e => send(true, e.target);
+}
+function setStatus(id, st, btn) {
+  const needNote = ['rejected', 'cancelled'].includes(st);
+  const note = needNote ? prompt('কারণ লিখুন (কাস্টমার দেখবেন):', '') : '';
+  if (needNote && note === null) return;
+  act(async () => { await api(`orders/${id}/status`, { body: { status: st, note } }); toast('✅ ' + S.cfg.status_bn[st]); router(); }, btn);
+}
+function payAct(id, a, btn) { const note = a === 'reject' ? prompt('কী সমস্যা? (কাস্টমার দেখবেন)', 'রেফারেন্স মেলেনি') : ''; if (note === null) return; act(async () => { await api(`orders/${id}/payment`, { body: { action: a, note } }); toast('✅ হালনাগাদ হয়েছে'); router(); }, btn); }
+
+// ================== নোটিফিকেশন ==================
+on(/^#\/notifications$/, async () => {
+  needLogin(); const { items } = await api('notifications');
+  $('#app').innerHTML = `<div class="between" style="margin-bottom:10px"><h1 style="font-size:22px">🔔 নোটিফিকেশন</h1><button class="btn o sm" onclick="askNotifPermission(true)">ফোনে নোটিফিকেশন চালু</button></div>
+  <div class="grid">${items.map(n => `<a class="card" style="padding:12px;${+n.is_read ? '' : 'border-left:5px solid var(--s)'}" href="${esc(n.link || '#/')}"><b>${esc(n.title)}</b><div class="small">${esc(n.body || '')}</div><div class="small muted">${fmtT(n.created_at)}</div></a>`).join('') || `<div class="card">${empty('🔕', 'কোনো নোটিফিকেশন নেই')}</div>`}</div>`;
+  await api('notifications/read', { body: {} }); $('#bellDot').classList.add('hide');
+});
+let pollT = null;
+function startPolling() { clearInterval(pollT); if (!S.token) return; poll(true); pollT = setInterval(poll, 15000); }
+async function poll(first) {
+  if (!S.token) return;
+  try {
+    const { items, unread } = await api('notifications?since=' + (first ? 0 : S.lastNotif));
+    const dot = $('#bellDot'); dot.textContent = BN(unread > 99 ? 99 : unread); dot.classList.toggle('hide', !unread);
+    const maxId = items.reduce((m, n) => Math.max(m, +n.id), S.lastNotif);
+    const fresh = items.filter(n => +n.id > S.lastNotif && !+n.is_read);
+    if (!first && fresh.length) {
+      const n = fresh[0]; beep(); toast('🔔 ' + n.title, 6000);
+      try { if ('Notification' in window && Notification.permission === 'granted') { const x = new Notification(n.title, { body: n.body || '', icon: 'icon.svg', tag: 'dk' + n.id }); x.onclick = () => { window.focus(); location.hash = n.link || '#/'; }; } } catch (e) {}
+      if (location.hash.startsWith('#/order/') || /#\/(partner|admin|rider)(\/orders)?$/.test(location.hash)) router();
+    }
+    S.lastNotif = maxId; store.set('dk_ln', maxId);
+  } catch (e) {}
+}
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .18, .36].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.25, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + t + .15); o.start(a.currentTime + t); o.stop(a.currentTime + t + .16); }); } catch (e) {} }
+function askNotifPermission(force) { try { if ('Notification' in window && (force || Notification.permission === 'default')) Notification.requestPermission().then(p => { if (force) toast(p === 'granted' ? '✅ নোটিফিকেশন চালু হয়েছে' : 'ব্রাউজার সেটিংস থেকে নোটিফিকেশনের অনুমতি দিন'); }); } catch (e) {} }
+
+// ================== পার্টনার ==================
+on(/^#\/partner$/, async () => {
+  needLogin(['partner']); const s = await api('partner/stats'); const r = s.restaurant, w = s.wallet;
+  $('#app').innerHTML = `${r.status !== 'approved' ? `<div class="note" style="margin-bottom:12px">⏳ ${r.status === 'pending' ? 'আপনার দোকান অনুমোদনের অপেক্ষায়। এর মধ্যে <a href="#/partner/menu">মেনু</a> ও <a href="#/partner/profile">দোকানের ছবি</a> সাজিয়ে নিন।' : 'আপনার দোকান সাময়িক বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।'}</div>` : ''}
+  <div class="card" style="padding:0;overflow:hidden">${banner(r, 120)}<div class="body" style="padding:12px 16px"><div class="between"><h1 style="font-size:21px">${esc(r.name)}</h1>
+   <label class="row small"><span>${+r.is_open ? '🟢 অর্ডার নিচ্ছি' : '🔴 বন্ধ'}</span><span class="sw"><input type="checkbox" id="openSw" ${+r.is_open ? 'checked' : ''}><span></span></span></label></div></div></div>
+  <div class="grid g4" style="margin-top:12px">
+   <a class="card stat" href="#/partner/orders"><b>${BN(s.new)}</b><span>🛎️ নতুন অর্ডার</span></a>
+   <a class="card stat" href="#/partner/orders"><b>${BN(s.active)}</b><span>চলমান অর্ডার</span></a>
+   <div class="card stat"><b>${rm(s.today_sales)}</b><span>আজকের বিক্রি (${BN(s.today_orders)}টি)</span></div>
+   <a class="card stat" href="#/partner/wallet"><b style="color:${w.due ? 'var(--r)' : 'var(--g)'}">${w.due ? '−' + rm(w.due) : rm(w.payable)}</b><span>${w.due ? 'আপনার বাকি' : 'আপনার পাওনা'}</span></a>
+  </div>
+  <div class="between" style="margin:16px 0 8px"><h2 style="font-size:19px">চলমান অর্ডার</h2><a href="#/partner/orders">সব দেখুন</a></div><div class="grid g2" id="po"></div>`;
+  $('#openSw').onchange = e => act(async () => { await api('partner/restaurant', { body: { is_open: e.target.checked ? 1 : 0 } }); toast(e.target.checked ? '🟢 এখন অর্ডার নিচ্ছেন' : '🔴 দোকান বন্ধ'); router(); });
+  const { orders } = await api('orders?status=active');
+  $('#po').innerHTML = orders.map(o => orderCard(o, false)).join('') || `<div class="card">${empty('😌', 'এখন কোনো চলমান অর্ডার নেই')}</div>`;
+});
+on(/^#\/(partner|admin|rider)\/orders$|^#\/rider$/, async (who) => {
+  const role = who || 'rider'; needLogin([role]);
+  const tab = store.get('dk_otab', 'active');
+  const { orders } = await api('orders?status=' + (tab === 'all' ? '' : tab));
+  const tabs = [['active', 'চলমান'], ['pending', 'নতুন'], ['delivered', 'সম্পন্ন'], ['cancelled', 'বাতিল'], ['all', 'সব']];
+  $('#app').innerHTML = `<h1 style="font-size:22px;margin-bottom:10px">${role === 'rider' ? '🛵 আমার ডেলিভারি' : '🧾 অর্ডার'}</h1>
+  <div class="tabs">${tabs.map(([k, v]) => `<a href="javascript:void 0" class="${k === tab ? 'on' : ''}" onclick="store.set('dk_otab','${k}');router()">${v}</a>`).join('')}</div>
+  <div class="grid g2">${orders.map(o => orderCard(o, role !== 'partner')).join('') || `<div class="card">${empty('📭', 'এই তালিকায় কোনো অর্ডার নেই')}</div>`}</div>`;
+});
+on(/^#\/partner\/menu$/, async () => {
+  needLogin(['partner']); const { items } = await api('partner/items');
+  const cats = [...new Set(items.map(i => i.category || 'অন্যান্য'))];
+  window._items = items;
+  $('#app').innerHTML = `<div class="between" style="margin-bottom:12px"><h1 style="font-size:22px">🍛 আমার মেনু</h1><button class="btn s" onclick="itemForm()">+ নতুন খাবার</button></div>
+  ${cats.map(c => `<div class="card" style="margin-bottom:12px"><h3>${emo(c)} ${esc(c)}</h3>${items.filter(i => (i.category || 'অন্যান্য') === c).map(i => `
+   <div class="item">${i.image ? `<img class="thumb" src="${img(i.image)}" alt="">` : `<div class="thumb">${emo(i.category)}</div>`}
+    <div style="flex:1"><div class="between"><h4>${esc(i.name)}</h4><span class="price">${rm(i.price)}</span></div><div class="d">${esc(i.unit || '')} ${i.prep_minutes ? '· ⏱ ' + BN(i.prep_minutes) + ' মিনিট' : ''}</div>
+    <div class="row" style="margin-top:6px"><label class="row small" style="margin:0"><span class="sw"><input type="checkbox" ${+i.is_available ? 'checked' : ''} onchange="act(()=>api('partner/items/${i.id}/toggle',{body:{}}).then(()=>toast(this.checked?'✅ পাওয়া যাচ্ছে':'⛔ আজকের মতো শেষ')))"><span></span></span>${+i.is_available ? 'পাওয়া যাচ্ছে' : 'শেষ'}</label>
+    <button class="btn o sm" onclick="itemForm(${i.id})">✏️ এডিট</button><button class="btn ghost sm" style="color:var(--r)" onclick="if(confirm('মুছে ফেলবেন?'))act(async()=>{await api('partner/items/${i.id}/delete',{body:{}});router()})">🗑</button></div></div></div>`).join('')}</div>`).join('') || `<div class="card">${empty('🍽️', 'এখনো কোনো খাবার যোগ করেননি', '<button class="btn s" onclick="itemForm()">+ প্রথম খাবার যোগ করুন</button>')}</div>`}`;
+});
+function itemForm(id) {
+  const i = (window._items || []).find(x => x.id == id) || {};
+  const cats = ['বিরিয়ানি', 'ভাত-তরকারি', 'মাছ', 'মাংস', 'নাস্তা', 'পিঠা', 'মিষ্টি', 'আচার', 'পানীয়', 'অন্যান্য'];
+  modal(`<h2>${id ? '✏️ খাবার এডিট' : '+ নতুন খাবার'}</h2><form id="itf" onsubmit="return false">
+  <label>খাবারের নাম</label><input class="f" name="name" value="${esc(i.name || '')}" required placeholder="যেমন: কাচ্চি বিরিয়ানি">
+  <div class="grid g2"><div><label>দাম (RM)</label><input class="f" name="price" type="number" step="0.10" min="0" value="${esc(i.price || '')}" required></div>
+  <div><label>পরিমাণ / কত পিস</label><input class="f" name="unit" value="${esc(i.unit || '')}" placeholder="১ প্লেট / ৬ পিস / ৫০০ গ্রাম"></div></div>
+  <div class="grid g2"><div><label>ক্যাটাগরি</label><input class="f" name="category" list="cl" value="${esc(i.category || '')}" placeholder="বিরিয়ানি"><datalist id="cl">${cats.map(c => `<option>${c}</option>`).join('')}</datalist></div>
+  <div><label>প্রস্তুত হতে সময় (মিনিট)</label><input class="f" name="prep_minutes" type="number" min="0" value="${esc(i.prep_minutes || '')}" placeholder="২০"></div></div>
+  <label>বিবরণ</label><textarea class="f" name="description" placeholder="কী কী থাকছে, ঝাল কেমন…">${esc(i.description || '')}</textarea>
+  <label>ছবি ${i.image ? '(নতুন দিলে বদলাবে)' : ''}</label><input class="f" type="file" name="image" accept="image/*">
+  <div class="row" style="margin-top:14px"><button class="btn" id="itb">সংরক্ষণ</button><button type="button" class="btn o" onclick="closeModal()">বাতিল</button></div></form>`);
+  $('#itb').onclick = e => act(async () => { await api('partner/items' + (id ? '/' + id : ''), { form: fd($('#itf')) }); closeModal(); toast('✅ সংরক্ষণ হয়েছে'); router(); }, e.target);
+}
+on(/^#\/partner\/profile$/, async () => {
+  needLogin(['partner']); const r = await api('partner/restaurant'); const so = r.social || {};
+  $('#app').innerHTML = `<div class="card" style="max-width:640px;margin:0 auto"><h1 style="font-size:22px">🏪 দোকানের তথ্য</h1>
+  <form id="rf" onsubmit="return false">
+  <div style="margin-top:10px">${banner(r, 140)}</div>
+  <div class="grid g2"><div><label>ব্যানার ছবি</label><input class="f" type="file" name="banner" accept="image/*"></div><div><label>লোগো</label><input class="f" type="file" name="logo" accept="image/*"></div></div>
+  <label>নাম</label><input class="f" name="name" value="${esc(r.name)}">
+  <label>ধরন</label><select class="f" name="kind"><option value="restaurant" ${r.kind === 'restaurant' ? 'selected' : ''}>🏪 রেস্টুরেন্ট</option><option value="home" ${r.kind === 'home' ? 'selected' : ''}>🏠 হোমমেড</option></select>
+  <label>বিবরণ</label><textarea class="f" name="description">${esc(r.description || '')}</textarea>
+  <div class="grid g2"><div><label>এলাকা</label><select class="f" name="district">${S.cfg.districts.map(d => `<option ${d === r.district ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></div>
+  <div><label>ফোন</label><input class="f" name="phone" value="${esc(r.phone || '')}"></div></div>
+  <label>ঠিকানা</label><input class="f" name="address" value="${esc(r.address || '')}">
+  <div class="row" style="margin-top:6px"><button type="button" class="btn o sm" id="rloc">📍 দোকানের লোকেশন দিন</button><span class="small muted" id="rlt">${r.lat ? '✅ লোকেশন দেওয়া আছে' : 'কুরিয়ার বুকিংয়ের জন্য দরকার'}</span></div>
+  <input type="hidden" name="lat" value="${esc(r.lat || '')}"><input type="hidden" name="lng" value="${esc(r.lng || '')}">
+  <div class="grid g2"><div><label>খোলার সময়</label><input class="f" name="hours" value="${esc(r.hours || '')}" placeholder="প্রতিদিন ১১টা–রাত ১০টা"></div>
+  <div><label>রান্নার গড় সময় (মিনিট)</label><input class="f" type="number" name="prep_minutes" value="${esc(r.prep_minutes)}"></div>
+  <div><label>ন্যূনতম অর্ডার (RM)</label><input class="f" type="number" step="0.5" name="min_order" value="${esc(r.min_order)}"></div>
+  <div><label>ডেলিভারি চার্জ (RM, খালি = সাইটের নিয়ম)</label><input class="f" type="number" step="0.5" name="delivery_fee" value="${esc(r.delivery_fee ?? '')}"></div></div>
+  <h3 style="margin-top:14px">🌐 সোশ্যাল মিডিয়া</h3>
+  <div class="grid g2">${['facebook', 'tiktok', 'youtube', 'instagram', 'linkedin', 'whatsapp'].map(k => `<div><label>${k[0].toUpperCase() + k.slice(1)}</label><input class="f" data-s="${k}" value="${esc(so[k] || '')}" placeholder="${k === 'whatsapp' ? '60123456789' : 'https://'}"></div>`).join('')}</div>
+  <button class="btn full" style="margin-top:14px" id="rb">সংরক্ষণ করুন</button></form>
+  <div class="row" style="margin-top:12px"><a class="btn o sm" href="#/r/${r.id}">👁 কাস্টমার কেমন দেখবেন</a><button class="btn r sm" onclick="logout()">লগআউট</button></div></div>`;
+  $('#rloc').onclick = () => navigator.geolocation?.getCurrentPosition(p => { const f = $('#rf'); f.lat.value = p.coords.latitude.toFixed(6); f.lng.value = p.coords.longitude.toFixed(6); $('#rlt').textContent = '✅ লোকেশন নেওয়া হয়েছে — সংরক্ষণ করুন'; }, () => toast('লোকেশনের অনুমতি দিন'));
+  $('#rb').onclick = e => act(async () => { const s = {}; document.querySelectorAll('[data-s]').forEach(x => s[x.dataset.s] = x.value.trim()); await api('partner/restaurant', { form: fd($('#rf'), { social: JSON.stringify(s) }) }); toast('✅ সংরক্ষণ হয়েছে'); router(); }, e.target);
+});
+on(/^#\/partner\/wallet$/, async () => {
+  needLogin(['partner']); const w = await api('wallet'); const s = w.summary; const pay = S.cfg.payment;
+  $('#app').innerHTML = walletView(w, false) + `
+  <div class="grid g2" style="margin-top:12px">
+   <form class="card" id="pof" onsubmit="return false"><h3>💸 টাকা তুলুন</h3><p class="small muted">তোলার মতো আছে: <b>${rm(Math.max(0, s.payable - s.payout_pending))}</b></p>
+    <label>পরিমাণ (RM)</label><input class="f" name="amount" type="number" step="0.01"><label>কোথায় নেবেন</label><input class="f" name="method" placeholder="TNG 01x… / Maybank 1234…">
+    <button class="btn full" style="margin-top:10px" id="pob">অনুরোধ পাঠান</button></form>
+   <form class="card" id="dpf" onsubmit="return false"><h3>💰 বাকি জমা দিন</h3><p class="small muted">নগদ অর্ডারের কমিশন বাকি: <b style="color:var(--r)">${rm(s.due)}</b><br>TNG: ${esc(pay.tng.number || '—')} · ব্যাংক: ${esc(pay.bank.bank || '')} ${esc(pay.bank.account_no || '—')}</p>
+    <label>পরিমাণ (RM)</label><input class="f" name="amount" type="number" step="0.01" value="${s.due || ''}"><label>কীভাবে পাঠালেন</label><select class="f" name="method"><option>Touch ’n Go</option><option>ব্যাংক / DuitNow</option><option>নগদ</option></select>
+    <label>রেফারেন্স নম্বর</label><input class="f" name="ref"><button class="btn s full" style="margin-top:10px" id="dpb">জমার তথ্য পাঠান</button></form>
+  </div>`;
+  $('#pob').onclick = e => act(async () => { await api('wallet/request', { body: { ...Object.fromEntries(new FormData($('#pof'))), type: 'payout' } }); toast('✅ অনুরোধ পাঠানো হয়েছে'); router(); }, e.target);
+  $('#dpb').onclick = e => act(async () => { await api('wallet/request', { body: { ...Object.fromEntries(new FormData($('#dpf'))), type: 'deposit' } }); toast('✅ পাঠানো হয়েছে, অ্যাডমিন নিশ্চিত করবেন'); router(); }, e.target);
+});
+function walletView(w, admin) {
+  const s = w.summary, TY = { sale: ['বিক্রি', ''], commission: ['কমিশন বাকি', 'r'], payout: ['পরিশোধ', 'b'], deposit: ['জমা', 'w'], adjust: ['সমন্বয়', 'gr'] };
+  return `<h1 style="font-size:22px;margin-bottom:10px">👛 ${admin ? esc(w.restaurant?.name) + ' — ' : ''}ওয়ালেট</h1>
+  <div class="grid g4">
+   <div class="card stat"><b>${rm(s.payable)}</b><span>পার্টনারের পাওনা</span></div>
+   <div class="card stat"><b style="color:var(--r)">${rm(s.due)}</b><span>পার্টনারের বাকি</span></div>
+   <div class="card stat"><b>${rm(s.total_sales)}</b><span>মোট বিক্রি (${BN(s.delivered_orders)} অর্ডার)</span></div>
+   <div class="card stat"><b>${rm(s.total_commission)}</b><span>মোট কমিশন</span></div></div>
+  <p class="note small" style="margin-top:10px">ℹ️ প্রতিটি বিক্রি থেকে কমিশন কাটা হয়। অনলাইন পেমেন্ট বা আমাদের রাইডার নগদ নিলে টাকা প্ল্যাটফর্মে আসে → কমিশন কেটে বাকিটা আপনার "পাওনা"। আপনি নিজে নগদ নিলে কমিশনটা আপনার "বাকি" হয়।</p>
+  <div class="card" style="margin-top:12px"><h3>লেনদেন</h3><div class="tbl"><table><tr><th>তারিখ</th><th>ধরন</th><th>বিবরণ</th><th style="text-align:right">পরিমাণ</th></tr>
+  ${w.ledger.map(l => `<tr><td class="small">${fmtT(l.created_at)}</td><td><span class="pill ${TY[l.type]?.[1] || ''}">${TY[l.type]?.[0] || l.type}</span></td><td class="small">${esc(l.note || '')}</td><td style="text-align:right;font-weight:700;color:${+l.amount < 0 ? 'var(--r)' : 'var(--g)'}">${+l.amount < 0 ? '−' : '+'}${rm(Math.abs(l.amount))}</td></tr>`).join('') || '<tr><td colspan="4" class="muted center">এখনো কোনো লেনদেন নেই</td></tr>'}</table></div></div>
+  ${w.requests.length ? `<div class="card" style="margin-top:12px"><h3>অনুরোধ</h3><div class="tbl"><table><tr><th>তারিখ</th><th>ধরন</th><th>পরিমাণ</th><th>তথ্য</th><th>অবস্থা</th></tr>${w.requests.map(q => `<tr><td class="small">${fmtT(q.created_at)}</td><td>${q.type === 'payout' ? 'টাকা তোলা' : 'বাকি জমা'}</td><td>${rm(q.amount)}</td><td class="small">${esc(q.method || '')} ${esc(q.ref || '')}</td><td><span class="pill ${{ pending: 'w', approved: '', rejected: 'r' }[q.status]}">${{ pending: 'অপেক্ষায়', approved: 'অনুমোদিত', rejected: 'বাতিল' }[q.status]}</span></td></tr>`).join('')}</table></div></div>` : ''}`;
+}
+
+// ================== অ্যাডমিন ==================
+on(/^#\/admin$/, async () => {
+  needLogin(['admin']); const s = await api('admin/stats');
+  $('#app').innerHTML = `<h1 style="font-size:22px;margin-bottom:12px">📊 অ্যাডমিন ড্যাশবোর্ড</h1>
+  <div class="grid g4">
+   <a class="card stat" href="#/admin/orders"><b>${BN(s.active_orders)}</b><span>চলমান অর্ডার</span></a>
+   <a class="card stat" href="#/admin/orders"><b style="color:${s.payments_to_verify ? 'var(--r)' : ''}">${BN(s.payments_to_verify)}</b><span>পেমেন্ট যাচাই বাকি</span></a>
+   <a class="card stat" href="#/admin/partners"><b style="color:${s.pending_partners ? 'var(--r)' : ''}">${BN(s.pending_partners)}</b><span>নতুন পার্টনার আবেদন</span></a>
+   <a class="card stat" href="#/admin/wallets"><b style="color:${s.pending_requests ? 'var(--r)' : ''}">${BN(s.pending_requests)}</b><span>ওয়ালেট অনুরোধ</span></a>
+   <div class="card stat"><b>${BN(s.today.orders)} · ${rm(s.today.gmv)}</b><span>আজ সম্পন্ন অর্ডার · বিক্রি</span></div>
+   <div class="card stat"><b>${rm(s.today.commission)}</b><span>আজকের কমিশন আয়</span></div>
+   <div class="card stat"><b>${rm(s.all.commission)}</b><span>মোট কমিশন (${BN(s.all.orders)} অর্ডার)</span></div>
+   <div class="card stat"><b>${rm(s.all.delivery)}</b><span>মোট ডেলিভারি চার্জ</span></div>
+   <div class="card stat"><b>${BN(s.partners)}</b><span>সক্রিয় পার্টনার</span></div>
+   <a class="card stat" href="#/admin/users"><b>${BN(s.customers)}</b><span>কাস্টমার</span></a>
+   <a class="card stat" href="#/admin/users"><b>${BN(s.riders)}</b><span>ডেলিভারি ম্যান</span></a>
+   <a class="card stat" href="#/admin/users"><b>👥</b><span>ব্যবহারকারী পরিচালনা</span></a></div>
+  <div class="row" style="margin-top:14px"><a class="btn o sm" href="#/admin/users">👥 ব্যবহারকারী / রাইডার যোগ</a><a class="btn o sm" href="#/">🏠 সাইট দেখুন</a><button class="btn o sm" onclick="askNotifPermission(true)">🔔 নোটিফিকেশন চালু</button><button class="btn r sm" onclick="logout()">লগআউট</button></div>
+  <h2 style="font-size:19px;margin:16px 0 8px">সর্বশেষ চলমান অর্ডার</h2><div class="grid g2" id="ao"></div>`;
+  const { orders } = await api('orders?status=active&limit=10');
+  $('#ao').innerHTML = orders.map(o => orderCard(o)).join('') || `<div class="card">${empty('😌', 'এখন কোনো চলমান অর্ডার নেই')}</div>`;
+});
+on(/^#\/admin\/partners$/, async () => {
+  needLogin(['admin']); const { restaurants, default_rate } = await api('admin/restaurants');
+  const SB = { pending: ['অপেক্ষায়', 'w'], approved: ['অনুমোদিত', ''], suspended: ['বন্ধ', 'r'] };
+  $('#app').innerHTML = `<div class="between" style="margin-bottom:12px"><h1 style="font-size:22px">🏪 পার্টনার / রেস্টুরেন্ট</h1><button class="btn s sm" onclick="userForm('partner')">+ পার্টনার যোগ</button></div>
+  <div class="grid g2">${restaurants.map(r => `<div class="card"><div class="between"><h3>${esc(r.name)}</h3><span class="pill ${SB[r.status][1]}">${SB[r.status][0]}</span></div>
+   <div class="meta"><span>${r.kind === 'home' ? '🏠 হোমমেড' : '🏪 রেস্টুরেন্ট'}</span><span>📍 ${esc(r.district || '')}</span><span>🍛 ${BN(r.item_count)} খাবার</span><span>👤 ${esc(r.owner_name)} · +${esc(r.owner_phone)}</span></div>
+   <div class="meta"><span>পাওনা ${rm(r.wallet.payable)}</span><span style="color:var(--r)">বাকি ${rm(r.wallet.due)}</span><span>মোট বিক্রি ${rm(r.wallet.total_sales)}</span></div>
+   <div class="row" style="margin-top:10px">${r.status !== 'approved' ? `<button class="btn sm" onclick="restSet(${r.id},{status:'approved'},this)">✅ অনুমোদন</button>` : `<button class="btn r sm" onclick="if(confirm('দোকানটি বন্ধ করবেন?'))restSet(${r.id},{status:'suspended'},this)">⛔ বন্ধ</button>`}
+    <button class="btn o sm" onclick="const v=prompt('এই পার্টনারের কমিশন % (খালি = সাধারণ ${default_rate}%)','${r.commission_rate ?? ''}');if(v!==null)restSet(${r.id},{commission_rate:v},this)">কমিশন: ${BN(r.commission_rate ?? default_rate)}%</button>
+    <a class="btn o sm" href="#/r/${r.id}">👁 মেনু</a><a class="btn o sm" href="#/admin/wallet/${r.id}">👛 হিসাব</a></div></div>`).join('') || `<div class="card">${empty('🏪', 'এখনো কোনো পার্টনার নেই')}</div>`}</div>`;
+});
+function restSet(id, b, btn) { act(async () => { await api('admin/restaurants/' + id, { body: b }); toast('✅ হালনাগাদ হয়েছে'); router(); }, btn); }
+on(/^#\/admin\/users$/, async () => {
+  needLogin(['admin']); const tab = store.get('dk_utab', 'rider');
+  const { users } = await api('admin/users?role=' + tab);
+  $('#app').innerHTML = `<div class="between" style="margin-bottom:10px"><h1 style="font-size:22px">👥 ব্যবহারকারী</h1><button class="btn s sm" onclick="userForm('${tab === 'customer' ? 'rider' : tab}')">+ যোগ করুন</button></div>
+  <div class="tabs">${Object.entries({ rider: '🛵 ডেলিভারি ম্যান', customer: '🍽️ কাস্টমার', partner: '🏪 পার্টনার', admin: '🛡️ অ্যাডমিন' }).map(([k, v]) => `<a href="javascript:void 0" class="${k === tab ? 'on' : ''}" onclick="store.set('dk_utab','${k}');router()">${v}</a>`).join('')}</div>
+  <div class="card tbl"><table><tr><th>নাম</th><th>ফোন</th><th>এলাকা</th><th>${tab === 'rider' ? 'ডেলিভারি' : 'অর্ডার'}</th><th>অবস্থা</th><th></th></tr>
+  ${users.map(x => `<tr><td><b>${esc(x.name)}</b>${x.vehicle ? `<div class="small muted">${esc(x.vehicle)}</div>` : ''}</td><td><a href="tel:+${esc(x.phone)}">+${esc(x.phone)}</a></td><td class="small">${esc(x.district || '')}</td><td>${BN(tab === 'rider' ? x.deliveries : x.orders_count)}</td>
+   <td><span class="pill ${x.status === 'active' ? '' : 'r'}">${x.status === 'active' ? 'সক্রিয়' : 'বন্ধ'}</span></td>
+   <td class="row"><button class="btn ghost sm" onclick="act(async()=>{await api('admin/users/${x.id}',{body:{status:'${x.status === 'active' ? 'blocked' : 'active'}'}});router()})">${x.status === 'active' ? 'বন্ধ' : 'চালু'}</button><button class="btn ghost sm" onclick="const p=prompt('নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)');if(p)act(async()=>{await api('admin/users/${x.id}',{body:{password:p}});toast('✅ পাসওয়ার্ড বদলানো হয়েছে')})">🔑</button></td></tr>`).join('') || '<tr><td colspan="6" class="center muted">কেউ নেই</td></tr>'}</table></div>`;
+});
+function userForm(role) {
+  modal(`<h2>+ নতুন ${ROLE_BN[role]}</h2><form id="uf" onsubmit="return false"><input type="hidden" name="role" value="${role}">
+  ${role === 'partner' ? `<label>রেস্টুরেন্টের নাম</label><input class="f" name="restaurant_name"><label>ধরন</label><select class="f" name="kind"><option value="restaurant">রেস্টুরেন্ট</option><option value="home">হোমমেড</option></select>` : ''}
+  <label>নাম</label><input class="f" name="name" required><label>মোবাইল নম্বর</label><input class="f" name="phone" required inputmode="tel">
+  <label>এলাকা</label><select class="f" name="district">${S.cfg.districts.map(d => `<option>${esc(d)}</option>`).join('')}</select>
+  ${role === 'rider' ? `<label>বাহন</label><input class="f" name="vehicle" placeholder="মোটরসাইকেল · প্লেট নম্বর">` : ''}
+  <label>পাসওয়ার্ড (তাকে জানিয়ে দেবেন)</label><input class="f" name="password" required value="${Math.random().toString(36).slice(2, 10)}">
+  <div class="row" style="margin-top:14px"><button class="btn" id="ub">যোগ করুন</button><button type="button" class="btn o" onclick="closeModal()">বাতিল</button></div></form>`);
+  $('#ub').onclick = e => act(async () => { const b = Object.fromEntries(new FormData($('#uf'))); await api('admin/users', { body: b }); closeModal(); toast(`✅ যোগ হয়েছে। লগইন: ${b.phone} / ${b.password}`, 9000); router(); }, e.target);
+}
+on(/^#\/admin\/wallets$/, async () => {
+  needLogin(['admin']);
+  const [{ restaurants }, { requests }] = await Promise.all([api('admin/restaurants'), api('admin/requests')]);
+  const pend = requests.filter(q => q.status === 'pending');
+  const totPay = restaurants.reduce((a, r) => a + r.wallet.payable, 0), totDue = restaurants.reduce((a, r) => a + r.wallet.due, 0), totCom = restaurants.reduce((a, r) => a + r.wallet.total_commission, 0);
+  $('#app').innerHTML = `<h1 style="font-size:22px;margin-bottom:10px">👛 হিসাব ও ওয়ালেট</h1>
+  <div class="grid g3"><div class="card stat"><b>${rm(totPay)}</b><span>পার্টনারদের দিতে হবে</span></div><div class="card stat"><b style="color:var(--r)">${rm(totDue)}</b><span>পার্টনারদের কাছে বাকি</span></div><div class="card stat"><b>${rm(totCom)}</b><span>মোট কমিশন আয়</span></div></div>
+  <div class="card" style="margin-top:12px"><h3>⏳ অপেক্ষমাণ অনুরোধ (${BN(pend.length)})</h3>${pend.map(q => `<div class="between" style="padding:10px 0;border-bottom:1px dashed var(--b)"><div><b>${esc(q.restaurant_name)}</b> · ${q.type === 'payout' ? '💸 টাকা চায়' : '💰 বাকি জমা দিয়েছে'} <b>${rm(q.amount)}</b><div class="small muted">${esc(q.method || '')} ${esc(q.ref || '')} · ${fmtT(q.created_at)}</div></div>
+   <div class="row"><button class="btn sm" onclick="reqAct(${q.id},'approve',this)">${q.type === 'payout' ? '✅ পাঠিয়েছি' : '✅ পেয়েছি'}</button><button class="btn r sm" onclick="reqAct(${q.id},'reject',this)">✖</button></div></div>`).join('') || '<p class="muted small">কোনো অনুরোধ নেই</p>'}</div>
+  <div class="card tbl" style="margin-top:12px"><h3>পার্টনারভিত্তিক হিসাব</h3><table><tr><th>পার্টনার</th><th>মোট বিক্রি</th><th>কমিশন</th><th>পাওনা</th><th>বাকি</th><th></th></tr>
+  ${restaurants.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${rm(r.wallet.total_sales)}</td><td>${rm(r.wallet.total_commission)}</td><td>${rm(r.wallet.payable)}</td><td style="color:var(--r)">${rm(r.wallet.due)}</td><td><a class="btn o sm" href="#/admin/wallet/${r.id}">বিস্তারিত</a></td></tr>`).join('')}</table></div>`;
+});
+function reqAct(id, a, btn) { const note = prompt(a === 'approve' ? 'নোট (যেমন: TNG রেফ নম্বর)' : 'বাতিলের কারণ', ''); if (note === null) return; act(async () => { await api('admin/requests/' + id, { body: { action: a, note } }); toast('✅ সম্পন্ন'); router(); }, btn); }
+on(/^#\/admin\/wallet\/(\d+)$/, async id => {
+  needLogin(['admin']); const w = await api('wallet?restaurant_id=' + id);
+  $('#app').innerHTML = walletView(w, true) + `<form class="card" id="lgf" onsubmit="return false" style="margin-top:12px;max-width:520px"><h3>✍️ ম্যানুয়াল এন্ট্রি</h3>
+  <label>ধরন</label><select class="f" name="type"><option value="payout">পার্টনারকে টাকা দিয়েছি (পাওনা কমবে)</option><option value="deposit">পার্টনার টাকা দিয়েছে (বাকি কমবে)</option><option value="adjust">সমন্বয় (+/−)</option></select>
+  <label>পরিমাণ (RM)</label><input class="f" name="amount" type="number" step="0.01"><label>নোট</label><input class="f" name="note">
+  <button class="btn" style="margin-top:10px" id="lgb">যোগ করুন</button></form>`;
+  $('#lgb').onclick = e => act(async () => { await api('admin/ledger', { body: { ...Object.fromEntries(new FormData($('#lgf'))), restaurant_id: id } }); toast('✅ যোগ হয়েছে'); router(); }, e.target);
+});
+on(/^#\/admin\/settings$/, async () => {
+  needLogin(['admin']); const s = await api('admin/settings'); const p = s.payment, so = s.social, co = s.couriers;
+  const inp = (path, val, ph = '', type = 'text') => `<input class="f" data-p="${path}" type="${type}" value="${esc(val ?? '')}" placeholder="${esc(ph)}">`;
+  const chk = (path, val, label) => `<label class="row" style="margin:8px 0"><span class="sw"><input type="checkbox" data-p="${path}" ${val ? 'checked' : ''}><span></span></span>${label}</label>`;
+  $('#app').innerHTML = `<h1 style="font-size:22px;margin-bottom:10px">⚙️ সেটিংস</h1><div class="grid g2" id="setf">
+  <div class="card"><h3>🏷️ সাধারণ</h3><label>অ্যাপের নাম</label>${inp('app.name', s.app.name)}<label>ট্যাগলাইন</label>${inp('app.tagline', s.app.tagline)}<label>সাপোর্ট ফোন</label>${inp('app.support_phone', s.app.support_phone)}
+   <label>কমিশন (%) — সব পার্টনারের জন্য</label>${inp('commission_rate', s.commission_rate, '10', 'number')}</div>
+  <div class="card"><h3>🛵 ডেলিভারি</h3><label>সাধারণ ডেলিভারি চার্জ (RM)</label>${inp('delivery.default_fee', s.delivery.default_fee, '5', 'number')}<label>ডেলিভারিতে গড় সময় (মিনিট)</label>${inp('delivery.delivery_minutes', s.delivery.delivery_minutes, '30', 'number')}<label>এত টাকার বেশি হলে ফ্রি ডেলিভারি (০ = বন্ধ)</label>${inp('delivery.free_above', s.delivery.free_above, '0', 'number')}</div>
+  <div class="card"><h3>💳 Touch ’n Go</h3>${chk('payment.tng.enabled', p.tng.enabled, 'চালু')}<label>অ্যাকাউন্টের নাম</label>${inp('payment.tng.name', p.tng.name)}<label>TNG নম্বর</label>${inp('payment.tng.number', p.tng.number, '01x-xxx xxxx')}
+   <label>QR কোড ছবি</label>${p.tng.qr ? `<img src="${img(p.tng.qr)}" style="width:120px;border-radius:10px">` : ''}<input class="f" type="file" id="qrFile" accept="image/*">${inp('payment.tng.qr', p.tng.qr, 'uploads/…')}<label>নির্দেশনা</label>${inp('payment.tng.note', p.tng.note)}</div>
+  <div class="card"><h3>🏦 ব্যাংক / DuitNow</h3>${chk('payment.bank.enabled', p.bank.enabled, 'চালু')}<label>ব্যাংকের নাম</label>${inp('payment.bank.bank', p.bank.bank, 'Maybank')}<label>অ্যাকাউন্টের নাম</label>${inp('payment.bank.account_name', p.bank.account_name)}<label>অ্যাকাউন্ট নম্বর / DuitNow ID</label>${inp('payment.bank.account_no', p.bank.account_no)}<label>নির্দেশনা</label>${inp('payment.bank.note', p.bank.note)}
+   <h3 style="margin-top:12px">💵 ক্যাশ অন ডেলিভারি</h3>${chk('payment.cod.enabled', p.cod.enabled, 'চালু')}${inp('payment.cod.note', p.cod.note)}</div>
+  <div class="card"><h3>🌐 সোশ্যাল মিডিয়া (সাইটের নিচে দেখাবে)</h3>${['facebook', 'tiktok', 'youtube', 'linkedin', 'instagram', 'whatsapp'].map(k => `<label>${k[0].toUpperCase() + k.slice(1)}</label>${inp('social.' + k, so[k], k === 'whatsapp' ? '60123456789' : 'https://')}`).join('')}</div>
+  <div class="card"><h3>📦 কুরিয়ার API</h3><p class="small muted">মার্চেন্ট অ্যাকাউন্টের API কী পেলে এখানে বসান। কী না থাকলে অর্ডার পাতায় ম্যানুয়াল বুকিং রেফারেন্স লেখা যায়।</p>
+   <h4 style="margin-top:8px">Lalamove</h4>${chk('couriers.lalamove.enabled', co.lalamove.enabled, 'চালু')}${chk('couriers.lalamove.sandbox', co.lalamove.sandbox, 'টেস্ট মোড (sandbox)')}<label>API Key</label>${inp('couriers.lalamove.api_key', co.lalamove.api_key)}<label>API Secret</label>${inp('couriers.lalamove.api_secret', co.lalamove.api_secret, '', 'password')}
+   <h4 style="margin-top:8px">GrabExpress</h4>${chk('couriers.grab.enabled', co.grab.enabled, 'চালু')}${chk('couriers.grab.sandbox', co.grab.sandbox, 'টেস্ট মোড')}<label>Client ID</label>${inp('couriers.grab.client_id', co.grab.client_id)}<label>Client Secret</label>${inp('couriers.grab.client_secret', co.grab.client_secret, '', 'password')}
+   <h4 style="margin-top:8px">Bolt</h4>${chk('couriers.bolt.enabled', co.bolt.enabled, 'তালিকায় দেখাও (ম্যানুয়াল বুকিং)')}${inp('couriers.bolt.api_key', co.bolt.api_key, 'API key (পেলে)')}
+   <h4 style="margin-top:8px">অন্যান্য কুরিয়ার (ওয়েবহুক)</h4>${chk('couriers.custom.enabled', co.custom.enabled, 'চালু')}<label>নাম</label>${inp('couriers.custom.name', co.custom.name)}<label>Webhook URL</label>${inp('couriers.custom.webhook_url', co.custom.webhook_url, 'https://')}<label>Secret</label>${inp('couriers.custom.secret', co.custom.secret, '', 'password')}</div>
+  <div class="card"><h3>📍 এলাকা / ডিস্ট্রিক্ট (প্রতি লাইনে একটি)</h3><textarea class="f" id="dists" style="min-height:260px">${esc(s.districts.join('\n'))}</textarea></div>
+  </div><button class="btn s full" style="margin-top:14px;position:sticky;bottom:80px" id="setb">💾 সব সেটিংস সংরক্ষণ করুন</button>`;
+  $('#qrFile').onchange = e => act(async () => { const f = new FormData(); f.append('file', e.target.files[0]); const r = await api('admin/upload', { form: f }); document.querySelector('[data-p="payment.tng.qr"]').value = r.url; toast('✅ QR আপলোড হয়েছে — সংরক্ষণ চাপুন'); });
+  $('#setb').onclick = e => act(async () => {
+    const o = JSON.parse(JSON.stringify(s));
+    document.querySelectorAll('[data-p]').forEach(x => { const ks = x.dataset.p.split('.'); let t = o; ks.slice(0, -1).forEach(k => t = t[k] = t[k] || {}); t[ks.at(-1)] = x.type === 'checkbox' ? x.checked : x.type === 'number' ? +x.value : x.value.trim(); });
+    o.districts = $('#dists').value; await api('admin/settings', { body: o }); S.cfg = await api('config'); drawFoot(); toast('✅ সেটিংস সংরক্ষণ হয়েছে');
+  }, e.target);
+});
+
+// ================== শুরু ==================
+(async function init() {
+  try { S.cfg = await api('config'); } catch (e) { $('#app').innerHTML = empty('📡', 'সার্ভারে সংযোগ হচ্ছে না। একটু পরে আবার চেষ্টা করুন।'); return; }
+  drawFoot();
+  if (S.token) { try { const r = await api('me'); S.user = r.user; store.set('dk_user', r.user); startPolling(); } catch (e) { setSession('', null); } }
+  router();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

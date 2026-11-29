@@ -1,0 +1,6 @@
+# শুধু ছবি; কোনো স্ক্রিপ্ট চলবে না
+php_flag engine off
+RemoveHandler .php .phtml .php5 .php7 .phar
+<FilesMatch "\.(?!(jpe?g|png|webp|gif)$)[^.]+$">
+  Require all denied
+</FilesMatch>

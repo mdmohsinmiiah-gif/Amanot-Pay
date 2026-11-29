@@ -1,0 +1,6 @@
+<Files "config.php">
+  Require all denied
+</Files>
+<FilesMatch "^(lib|couriers)\.php$">
+  Require all denied
+</FilesMatch>

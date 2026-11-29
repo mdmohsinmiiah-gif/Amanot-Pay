@@ -1,0 +1,15 @@
+{
+  "name": "ঢাকা কিচেন — বাংলা খাবার",
+  "short_name": "ঢাকা কিচেন",
+  "description": "মালয়েশিয়ায় বাংলা রেস্টুরেন্ট ও হোমমেড খাবার অর্ডার",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf2",
+  "theme_color": "#0b6e4f",
+  "lang": "bn",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
