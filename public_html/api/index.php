@@ -26,6 +26,7 @@ function route($M, $r, $P) {
     foreach (setting('couriers') as $k => $c) if (!empty($c['enabled'])) $cour[$k] = $k === 'custom' ? ($c['name'] ?: COURIERS[$k]) : COURIERS[$k];
     out([
       'app' => setting('app'), 'districts' => setting('districts'), 'social' => setting('social'),
+      'auth' => ['google_client_id' => setting('auth')['google_client_id'] ?? '', 'facebook_app_id' => setting('auth')['facebook_app_id'] ?? ''],
       'delivery' => setting('delivery'), 'couriers' => $cour, 'all_couriers' => COURIERS, 'status_bn' => STATUS_BN,
       'payment' => [
         'tng' => array_intersect_key($pay['tng'], array_flip(['enabled', 'name', 'number', 'qr', 'note'])),
@@ -63,6 +64,23 @@ function route($M, $r, $P) {
     ins('tokens', ['token' => $t, 'user_id' => $u['id'], 'created_at' => now()]);
     out(['token' => $t, 'user' => public_user($u)]);
   }
+  if ($r === 'auth/google' && $M === 'POST') {
+    $cid = setting('auth')['google_client_id'] ?? '';
+    if (!$cid) fail('Google লগইন এখনো চালু করা হয়নি');
+    [$code, $d] = http_json('GET', 'https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode((string)inp('credential')), []);
+    if ($code !== 200 || ($d['aud'] ?? '') !== $cid || !in_array($d['iss'] ?? '', ['accounts.google.com', 'https://accounts.google.com'], true)) fail('Google লগইন যাচাই হয়নি, আবার চেষ্টা করুন');
+    social_user('google', $d['sub'], $d['name'] ?? '', ($d['email_verified'] ?? '') === 'true' ? ($d['email'] ?? null) : null, $d['picture'] ?? null);
+  }
+  if ($r === 'auth/facebook' && $M === 'POST') {
+    $a = setting('auth'); $app = $a['facebook_app_id'] ?? ''; $sec = $a['facebook_app_secret'] ?? '';
+    if (!$app || !$sec) fail('Facebook লগইন এখনো চালু করা হয়নি');
+    $tok = (string)inp('access_token');
+    [$c1, $dbg] = http_json('GET', 'https://graph.facebook.com/debug_token?input_token=' . urlencode($tok) . '&access_token=' . urlencode("$app|$sec"), []);
+    if ($c1 !== 200 || empty($dbg['data']['is_valid']) || (string)($dbg['data']['app_id'] ?? '') !== (string)$app) fail('Facebook লগইন যাচাই হয়নি, আবার চেষ্টা করুন');
+    [$c2, $me] = http_json('GET', 'https://graph.facebook.com/me?fields=id,name,email&access_token=' . urlencode($tok), []);
+    if ($c2 !== 200 || empty($me['id'])) fail('Facebook থেকে তথ্য পাওয়া যায়নি');
+    social_user('facebook', $me['id'], $me['name'] ?? '', $me['email'] ?? null, 'https://graph.facebook.com/' . $me['id'] . '/picture?type=large');
+  }
   if ($r === 'auth/logout') { $u = current_user(); if ($u) q('DELETE FROM tokens WHERE user_id=? AND token=?', [$u['id'], substr($_SERVER['HTTP_AUTHORIZATION'] ?? '', 7)]); out(['ok' => true]); }
 
   if ($r === 'me') {
@@ -70,6 +88,13 @@ function route($M, $r, $P) {
     if ($M === 'POST') {
       $row = [];
       foreach (['name', 'email', 'district', 'address'] as $k) if (inp($k) !== null) $row[$k] = inp($k);
+      if (inp('phone')) {
+        $ph = norm_phone(inp('phone'));
+        if (strlen($ph) < 9) fail('সঠিক মোবাইল নম্বর দিন');
+        $ex = one('SELECT id FROM users WHERE phone=? AND id<>?', [$ph, $u['id']]);
+        if ($ex) fail('এই নম্বরে অন্য অ্যাকাউন্ট আছে');
+        $row['phone'] = $ph;
+      }
       if (inp('password')) { if (strlen(inp('password')) < 6) fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর'); $row['pass'] = password_hash(inp('password'), PASSWORD_DEFAULT); }
       upd('users', $row, $u['id']);
       $u = one('SELECT * FROM users WHERE id=?', [$u['id']]);
@@ -491,7 +516,7 @@ function admin_route($M, $r, $P) {
     out(['ok' => true]);
   }
   if ($r === 'admin/settings') {
-    $keys = ['app', 'commission_rate', 'delivery', 'payment', 'social', 'couriers', 'districts'];
+    $keys = ['app', 'commission_rate', 'delivery', 'payment', 'social', 'couriers', 'districts', 'auth'];
     if ($M === 'POST') {
       $in = input();
       if (isset($in['data']) && is_string($in['data'])) $in = json_decode($in['data'], true) ?: [];

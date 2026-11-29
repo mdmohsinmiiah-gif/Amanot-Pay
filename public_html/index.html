@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ঢাকা কিচেন — মালয়েশিয়ায় বাংলা খাবার</title>
 <meta name="description" content="মালয়েশিয়ার বাংলা রেস্টুরেন্ট ও হোমমেড খাবার এক জায়গায়। অর্ডার করুন Touch 'n Go, ব্যাংক বা ক্যাশ অন ডেলিভারিতে।">
-<meta name="theme-color" content="#0b6e4f">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:title" content="ঢাকা কিচেন — বাংলা খাবার">
 <meta property="og:description" content="মালয়েশিয়ায় ঘরের স্বাদের বাংলা খাবার">
+<meta property="og:image" content="https://dhakakitchen.my/og.jpg">
 <style>
 @font-face{font-family:AB;src:url(fonts/anek-bangla-bengali-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:AB;src:url(fonts/anek-bangla-bengali-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
@@ -18,7 +19,7 @@
 @font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:NB;src:url(fonts/noto-sans-bengali-bengali-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
-:root{--g:#0b6e4f;--g2:#085a40;--gl:#e6f3ee;--s:#f4a300;--sl:#fff3d6;--r:#c0392b;--bg:#fffaf2;--card:#fff;--t:#1f2a24;--m:#6b7770;--b:#ece5d8;--sh:0 4px 18px rgba(40,30,10,.08)}
+:root{--g:#d4600a;--g2:#1f3354;--gl:#fff0e0;--s:#f5b323;--sl:#fff5dc;--r:#c0392b;--bg:#fffaf2;--card:#fff;--t:#1f2a24;--m:#6b7770;--b:#ece5d8;--sh:0 4px 18px rgba(40,30,10,.08)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--t);font-family:NB,system-ui,sans-serif;font-size:15px;line-height:1.5}
 h1,h2,h3,.hd{font-family:AB,NB,sans-serif;font-weight:700;line-height:1.25}
@@ -26,13 +27,14 @@ a{color:var(--g);text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:30;background:var(--g);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-header.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;font-family:AB;font-weight:800;font-size:21px}
-.brand img{width:34px;height:34px;border-radius:9px}
-.brand small{display:block;font-family:NB;font-weight:400;font-size:11px;opacity:.85;margin-top:-3px}
+header.top{position:sticky;top:0;z-index:30;background:#fff;color:var(--g2);box-shadow:0 2px 12px rgba(31,51,84,.12)}
+header.top .wrap{display:flex;align-items:center;gap:10px;height:70px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--g2);font-family:AB;font-weight:800;font-size:18px;line-height:1.1}
+.brand img{height:62px;width:auto}
+.brand small{display:block;font-family:NB;font-weight:400;font-size:11px;color:var(--m)}
+@media(max-width:380px){.brand div{display:none}}
 .sp{flex:1}
-.icbtn{position:relative;background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:19px}
+.icbtn{position:relative;background:var(--gl);border:0;color:var(--g2);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:19px}
 .icbtn .dot{position:absolute;top:-4px;right:-4px;background:var(--s);color:#222;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--g);color:#fff;font-family:AB;font-size:16px;transition:.15s}
 .btn:active{transform:scale(.98)}
@@ -45,7 +47,7 @@ main{padding:16px 0 96px;min-height:70vh}
 .grid{display:grid;gap:14px}
 .g4{grid-template-columns:1fr 1fr}
 @media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
-.hero{background:linear-gradient(135deg,#0b6e4f,#13895f 55%,#f4a300 160%);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#1f3354,#2b4a78 50%,#d4600a 130%);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;margin-bottom:16px}
 .hero h1{font-size:27px;font-weight:800}.hero p{opacity:.92;margin-top:4px}
 .hero .deco{position:absolute;right:-10px;bottom:-26px;font-size:110px;opacity:.22;transform:rotate(-12deg)}
 .search{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
@@ -109,7 +111,7 @@ th{font-size:12.5px;color:var(--m);font-weight:700}
 .tabs a.on{background:var(--g);color:#fff;border-color:var(--g)}
 .soc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .soc a{border-radius:20px;padding:6px 14px;color:#fff;font-weight:700;font-size:13px}
-footer{background:#163b2e;color:#d8e8e0;padding:26px 0 110px;margin-top:20px;text-align:center}
+footer{background:#1f3354;color:#d8e8e0;padding:26px 0 110px;margin-top:20px;text-align:center}
 footer a{color:#fff}
 .empty{text-align:center;padding:40px 10px;color:var(--m)}.empty div{font-size:52px}
 .skel{height:180px;border-radius:18px;background:linear-gradient(90deg,#f2ece1,#faf6ee,#f2ece1);background-size:200% 100%;animation:sk 1.2s infinite}
@@ -118,6 +120,17 @@ footer a{color:#fff}
 .kv.tot{border-top:2px solid var(--b);margin-top:6px;padding-top:9px;font-family:AB;font-weight:800;font-size:18px}
 .note{background:var(--sl);border-radius:12px;padding:10px 12px;font-size:14px}
 .hide{display:none!important}
+.wa{position:fixed;right:14px;bottom:84px;z-index:28;background:#25d366;color:#fff;border-radius:30px;padding:10px 16px 10px 12px;display:flex;align-items:center;gap:7px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.25);font-size:14px}
+.wa svg{width:24px;height:24px}
+body.hascart .wa{bottom:150px}
+body.staff .wa{display:none}
+.ph{display:flex;border:1.5px solid var(--b);border-radius:12px;background:#fff;overflow:hidden}
+.ph:focus-within{border-color:var(--g)}
+.ph select{border:0;background:var(--sl);padding:0 6px 0 10px;font-weight:700;max-width:118px}
+.ph input{flex:1;border:0;padding:11px 12px;min-width:0;outline:0}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1.5px solid var(--b);background:#fff;border-radius:12px;padding:11px;font-weight:700;cursor:pointer;margin-top:10px;font-size:15px}
+.sbtn.fb{background:#1877f2;color:#fff;border-color:#1877f2}
+.or{display:flex;align-items:center;gap:10px;color:var(--m);font-size:13px;margin:16px 0 4px}.or:before,.or:after{content:'';flex:1;height:1px;background:var(--b)}
 .sw{position:relative;display:inline-block;width:50px;height:28px}.sw input{opacity:0;width:0;height:0}
 .sw span{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s;cursor:pointer}
 .sw span:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
@@ -126,13 +139,14 @@ footer a{color:#fff}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#/"><img src="icon.svg" alt=""><div>ঢাকা কিচেন<small>বাংলা খাবার · মালয়েশিয়া</small></div></a>
+  <a class="brand" href="#/"><img src="logo.png" alt="Dhaka Kitchen — Home Made"><div>ঢাকা কিচেন<small>বাংলা খাবার · মালয়েশিয়া</small></div></a>
   <div class="sp"></div>
   <button class="icbtn" id="bellBtn" title="নোটিফিকেশন" onclick="go('#/notifications')">🔔<span class="dot hide" id="bellDot"></span></button>
   <button class="icbtn" id="userBtn" title="অ্যাকাউন্ট" onclick="go(S.user?'#/profile':'#/login')">👤</button>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
 <div id="cartbar"></div>
+<a class="wa hide" id="waBtn" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z" fill="#fff" stroke="none"/></svg>WhatsApp</a>
 <footer id="foot"></footer>
 <nav class="bot" id="nav"></nav>
 <div id="modal"></div>
@@ -177,6 +191,23 @@ async function act(fn, btn) { if (btn) btn.disabled = true; try { await fn(); } 
 function setSession(t, u) { S.token = t; S.user = u; store.set('dk_token', t); store.set('dk_user', u); }
 function logout(silent) { api('auth/logout').catch(() => {}); setSession('', null); S.restaurant = null; if (!silent) toast('লগআউট হয়েছে'); go('#/'); }
 const fd = (formEl, extra = {}) => { const f = new FormData(formEl); for (const k in extra) f.append(k, extra[k]); return f; };
+const CODES = [['60', '🇲🇾 +60'], ['880', '🇧🇩 +880'], ['670', '🇹🇱 +670'], ['65', '🇸🇬 +65'], ['62', '🇮🇩 +62'], ['91', '🇮🇳 +91']];
+function phoneField(name = 'phone', val = '') {
+  let code = '60', num = '';
+  const v = String(val || '').replace(/\D/g, '');
+  if (v) { const c = CODES.find(([k]) => v.startsWith(k)); if (c) { code = c[0]; num = v.slice(c[0].length); } else num = v; }
+  return `<div class="ph" data-phone="${name}"><select aria-label="দেশের কোড">${CODES.map(([k, t]) => `<option value="${k}" ${k === code ? 'selected' : ''}>${t}</option>`).join('')}</select><input inputmode="tel" autocomplete="tel-national" placeholder="${code === '60' ? '12-345 6789' : 'মোবাইল নম্বর'}" value="${esc(num)}"></div>`;
+}
+function readPhone(root, name = 'phone') {
+  const el = root.querySelector(`[data-phone="${name}"]`); if (!el) return '';
+  let n = el.querySelector('input').value.replace(/\D/g, '');
+  const code = el.querySelector('select').value;
+  if (!n) return '';
+  if (n.startsWith(code) && n.length > code.length + 7) return n;   // পুরো নম্বর লিখলে
+  return code + n.replace(/^0+/, '');
+}
+const realPhone = p => /^\d+$/.test(String(p || ''));
+const showPhone = p => realPhone(p) ? '+' + p : 'মোবাইল নম্বর যোগ করা হয়নি';
 const empty = (e, m, extra = '') => `<div class="empty"><div>${e}</div><p>${m}</p>${extra}</div>`;
 
 // ================== কার্ট ==================
@@ -196,6 +227,8 @@ function addItem(r, it, d) {
 }
 function drawCartBar() {
   const n = cartCount(), h = location.hash;
+  const show = n && !h.startsWith('#/cart') && !h.startsWith('#/order') && (!S.user || S.user.role === 'customer');
+  document.body.classList.toggle('hascart', !!show);
   $('#cartbar').innerHTML = n && !h.startsWith('#/cart') && !h.startsWith('#/order') && (!S.user || S.user.role === 'customer') ?
     `<div class="cartbar" onclick="go('#/cart')"><span>🛒 ${BN(n)}টি খাবার · ${esc(S.cart.rname)}</span><span class="sp"></span><span>${rm(cartTotal())} ➜</span></div>` : '';
 }
@@ -203,6 +236,7 @@ function drawCartBar() {
 // ================== ন্যাভিগেশন ==================
 function drawNav() {
   const r = S.user?.role || 'guest', h = location.hash || '#/';
+  document.body.classList.toggle('staff', ['partner', 'admin', 'rider'].includes(r));
   const sets = {
     guest: [['#/', '🏠', 'হোম'], ['#/cart', '🛒', 'কার্ট'], ['#/join', '🤝', 'পার্টনার হোন'], ['#/login', '👤', 'লগইন']],
     customer: [['#/', '🏠', 'হোম'], ['#/cart', '🛒', 'কার্ট'], ['#/orders', '🧾', 'আমার অর্ডার'], ['#/profile', '👤', 'প্রোফাইল']],
@@ -217,8 +251,10 @@ function drawFoot() {
   const so = c.social || {}, col = { facebook: '#1877f2', tiktok: '#111', youtube: '#e62117', linkedin: '#0a66c2', instagram: '#c13584', whatsapp: '#25d366' };
   const names = { facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', linkedin: 'LinkedIn', instagram: 'Instagram', whatsapp: 'WhatsApp' };
   const links = Object.keys(names).filter(k => so[k]).map(k => `<a target="_blank" rel="noopener" style="background:${col[k]}" href="${esc(k === 'whatsapp' && !/^https?:/.test(so[k]) ? 'https://wa.me/' + so[k].replace(/\D/g, '') : so[k])}">${names[k]}</a>`).join('');
-  $('#foot').innerHTML = `<div class="wrap"><div class="hd" style="font-size:20px;color:#fff">${esc(c.app?.name || 'ঢাকা কিচেন')}</div><p class="small" style="margin:4px 0 12px">${esc(c.app?.tagline || '')}</p>
-  ${links ? `<div class="soc">${links}</div>` : ''}<p class="small" style="margin-top:14px">পেমেন্ট: Touch ’n Go · ব্যাংক/DuitNow · ক্যাশ অন ডেলিভারি<br>রেস্টুরেন্ট বা হোমমেড খাবার বিক্রি করতে চান? <a href="#/join">পার্টনার হোন</a></p>
+  const wa = String(c.app?.whatsapp || so.whatsapp || '').replace(/\D/g, '');
+  const waB = $('#waBtn'); if (wa) { waB.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('আসসালামু আলাইকুম, ঢাকা কিচেন সম্পর্কে জানতে চাই।'); waB.classList.remove('hide'); }
+  $('#foot').innerHTML = `<div class="wrap"><img src="logo.png" alt="Dhaka Kitchen" style="height:86px;margin:0 auto 8px;background:#fff;border-radius:16px;padding:6px 10px"><div class="hd" style="font-size:20px;color:#fff">${esc(c.app?.name || 'ঢাকা কিচেন')}</div><p class="small" style="margin:4px 0 12px">${esc(c.app?.tagline || '')}</p>
+  ${wa ? `<p style="margin:0 0 12px"><a href="https://wa.me/${wa}" target="_blank" rel="noopener" style="color:#7dffb0;font-weight:700">WhatsApp: +${wa}</a></p>` : ''}${links ? `<div class="soc">${links}</div>` : ''}<p class="small" style="margin-top:14px">পেমেন্ট: Touch ’n Go · ব্যাংক/DuitNow · ক্যাশ অন ডেলিভারি<br>রেস্টুরেন্ট বা হোমমেড খাবার বিক্রি করতে চান? <a href="#/join">পার্টনার হোন</a></p>
   <p class="small" style="opacity:.7;margin-top:10px">© ${BN(new Date().getFullYear())} ঢাকা কিচেন</p></div>`;
 }
 
@@ -257,7 +293,7 @@ on(/^#\/?$/, async () => {
   loadList();
 });
 function banner(r, h = 130) {
-  const bg = r.banner ? `background-image:url('${img(r.banner)}')` : `background:linear-gradient(135deg,${r.kind === 'home' ? '#f4a300,#e36c0a' : '#0b6e4f,#2a9d72'})`;
+  const bg = r.banner ? `background-image:url('${img(r.banner)}')` : `background:linear-gradient(135deg,${r.kind === 'home' ? '#f5b323,#d4600a' : '#1f3354,#3b6aa0'})`;
   return `<div class="ban" style="${bg};height:${h}px">${r.kind === 'home' ? '<span class="tag">🏠 হোমমেড</span>' : '<span class="tag">🏪 রেস্টুরেন্ট</span>'}
   ${r.logo ? `<img class="logo" src="${img(r.logo)}" alt="">` : `<div class="logo">${esc((r.name || '?').trim()[0])}</div>`}
   ${r.banner ? '' : `<span class="deco">${r.kind === 'home' ? '🍲' : '🍛'}</span>`}${+r.is_open ? '' : '<div class="closed">এখন বন্ধ</div>'}</div>`;
@@ -338,7 +374,7 @@ on(/^#\/cart$/, async () => {
    <h2 style="font-size:19px">📍 ডেলিভারির তথ্য</h2>
    ${!S.user ? `<p class="note" style="margin-top:8px">অর্ডার করতে <a href="#/login" onclick="store.set('dk_after','#/cart')">লগইন</a> বা <a href="#/join?c=1" onclick="store.set('dk_after','#/cart')">নতুন অ্যাকাউন্ট খুলুন</a> (মাত্র ৩০ সেকেন্ড)।</p>` : ''}
    <label>নাম</label><input class="f" name="name" value="${esc(u.name || '')}" required>
-   <label>মোবাইল (WhatsApp)</label><input class="f" name="phone" inputmode="tel" value="${esc(u.phone ? '+' + u.phone : '')}" placeholder="+60 1x-xxx xxxx" required>
+   <label>মোবাইল (WhatsApp)</label>${phoneField('phone', realPhone(u.phone) ? u.phone : '')}
    <label>এলাকা</label><select class="f" name="district">${c.districts.map(d => `<option ${d === (u.district || homeF.district || r.district) ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
    <label>পূর্ণ ঠিকানা (বাসা/ইউনিট, রাস্তা, এলাকা)</label><textarea class="f" name="address" required placeholder="যেমন: Unit 12-3, Block B, Jalan Ipoh, Kuala Lumpur">${esc(u.address || '')}</textarea>
    <div class="row" style="margin-top:6px"><button type="button" class="btn o sm" id="locBtn">📍 আমার লোকেশন দিন</button><span class="small muted" id="locTxt">রাইডারের সুবিধার জন্য (ঐচ্ছিক)</span></div>
@@ -358,7 +394,8 @@ on(/^#\/cart$/, async () => {
     const f = $('#co'); const pm = f.payment_method?.value || (document.querySelector('input[name=payment_method]:checked') || {}).value;
     if (!pm) throw new Error('পেমেন্টের পদ্ধতি বাছাই করুন');
     if (!f.address.value.trim()) throw new Error('ঠিকানা লিখুন');
-    const body = { restaurant_id: S.cart.rid, items: items.map(i => ({ id: i.id, qty: i.qty })), name: f.name.value, phone: f.phone.value, district: f.district.value, address: f.address.value, note: f.note.value, lat: f.lat.value, lng: f.lng.value, payment_method: pm, payment_ref: pm === 'tng' ? f.ref_tng?.value : pm === 'bank' ? f.ref_bank?.value : '' };
+    const cph = readPhone(f); if (cph.length < 9) throw new Error('সঠিক মোবাইল নম্বর দিন');
+    const body = { restaurant_id: S.cart.rid, items: items.map(i => ({ id: i.id, qty: i.qty })), name: f.name.value, phone: cph, district: f.district.value, address: f.address.value, note: f.note.value, lat: f.lat.value, lng: f.lng.value, payment_method: pm, payment_ref: pm === 'tng' ? f.ref_tng?.value : pm === 'bank' ? f.ref_bank?.value : '' };
     const res = await api('orders', { body });
     S.cart = { rid: null, rname: '', items: {} }; saveCart();
     toast('🎉 অর্ডার পাঠানো হয়েছে! ' + res.code);
@@ -370,13 +407,36 @@ function cartChg(id, d) { const it = S.cart.items[id]; addItem({ id: S.cart.rid,
 // ================== লগইন / যোগদান ==================
 on(/^#\/login$/, async () => {
   $('#app').innerHTML = `<div class="card" style="max-width:440px;margin:10px auto"><h1 style="font-size:24px">স্বাগতম 👋</h1><p class="muted">মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন</p>
-  <form id="lf" onsubmit="return false"><label>মোবাইল নম্বর</label><input class="f" name="phone" inputmode="tel" placeholder="01x-xxx xxxx" required autocomplete="username">
+  ${socialButtons()}
+  <form id="lf" onsubmit="return false"><label>মোবাইল নম্বর</label>${phoneField()}
   <label>পাসওয়ার্ড</label><input class="f" type="password" name="password" required autocomplete="current-password">
   <button class="btn full" style="margin-top:14px" id="lb">লগইন</button></form>
   <p class="center" style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="#/join?c=1"><b>কাস্টমার অ্যাকাউন্ট খুলুন</b></a></p>
   <p class="center small muted" style="margin-top:6px">রেস্টুরেন্ট/হোমমেড বিক্রেতা? <a href="#/join">পার্টনার হিসেবে যোগ দিন</a></p></div>`;
-  $('#lb').onclick = e => act(async () => { const f = $('#lf'); const r = await api('auth/login', { body: { phone: f.phone.value, password: f.password.value } }); afterLogin(r); }, e.target);
+  $('#lb').onclick = e => act(async () => { const f = $('#lf'); const ph = readPhone(f); if (!ph) throw new Error('মোবাইল নম্বর লিখুন'); const r = await api('auth/login', { body: { phone: ph, password: f.password.value } }); afterLogin(r); }, e.target);
+  bindSocial();
 });
+// ---------- Google / Facebook লগইন ----------
+function socialButtons() {
+  const a = S.cfg.auth || {};
+  if (!a.google_client_id && !a.facebook_app_id) return '';
+  return `${a.google_client_id ? '<div id="gbtn" style="display:flex;justify-content:center;margin-top:12px;min-height:44px"></div>' : ''}
+  ${a.facebook_app_id ? `<button type="button" class="sbtn fb" id="fbBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg>Facebook দিয়ে লগইন</button>` : ''}
+  <div class="or">অথবা মোবাইল নম্বর দিয়ে</div>`;
+}
+function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const t = document.createElement('script'); t.src = src; t.async = true; t.onload = ok; t.onerror = () => no(new Error('লোড হয়নি, ইন্টারনেট দেখুন')); document.head.appendChild(t); }); }
+function bindSocial() {
+  const a = S.cfg.auth || {};
+  if (a.google_client_id && $('#gbtn')) loadScript('https://accounts.google.com/gsi/client').then(() => {
+    google.accounts.id.initialize({ client_id: a.google_client_id, callback: r => act(async () => afterLogin(await api('auth/google', { body: { credential: r.credential } }))) });
+    google.accounts.id.renderButton($('#gbtn'), { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: Math.min(360, $('#gbtn').clientWidth || 320), locale: 'bn' });
+  }).catch(e => toast(e.message));
+  if (a.facebook_app_id && $('#fbBtn')) $('#fbBtn').onclick = e => act(async () => {
+    if (!window.FB) { await loadScript('https://connect.facebook.net/en_US/sdk.js'); FB.init({ appId: a.facebook_app_id, version: 'v19.0', cookie: false, xfbml: false }); }
+    const tok = await new Promise((ok, no) => FB.login(r => r.authResponse ? ok(r.authResponse.accessToken) : no(new Error('Facebook লগইন বাতিল হয়েছে')), { scope: 'public_profile,email' }));
+    afterLogin(await api('auth/facebook', { body: { access_token: tok } }));
+  }, e.target);
+}
 function afterLogin(r) {
   setSession(r.token, r.user); toast('স্বাগতম, ' + r.user.name); startPolling(); askNotifPermission();
   const after = store.get('dk_after', ''); store.set('dk_after', '');
@@ -388,34 +448,36 @@ on(/^#\/join(\?c=1)?$/, async c => {
   <div class="tabs"><a href="#/join?c=1" class="${asCust ? 'on' : ''}">🍽️ কাস্টমার</a><a href="#/join" class="${asCust ? '' : 'on'}">🤝 পার্টনার (বিক্রেতা)</a></div>
   ${asCust ? `<h1 style="font-size:22px">নতুন অ্যাকাউন্ট</h1><p class="muted">অর্ডার করতে ও অর্ডারের খবর পেতে</p>` :
   `<h1 style="font-size:22px">ঢাকা কিচেনে বিক্রি করুন</h1><p class="muted">আপনার রেস্টুরেন্ট বা বাসার রান্না হাজারো বাংলাভাষী কাস্টমারের কাছে পৌঁছে দিন। প্রতি বিক্রিতে মাত্র ${BN(10)}% সার্ভিস চার্জ, বাকি সব আপনার।</p>`}
+  ${asCust ? socialButtons() : ''}
   <form id="jf" onsubmit="return false">
    ${asCust ? '' : `<label>রেস্টুরেন্ট / কিচেনের নাম</label><input class="f" name="restaurant_name" required placeholder="যেমন: আম্মার হেঁশেল">
    <label>ধরন</label><select class="f" name="kind"><option value="restaurant">🏪 রেস্টুরেন্ট</option><option value="home">🏠 হোমমেড (বাসা থেকে)</option></select>
    <label>ছোট বিবরণ</label><input class="f" name="description" placeholder="কী ধরনের খাবার রান্না করেন">`}
    <label>আপনার নাম</label><input class="f" name="name" required>
-   <label>মোবাইল নম্বর (WhatsApp)</label><input class="f" name="phone" inputmode="tel" required placeholder="01x-xxx xxxx">
+   <label>মোবাইল নম্বর (WhatsApp)</label>${phoneField()}
    <label>এলাকা</label><select class="f" name="district">${d.map(x => `<option>${esc(x)}</option>`).join('')}</select>
    <label>ঠিকানা</label><input class="f" name="address" placeholder="${asCust ? 'ডেলিভারির ঠিকানা' : 'রান্নাঘর/দোকানের ঠিকানা'}">
    <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input class="f" type="password" name="password" required autocomplete="new-password">
    <button class="btn ${asCust ? '' : 's'} full" style="margin-top:14px" id="jb">${asCust ? 'অ্যাকাউন্ট খুলুন' : 'আবেদন পাঠান'}</button>
    ${asCust ? '' : '<p class="small muted" style="margin-top:8px">অ্যাডমিন অনুমোদন দিলে আপনার দোকান হোমপেজে দেখা যাবে। এর মধ্যে মেনু সাজিয়ে রাখতে পারবেন।</p>'}
   </form><p class="center" style="margin-top:12px">আগেই অ্যাকাউন্ট আছে? <a href="#/login">লগইন</a></p></div>`;
-  $('#jb').onclick = e => act(async () => { const f = $('#jf'); const b = Object.fromEntries(new FormData(f)); b.role = asCust ? 'customer' : 'partner'; afterLogin(await api('auth/register', { body: b })); }, e.target);
+  $('#jb').onclick = e => act(async () => { const f = $('#jf'); const b = Object.fromEntries(new FormData(f)); b.phone = readPhone(f); b.role = asCust ? 'customer' : 'partner'; afterLogin(await api('auth/register', { body: b })); }, e.target);
+  if (asCust) bindSocial();
 });
 
 // ================== প্রোফাইল ==================
 on(/^#\/profile$/, async () => {
   needLogin(); const { user } = await api('me'); S.user = user; store.set('dk_user', user);
   $('#app').innerHTML = `<div class="card" style="max-width:520px;margin:0 auto"><div class="between"><h1 style="font-size:22px">👤 ${esc(user.name)}</h1><span class="pill">${ROLE_BN[user.role]}</span></div>
-  <p class="muted">+${esc(user.phone)}</p>
-  <form id="pf" onsubmit="return false"><label>নাম</label><input class="f" name="name" value="${esc(user.name)}">
+  <p class="muted">${esc(showPhone(user.phone))}${user.email ? ' · ' + esc(user.email) : ''}</p>
+  <form id="pf" onsubmit="return false"><label>মোবাইল নম্বর (WhatsApp)</label>${phoneField('phone', realPhone(user.phone) ? user.phone : '')}<label>নাম</label><input class="f" name="name" value="${esc(user.name)}">
   <label>ইমেইল (ঐচ্ছিক)</label><input class="f" name="email" value="${esc(user.email || '')}">
   <label>এলাকা</label><select class="f" name="district">${S.cfg.districts.map(d => `<option ${d === user.district ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
   <label>ঠিকানা</label><textarea class="f" name="address">${esc(user.address || '')}</textarea>
   <label>নতুন পাসওয়ার্ড (বদলাতে চাইলে)</label><input class="f" type="password" name="password" autocomplete="new-password">
   <button class="btn full" style="margin-top:12px" id="sb">সংরক্ষণ করুন</button></form>
   <div class="row" style="margin-top:14px">${user.role === 'customer' ? '<a class="btn o sm" href="#/orders">🧾 আমার অর্ডার</a>' : ''}<button class="btn o sm" onclick="askNotifPermission(true)">🔔 নোটিফিকেশন চালু</button><button class="btn r sm" onclick="logout()">লগআউট</button></div></div>`;
-  $('#sb').onclick = e => act(async () => { const r = await api('me', { body: Object.fromEntries(new FormData($('#pf'))) }); S.user = r.user; store.set('dk_user', r.user); toast('✅ সংরক্ষণ হয়েছে'); }, e.target);
+  $('#sb').onclick = e => act(async () => { const b = Object.fromEntries(new FormData($('#pf'))); const ph = readPhone($('#pf')); if (ph) b.phone = ph; const r = await api('me', { body: b }); S.user = r.user; store.set('dk_user', r.user); toast('✅ সংরক্ষণ হয়েছে'); }, e.target);
 });
 
 // ================== অর্ডার তালিকা (সব ভূমিকা) ==================
@@ -524,7 +586,7 @@ async function poll(first) {
     const fresh = items.filter(n => +n.id > S.lastNotif && !+n.is_read);
     if (!first && fresh.length) {
       const n = fresh[0]; beep(); toast('🔔 ' + n.title, 6000);
-      try { if ('Notification' in window && Notification.permission === 'granted') { const x = new Notification(n.title, { body: n.body || '', icon: 'icon.svg', tag: 'dk' + n.id }); x.onclick = () => { window.focus(); location.hash = n.link || '#/'; }; } } catch (e) {}
+      try { if ('Notification' in window && Notification.permission === 'granted') { const x = new Notification(n.title, { body: n.body || '', icon: 'icon-192.png', tag: 'dk' + n.id }); x.onclick = () => { window.focus(); location.hash = n.link || '#/'; }; } } catch (e) {}
       if (location.hash.startsWith('#/order/') || /#\/(partner|admin|rider)(\/orders)?$/.test(location.hash)) router();
     }
     S.lastNotif = maxId; store.set('dk_ln', maxId);
@@ -677,19 +739,19 @@ on(/^#\/admin\/users$/, async () => {
   $('#app').innerHTML = `<div class="between" style="margin-bottom:10px"><h1 style="font-size:22px">👥 ব্যবহারকারী</h1><button class="btn s sm" onclick="userForm('${tab === 'customer' ? 'rider' : tab}')">+ যোগ করুন</button></div>
   <div class="tabs">${Object.entries({ rider: '🛵 ডেলিভারি ম্যান', customer: '🍽️ কাস্টমার', partner: '🏪 পার্টনার', admin: '🛡️ অ্যাডমিন' }).map(([k, v]) => `<a href="javascript:void 0" class="${k === tab ? 'on' : ''}" onclick="store.set('dk_utab','${k}');router()">${v}</a>`).join('')}</div>
   <div class="card tbl"><table><tr><th>নাম</th><th>ফোন</th><th>এলাকা</th><th>${tab === 'rider' ? 'ডেলিভারি' : 'অর্ডার'}</th><th>অবস্থা</th><th></th></tr>
-  ${users.map(x => `<tr><td><b>${esc(x.name)}</b>${x.vehicle ? `<div class="small muted">${esc(x.vehicle)}</div>` : ''}</td><td><a href="tel:+${esc(x.phone)}">+${esc(x.phone)}</a></td><td class="small">${esc(x.district || '')}</td><td>${BN(tab === 'rider' ? x.deliveries : x.orders_count)}</td>
+  ${users.map(x => `<tr><td><b>${esc(x.name)}</b>${x.vehicle ? `<div class="small muted">${esc(x.vehicle)}</div>` : ''}</td><td>${realPhone(x.phone) ? `<a href="tel:+${esc(x.phone)}">+${esc(x.phone)}</a>` : '<span class="muted small">Google/Facebook</span>'}</td><td class="small">${esc(x.district || '')}</td><td>${BN(tab === 'rider' ? x.deliveries : x.orders_count)}</td>
    <td><span class="pill ${x.status === 'active' ? '' : 'r'}">${x.status === 'active' ? 'সক্রিয়' : 'বন্ধ'}</span></td>
    <td class="row"><button class="btn ghost sm" onclick="act(async()=>{await api('admin/users/${x.id}',{body:{status:'${x.status === 'active' ? 'blocked' : 'active'}'}});router()})">${x.status === 'active' ? 'বন্ধ' : 'চালু'}</button><button class="btn ghost sm" onclick="const p=prompt('নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)');if(p)act(async()=>{await api('admin/users/${x.id}',{body:{password:p}});toast('✅ পাসওয়ার্ড বদলানো হয়েছে')})">🔑</button></td></tr>`).join('') || '<tr><td colspan="6" class="center muted">কেউ নেই</td></tr>'}</table></div>`;
 });
 function userForm(role) {
   modal(`<h2>+ নতুন ${ROLE_BN[role]}</h2><form id="uf" onsubmit="return false"><input type="hidden" name="role" value="${role}">
   ${role === 'partner' ? `<label>রেস্টুরেন্টের নাম</label><input class="f" name="restaurant_name"><label>ধরন</label><select class="f" name="kind"><option value="restaurant">রেস্টুরেন্ট</option><option value="home">হোমমেড</option></select>` : ''}
-  <label>নাম</label><input class="f" name="name" required><label>মোবাইল নম্বর</label><input class="f" name="phone" required inputmode="tel">
+  <label>নাম</label><input class="f" name="name" required><label>মোবাইল নম্বর</label>${phoneField()}
   <label>এলাকা</label><select class="f" name="district">${S.cfg.districts.map(d => `<option>${esc(d)}</option>`).join('')}</select>
   ${role === 'rider' ? `<label>বাহন</label><input class="f" name="vehicle" placeholder="মোটরসাইকেল · প্লেট নম্বর">` : ''}
   <label>পাসওয়ার্ড (তাকে জানিয়ে দেবেন)</label><input class="f" name="password" required value="${Math.random().toString(36).slice(2, 10)}">
   <div class="row" style="margin-top:14px"><button class="btn" id="ub">যোগ করুন</button><button type="button" class="btn o" onclick="closeModal()">বাতিল</button></div></form>`);
-  $('#ub').onclick = e => act(async () => { const b = Object.fromEntries(new FormData($('#uf'))); await api('admin/users', { body: b }); closeModal(); toast(`✅ যোগ হয়েছে। লগইন: ${b.phone} / ${b.password}`, 9000); router(); }, e.target);
+  $('#ub').onclick = e => act(async () => { const b = Object.fromEntries(new FormData($('#uf'))); b.phone = readPhone($('#uf')); await api('admin/users', { body: b }); closeModal(); toast(`✅ যোগ হয়েছে। লগইন: +${b.phone} / ${b.password}`, 9000); router(); }, e.target);
 }
 on(/^#\/admin\/wallets$/, async () => {
   needLogin(['admin']);
@@ -717,7 +779,7 @@ on(/^#\/admin\/settings$/, async () => {
   const inp = (path, val, ph = '', type = 'text') => `<input class="f" data-p="${path}" type="${type}" value="${esc(val ?? '')}" placeholder="${esc(ph)}">`;
   const chk = (path, val, label) => `<label class="row" style="margin:8px 0"><span class="sw"><input type="checkbox" data-p="${path}" ${val ? 'checked' : ''}><span></span></span>${label}</label>`;
   $('#app').innerHTML = `<h1 style="font-size:22px;margin-bottom:10px">⚙️ সেটিংস</h1><div class="grid g2" id="setf">
-  <div class="card"><h3>🏷️ সাধারণ</h3><label>অ্যাপের নাম</label>${inp('app.name', s.app.name)}<label>ট্যাগলাইন</label>${inp('app.tagline', s.app.tagline)}<label>সাপোর্ট ফোন</label>${inp('app.support_phone', s.app.support_phone)}
+  <div class="card"><h3>🏷️ সাধারণ</h3><label>অ্যাপের নাম</label>${inp('app.name', s.app.name)}<label>ট্যাগলাইন</label>${inp('app.tagline', s.app.tagline)}<label>সাপোর্ট ফোন</label>${inp('app.support_phone', s.app.support_phone)}<label>WhatsApp নম্বর (হোমপেজের সবুজ বাটন)</label>${inp('app.whatsapp', s.app.whatsapp, '60148668618')}
    <label>কমিশন (%) — সব পার্টনারের জন্য</label>${inp('commission_rate', s.commission_rate, '10', 'number')}</div>
   <div class="card"><h3>🛵 ডেলিভারি</h3><label>সাধারণ ডেলিভারি চার্জ (RM)</label>${inp('delivery.default_fee', s.delivery.default_fee, '5', 'number')}<label>ডেলিভারিতে গড় সময় (মিনিট)</label>${inp('delivery.delivery_minutes', s.delivery.delivery_minutes, '30', 'number')}<label>এত টাকার বেশি হলে ফ্রি ডেলিভারি (০ = বন্ধ)</label>${inp('delivery.free_above', s.delivery.free_above, '0', 'number')}</div>
   <div class="card"><h3>💳 Touch ’n Go</h3>${chk('payment.tng.enabled', p.tng.enabled, 'চালু')}<label>অ্যাকাউন্টের নাম</label>${inp('payment.tng.name', p.tng.name)}<label>TNG নম্বর</label>${inp('payment.tng.number', p.tng.number, '01x-xxx xxxx')}
@@ -730,11 +792,14 @@ on(/^#\/admin\/settings$/, async () => {
    <h4 style="margin-top:8px">GrabExpress</h4>${chk('couriers.grab.enabled', co.grab.enabled, 'চালু')}${chk('couriers.grab.sandbox', co.grab.sandbox, 'টেস্ট মোড')}<label>Client ID</label>${inp('couriers.grab.client_id', co.grab.client_id)}<label>Client Secret</label>${inp('couriers.grab.client_secret', co.grab.client_secret, '', 'password')}
    <h4 style="margin-top:8px">Bolt</h4>${chk('couriers.bolt.enabled', co.bolt.enabled, 'তালিকায় দেখাও (ম্যানুয়াল বুকিং)')}${inp('couriers.bolt.api_key', co.bolt.api_key, 'API key (পেলে)')}
    <h4 style="margin-top:8px">অন্যান্য কুরিয়ার (ওয়েবহুক)</h4>${chk('couriers.custom.enabled', co.custom.enabled, 'চালু')}<label>নাম</label>${inp('couriers.custom.name', co.custom.name)}<label>Webhook URL</label>${inp('couriers.custom.webhook_url', co.custom.webhook_url, 'https://')}<label>Secret</label>${inp('couriers.custom.secret', co.custom.secret, '', 'password')}</div>
+  <div class="card"><h3>🔐 Google ও Facebook লগইন</h3><p class="small muted">Google Cloud Console থেকে OAuth Client ID, আর Meta for Developers থেকে App ID ও App Secret নিয়ে এখানে বসান। বসালে লগইন পাতায় বাটন দেখা যাবে।</p>
+   <label>Google Client ID</label>${inp('auth.google_client_id', (s.auth || {}).google_client_id, 'xxxx.apps.googleusercontent.com')}
+   <label>Facebook App ID</label>${inp('auth.facebook_app_id', (s.auth || {}).facebook_app_id)}<label>Facebook App Secret</label>${inp('auth.facebook_app_secret', (s.auth || {}).facebook_app_secret, '', 'password')}</div>
   <div class="card"><h3>📍 এলাকা / ডিস্ট্রিক্ট (প্রতি লাইনে একটি)</h3><textarea class="f" id="dists" style="min-height:260px">${esc(s.districts.join('\n'))}</textarea></div>
   </div><button class="btn s full" style="margin-top:14px;position:sticky;bottom:80px" id="setb">💾 সব সেটিংস সংরক্ষণ করুন</button>`;
   $('#qrFile').onchange = e => act(async () => { const f = new FormData(); f.append('file', e.target.files[0]); const r = await api('admin/upload', { form: f }); document.querySelector('[data-p="payment.tng.qr"]').value = r.url; toast('✅ QR আপলোড হয়েছে — সংরক্ষণ চাপুন'); });
   $('#setb').onclick = e => act(async () => {
-    const o = JSON.parse(JSON.stringify(s));
+    const o = JSON.parse(JSON.stringify(s)); o.auth = o.auth || {};
     document.querySelectorAll('[data-p]').forEach(x => { const ks = x.dataset.p.split('.'); let t = o; ks.slice(0, -1).forEach(k => t = t[k] = t[k] || {}); t[ks.at(-1)] = x.type === 'checkbox' ? x.checked : x.type === 'number' ? +x.value : x.value.trim(); });
     o.districts = $('#dists').value; await api('admin/settings', { body: o }); S.cfg = await api('config'); drawFoot(); toast('✅ সেটিংস সংরক্ষণ হয়েছে');
   }, e.target);

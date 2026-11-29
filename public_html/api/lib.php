@@ -55,10 +55,18 @@ function migrate() {
       if (stripos($m, 'Duplicate key') === false && stripos($m, 'already exists') === false) throw $t;
     }
   }
+  // নতুন কলাম (পুরোনো ডাটাবেসেও যোগ হবে)
+  foreach (['google_id VARCHAR(64) NULL', 'facebook_id VARCHAR(64) NULL', 'avatar VARCHAR(255) NULL'] as $col) {
+    try { db()->exec("ALTER TABLE users ADD COLUMN $col"); }
+    catch (Throwable $t) { if (stripos($t->getMessage(), 'duplicate column') === false) throw $t; }
+  }
   // ডিফল্ট সেটিংস
   foreach (default_settings() as $k => $v) {
     if (!one('SELECT k FROM settings WHERE k=?', [$k])) ins('settings', ['k' => $k, 'v' => json_encode($v, JSON_UNESCAPED_UNICODE)]);
   }
+  // সাপোর্ট WhatsApp নম্বর ফাঁকা থাকলে ডিফল্ট বসানো
+  $app = setting('app');
+  if (empty($app['whatsapp'])) { $app['whatsapp'] = DEFAULT_WHATSAPP; if (empty($app['support_phone'])) $app['support_phone'] = DEFAULT_WHATSAPP; set_setting('app', $app); }
   // অ্যাডমিন অ্যাকাউন্ট (প্রথমবার তৈরি হয়; পরে পাসওয়ার্ড অ্যাপ থেকে বদলানো যায়)
   $ap = cfg('admin_phone'); $hash = cfg('admin_password_hash');
   if ($ap && $hash) {
@@ -69,9 +77,11 @@ function migrate() {
   }
 }
 
+const DEFAULT_WHATSAPP = '60148668618';
 function default_settings() {
   return [
-    'app' => ['name' => 'ঢাকা কিচেন', 'tagline' => 'মালয়েশিয়ায় ঘরের স্বাদের বাংলা খাবার', 'support_phone' => '', 'whatsapp' => ''],
+    'app' => ['name' => 'ঢাকা কিচেন', 'tagline' => 'মালয়েশিয়ায় ঘরের স্বাদের বাংলা খাবার', 'support_phone' => DEFAULT_WHATSAPP, 'whatsapp' => DEFAULT_WHATSAPP],
+    'auth' => ['google_client_id' => '', 'facebook_app_id' => '', 'facebook_app_secret' => ''],
     'commission_rate' => 10,
     'delivery' => ['default_fee' => 5, 'delivery_minutes' => 30, 'free_above' => 0],
     'payment' => [
@@ -231,4 +241,24 @@ function safe_link($v, $k = '') {
   if ($k === 'whatsapp' && preg_match('/^\+?[0-9 \-]{8,20}$/', $v)) return preg_replace('/\D/', '', $v);
   if (!preg_match('#^https?://#i', $v)) $v = 'https://' . ltrim($v, '/');
   return filter_var($v, FILTER_VALIDATE_URL) && preg_match('#^https?://#i', $v) ? $v : '';
+}
+
+// সোশ্যাল লগইন: আইডি দিয়ে ইউজার খোঁজা বা নতুন কাস্টমার বানানো
+function social_user($provider, $pid, $name, $email, $avatar = null) {
+  $col = $provider === 'google' ? 'google_id' : 'facebook_id';
+  $u = one("SELECT * FROM users WHERE $col=?", [$pid]);
+  if (!$u && $email) {
+    $u = one('SELECT * FROM users WHERE email=?', [$email]);
+    if ($u) q("UPDATE users SET $col=? WHERE id=?", [$pid, $u['id']]);
+  }
+  if (!$u) {
+    $id = ins('users', ['name' => $name ?: 'কাস্টমার', 'phone' => substr($provider, 0, 1) . '_' . $pid, 'email' => $email ?: null,
+      'pass' => password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT), 'role' => 'customer', 'status' => 'active',
+      $col => $pid, 'avatar' => $avatar, 'created_at' => now()]);
+    $u = one('SELECT * FROM users WHERE id=?', [$id]);
+  }
+  if ($u['status'] === 'blocked') fail('এই অ্যাকাউন্ট বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
+  $t = bin2hex(random_bytes(24));
+  ins('tokens', ['token' => $t, 'user_id' => $u['id'], 'created_at' => now()]);
+  out(['token' => $t, 'user' => public_user(one('SELECT * FROM users WHERE id=?', [$u['id']]))]);
 }
