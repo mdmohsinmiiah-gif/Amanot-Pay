@@ -1,0 +1,206 @@
+[
+ {
+  "id": "seedphaco",
+  "name_bn": "ফ্যাকোইমালসিফিকেশন সিস্টেম",
+  "name_en": "Phacoemulsification system",
+  "category": "মেশিনারিজ ও ডায়াগনস্টিক · Machinery",
+  "sku": "OLB-M01",
+  "desc_bn": "ছানি অপারেশনের আধুনিক মেশিন। আল্ট্রাসাউন্ড শক্তিতে ছোট ছিদ্রের মাধ্যমে ছানিযুক্ত লেন্স ভেঙে বের করে আনে, ফলে সেলাই ছাড়াই দ্রুত সেরে ওঠা সম্ভব।\n\n• আল্ট্রাসাউন্ড হ্যান্ডপিস ও ইরিগেশন/অ্যাসপিরেশন (I/A) হ্যান্ডপিস\n• ফুট প্যাডেল দিয়ে নিয়ন্ত্রণ\n• অনেক মডেলে অ্যান্টেরিয়র ভিট্রেক্টমি সুবিধা\n• ছোট ইনসিশনে ফোল্ডেবল IOL বসানোর উপযোগী",
+  "desc_en": "Modern cataract surgery system. It uses ultrasound energy to break up and remove the cloudy lens through a small incision, allowing quick, often stitch-free recovery.\n\n• Ultrasound handpiece and irrigation/aspiration (I/A) handpiece\n• Foot-pedal control\n• Anterior vitrectomy on many models\n• Suited to small-incision foldable IOL implantation",
+  "order": 1,
+  "featured": true,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedphaco-1.jpg",
+   "uploads/seed/seedphaco-2.jpg"
+  ]
+ },
+ {
+  "id": "seedslit",
+  "name_bn": "স্লিট ল্যাম্প বায়োমাইক্রোস্কোপ",
+  "name_en": "Slit lamp biomicroscope",
+  "category": "মেশিনারিজ ও ডায়াগনস্টিক · Machinery",
+  "sku": "OLB-M02",
+  "desc_bn": "চোখ পরীক্ষার মৌলিক যন্ত্র। উজ্জ্বল সরু আলোর রেখা ও মাইক্রোস্কোপ দিয়ে কর্নিয়া, আইরিস, লেন্স ও চোখের সামনের অংশ বড় করে দেখা যায়।\n\n• একাধিক ম্যাগনিফিকেশন\n• স্লিট-এর দৈর্ঘ্য, প্রস্থ ও কোণ পরিবর্তনযোগ্য\n• অ্যাপ্লানেশন টোনোমিটার ও ৯০D লেন্স দিয়ে চোখের চাপ ও রেটিনা পরীক্ষা\n• ক্যামেরা লাগিয়ে ছবি তোলার সুবিধা (ঐচ্ছিক)",
+  "desc_en": "The core eye-examination instrument. A bright, narrow slit of light and a microscope magnify the cornea, iris, lens and anterior segment.\n\n• Several magnification steps\n• Adjustable slit length, width and angle\n• With an applanation tonometer and 90D lens: eye pressure and retina examination\n• Optional camera for imaging",
+  "order": 2,
+  "featured": true,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedslit-1.jpg",
+   "uploads/seed/seedslit-2.jpg"
+  ]
+ },
+ {
+  "id": "seedopmic",
+  "name_bn": "অফথালমিক অপারেটিং মাইক্রোস্কোপ",
+  "name_en": "Ophthalmic operating microscope",
+  "category": "মেশিনারিজ ও ডায়াগনস্টিক · Machinery",
+  "sku": "OLB-M03",
+  "desc_bn": "চোখের অপারেশনের সময় সার্জনকে বড় ও স্পষ্ট ত্রিমাত্রিক দৃশ্য দেয়। ছানি, গ্লুকোমা, কর্নিয়া ও রেটিনা সার্জারিতে ব্যবহৃত হয়।\n\n• ফুট কন্ট্রোলে জুম ও ফোকাস\n• কোঅ্যাক্সিয়াল আলো — উজ্জ্বল রেড রিফ্লেক্স\n• সহকারীর জন্য অতিরিক্ত আইপিস\n• ভিডিও রেকর্ডিং সংযোগ (ঐচ্ছিক)",
+  "desc_en": "Gives the surgeon a magnified, clear stereoscopic view during eye operations — cataract, glaucoma, cornea and retina surgery.\n\n• Foot-controlled zoom and focus\n• Coaxial illumination for a bright red reflex\n• Assistant eyepiece\n• Optional video recording",
+  "order": 3,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedopmic-1.jpg",
+   "uploads/seed/seedopmic-2.jpg"
+  ]
+ },
+ {
+  "id": "seedark",
+  "name_bn": "অটো রিফ্র্যাক্টোমিটার / কেরাটোমিটার",
+  "name_en": "Auto refractometer / keratometer",
+  "category": "মেশিনারিজ ও ডায়াগনস্টিক · Machinery",
+  "sku": "OLB-M04",
+  "desc_bn": "কয়েক সেকেন্ডে চোখের পাওয়ার (মায়োপিয়া, হাইপারোপিয়া, অ্যাস্টিগমাটিজম) এবং কর্নিয়ার বক্রতা মাপে। চশমার প্রেসক্রিপশন ও IOL হিসাবের প্রথম ধাপ।\n\n• স্বয়ংক্রিয় অ্যালাইনমেন্ট ও মাপ\n• কেরাটোমেট্রি (K রিডিং)\n• বিল্ট-ইন প্রিন্টার\n• শিশু ও বয়স্ক রোগীর জন্য দ্রুত",
+  "desc_en": "Measures the eye's refractive error (myopia, hyperopia, astigmatism) and corneal curvature in seconds — the first step for spectacle prescriptions and IOL planning.\n\n• Automatic alignment and measurement\n• Keratometry (K readings)\n• Built-in printer\n• Quick for children and elderly patients",
+  "order": 4,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedark-1.jpg",
+   "uploads/seed/seedark-2.jpg"
+  ]
+ },
+ {
+  "id": "seedbio",
+  "name_bn": "অপটিক্যাল বায়োমিটার",
+  "name_en": "Optical biometer",
+  "category": "মেশিনারিজ ও ডায়াগনস্টিক · Machinery",
+  "sku": "OLB-M05",
+  "desc_bn": "ছানি অপারেশনের আগে চোখের দৈর্ঘ্য (অ্যাক্সিয়াল লেংথ), কর্নিয়ার বক্রতা ও অ্যান্টেরিয়র চেম্বারের গভীরতা মেপে সঠিক পাওয়ারের IOL নির্বাচনে সাহায্য করে।\n\n• স্পর্শ ছাড়া (নন-কন্টাক্ট) মাপ\n• বিভিন্ন IOL ফর্মুলা\n• টোরিক IOL পরিকল্পনা\n• দ্রুত ও পুনরাবৃত্তিযোগ্য ফলাফল",
+  "desc_en": "Before cataract surgery it measures axial length, corneal curvature and anterior chamber depth to choose the right IOL power.\n\n• Non-contact measurement\n• Multiple IOL formulas\n• Toric IOL planning\n• Fast, repeatable results",
+  "order": 5,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedbio-1.jpg",
+   "uploads/seed/seedbio-2.jpg"
+  ]
+ },
+ {
+  "id": "seedbio2",
+  "name_bn": "ইনডাইরেক্ট অফথালমোস্কোপ ও ২০D লেন্স",
+  "name_en": "Indirect ophthalmoscope with 20D lens",
+  "category": "মেশিনারিজ ও ডায়াগনস্টিক · Machinery",
+  "sku": "OLB-M06",
+  "desc_bn": "মাথায় পরার যন্ত্র; হাতে ধরা ২০D কনডেন্সিং লেন্সের সাথে রেটিনার বিস্তৃত অংশ ত্রিমাত্রিকভাবে দেখা যায় — রেটিনাল ডিটাচমেন্ট, ডায়াবেটিক রেটিনোপ্যাথি ও শিশুদের রেটিনা পরীক্ষায় অপরিহার্য।\n\n• হেডব্যান্ড-মাউন্টেড আলো ও অপটিক্স\n• রিচার্জেবল ব্যাটারি (মডেলভেদে)\n• ২০D লেন্স সাথে\n• পোর্টেবল",
+  "desc_en": "Head-mounted instrument used with a hand-held 20D condensing lens to see a wide, stereoscopic view of the retina — essential for retinal detachment, diabetic retinopathy and paediatric retina examination.\n\n• Headband-mounted light and optics\n• Rechargeable battery (model dependent)\n• 20D lens included\n• Portable",
+  "order": 6,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedbio2-1.jpg",
+   "uploads/seed/seedbio2-2.jpg"
+  ]
+ },
+ {
+  "id": "seediolacr",
+  "name_bn": "ফোল্ডেবল হাইড্রোফোবিক অ্যাক্রিলিক IOL",
+  "name_en": "Foldable hydrophobic acrylic IOL",
+  "category": "ইন্ট্রাওকুলার লেন্স · IOL",
+  "sku": "OLB-L01",
+  "desc_bn": "ফ্যাকো সার্জারিতে সবচেয়ে বেশি ব্যবহৃত কৃত্রিম লেন্স। ভাঁজ করে ছোট ইনসিশন দিয়ে চোখে বসানো যায়, ভেতরে গিয়ে নিজে খুলে যায়।\n\n• সিঙ্গেল-পিস ডিজাইন\n• সাধারণত ৬.০ মি.মি. অপটিক\n• প্রি-লোডেড ইনজেক্টর বিকল্প\n• বিভিন্ন ডায়োপ্টার পাওয়ারে",
+  "desc_en": "The most widely used artificial lens in phaco surgery. It is folded, inserted through a small incision and unfolds inside the eye.\n\n• Single-piece design\n• Typically 6.0 mm optic\n• Pre-loaded injector options\n• Available across a range of dioptre powers",
+  "order": 7,
+  "featured": true,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seediolacr-1.jpg",
+   "uploads/seed/seediolacr-2.jpg"
+  ]
+ },
+ {
+  "id": "seediolpmma",
+  "name_bn": "PMMA রিজিড IOL",
+  "name_en": "PMMA rigid IOL",
+  "category": "ইন্ট্রাওকুলার লেন্স · IOL",
+  "sku": "OLB-L02",
+  "desc_bn": "শক্ত (ভাঁজ হয় না) কৃত্রিম লেন্স; স্মল ইনসিশন ক্যাটার‍্যাক্ট সার্জারি (SICS)-তে বহুল ব্যবহৃত ও সাশ্রয়ী। বাংলাদেশসহ অনেক দেশে কমিউনিটি চক্ষুসেবায় গুরুত্বপূর্ণ।\n\n• পলিমিথাইল মেথাক্রিলেট (PMMA) উপাদান\n• দীর্ঘ ব্যবহারের অভিজ্ঞতা\n• সাশ্রয়ী মূল্য\n• বিভিন্ন ডায়োপ্টার পাওয়ারে",
+  "desc_en": "Rigid (non-foldable) artificial lens, widely used and affordable in manual small-incision cataract surgery (SICS) — important in community eye care in Bangladesh and many other countries.\n\n• Polymethyl methacrylate (PMMA) material\n• Long clinical track record\n• Affordable\n• Available across a range of dioptre powers",
+  "order": 8,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seediolpmma-1.jpg",
+   "uploads/seed/seediolpmma-2.jpg"
+  ]
+ },
+ {
+  "id": "seediolto",
+  "name_bn": "টোরিক IOL",
+  "name_en": "Toric IOL",
+  "category": "ইন্ট্রাওকুলার লেন্স · IOL",
+  "sku": "OLB-L03",
+  "desc_bn": "ছানির সাথে কর্নিয়ার অ্যাস্টিগমাটিজম সংশোধনের জন্য বিশেষ লেন্স। অপটিকের অক্ষ-চিহ্ন দেখে নির্দিষ্ট কোণে বসাতে হয়, যাতে অপারেশনের পর চশমার উপর নির্ভরতা কমে।\n\n• অ্যাস্টিগমাটিজম সংশোধন\n• অক্ষ-চিহ্নিত অপটিক\n• বায়োমিটার ও টোরিক ক্যালকুলেটর দিয়ে পরিকল্পনা\n• ফোল্ডেবল",
+  "desc_en": "Special lens that corrects corneal astigmatism along with the cataract. It is aligned to a planned axis using the marks on the optic, reducing spectacle dependence after surgery.\n\n• Corrects astigmatism\n• Axis-marked optic\n• Planned with a biometer and toric calculator\n• Foldable",
+  "order": 9,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seediolto-1.jpg",
+   "uploads/seed/seediolto-2.jpg"
+  ]
+ },
+ {
+  "id": "seedset",
+  "name_bn": "ক্যাটার‍্যাক্ট সার্জারি ইনস্ট্রুমেন্ট সেট",
+  "name_en": "Cataract surgery instrument set",
+  "category": "সার্জিক্যাল যন্ত্রপাতি · Instruments",
+  "sku": "OLB-I01",
+  "desc_bn": "ছানি অপারেশনের (SICS/ফ্যাকো) জন্য প্রয়োজনীয় স্টেইনলেস স্টিল যন্ত্রের পূর্ণ সেট, অটোক্লেভযোগ্য ট্রে-সহ।\n\n• আইলিড স্পেকুলাম, ফোরসেপস, কাঁচি, নিডল হোল্ডার\n• ক্যাপসুলোরেক্সিস ফোরসেপস ও চপার\n• আইরিস রিপজিটর, লেন্স হুক\n• অটোক্লেভযোগ্য ট্রে",
+  "desc_en": "Complete set of stainless-steel instruments for cataract surgery (SICS/phaco) in an autoclavable tray.\n\n• Lid speculum, forceps, scissors, needle holder\n• Capsulorhexis forceps and chopper\n• Iris repositor, lens hook\n• Autoclavable tray",
+  "order": 10,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedset-1.jpg",
+   "uploads/seed/seedset-2.jpg"
+  ]
+ },
+ {
+  "id": "seedutrata",
+  "name_bn": "ক্যাপসুলোরেক্সিস ফোরসেপস (উত্রাতা)",
+  "name_en": "Capsulorhexis forceps (Utrata)",
+  "category": "সার্জিক্যাল যন্ত্রপাতি · Instruments",
+  "sku": "OLB-I02",
+  "desc_bn": "ছানি অপারেশনে লেন্সের সামনের ক্যাপসুলে গোল ও মসৃণ ছিদ্র (ক্যাপসুলোরেক্সিস) তৈরির জন্য সূক্ষ্ম ফোরসেপস। ভালো রেক্সিস IOL-কে স্থিরভাবে বসাতে সাহায্য করে।\n\n• সূক্ষ্ম, ধারালো টিপ\n• বাঁকানো শ্যাফট\n• টাইটানিয়াম / স্টেইনলেস স্টিল\n• অটোক্লেভযোগ্য",
+  "desc_en": "Fine forceps for creating a round, smooth opening in the anterior lens capsule (capsulorhexis) during cataract surgery. A good rhexis helps the IOL stay well centred.\n\n• Fine, sharp tips\n• Angled shaft\n• Titanium / stainless steel\n• Autoclavable",
+  "order": 11,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedutrata-1.jpg",
+   "uploads/seed/seedutrata-2.jpg"
+  ]
+ },
+ {
+  "id": "seedspec",
+  "name_bn": "আইলিড স্পেকুলাম (ব্যারাকার)",
+  "name_en": "Eyelid speculum (Barraquer)",
+  "category": "সার্জিক্যাল যন্ত্রপাতি · Instruments",
+  "sku": "OLB-I03",
+  "desc_bn": "অপারেশন বা ইনজেকশনের সময় চোখের পাতা খোলা রাখার হালকা তারের যন্ত্র। প্রায় সব চোখের অপারেশনে প্রথম ব্যবহৃত যন্ত্র।\n\n• হালকা তারের (ওয়্যার) ডিজাইন\n• প্রাপ্তবয়স্ক ও শিশু সাইজ\n• স্টেইনলেস স্টিল\n• অটোক্লেভযোগ্য",
+  "desc_en": "Light wire instrument that keeps the eyelids open during surgery or intravitreal injections — the first instrument used in almost every eye operation.\n\n• Lightweight wire design\n• Adult and paediatric sizes\n• Stainless steel\n• Autoclavable",
+  "order": 12,
+  "featured": false,
+  "price": "",
+  "published": true,
+  "images": [
+   "uploads/seed/seedspec-1.jpg",
+   "uploads/seed/seedspec-2.jpg"
+  ]
+ }
+]

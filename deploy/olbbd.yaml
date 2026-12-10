@@ -18,6 +18,8 @@ services:
         cp -r index.html 404.html robots.txt sitemap.xml site.webmanifest .htaccess assets api /www/
         cp admin/index.php admin/.htaccess /www/admin/
         cp uploads/.htaccess /www/uploads/
+        cp -r uploads/seed /www/uploads/
+        cp admin/_seed.php admin/_seed-products.json /www/admin/
         for f in content.json settings.json; do [ -f /www/data/$$f ] || cp data/$$f /www/data/; done
         chown -R 33:33 /www/admin /www/data /www/uploads
         echo OLB_DEPLOY_OK
@@ -41,6 +43,8 @@ services:
         sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
         printf 'upload_max_filesize=200M\npost_max_size=210M\nmemory_limit=256M\nmax_execution_time=300\nexpose_php=Off\ndate.timezone=Asia/Dhaka\n' > /usr/local/etc/php/conf.d/olb.ini
         echo 'ServerTokens Prod' >> /etc/apache2/apache2.conf
+        php /var/www/html/admin/_seed.php || true
+        chown -R www-data:www-data /var/www/html/admin /var/www/html/data /var/www/html/uploads
         echo "PassEnv OLB_SETUP_CODE" > /etc/apache2/conf-enabled/olb-env.conf
         exec apache2-foreground
 volumes:
