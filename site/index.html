@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OLB — Ophthalmic Legacy Bangladesh</title>
-<meta name="claude:search" content="Bilingual Bangla and English landing website for Ophthalmic Legacy Bangladesh (OLB), a knowledge-sharing platform for ophthalmologists. Deep navy, teal and gold brand with an eye-and-open-book logo, hero, about, initiatives, advisors, episodes, roadmap and a page-by-page navigation (each menu item opens its own page), a three-slide animated hero slider, media library of videos and interviews, social links, product catalogue with enquiry form and cart, mobile bottom navigation and contact sections. Resembles a medical education or professional society homepage.">
+<meta name="claude:search" content="Bilingual Bangla and English landing website for Ophthalmic Legacy Bangladesh (OLB), a knowledge-sharing platform for ophthalmologists. Deep navy, teal and gold brand with an eye-and-open-book logo, hero, about, initiatives, advisors, episodes, roadmap and a page-by-page navigation (each menu item opens its own page), a three-slide animated hero slider, media library of videos and interviews, social links, product catalogue with enquiry form and an in-page cart button, mobile bottom navigation and contact sections. Resembles a medical education or professional society homepage.">
 <meta name="description" content="OLB — Ophthalmic Legacy Bangladesh: a Bangla-first knowledge-sharing platform preserving the clinical experience and surgical wisdom of senior ophthalmologists for future generations.">
 <meta name="keywords" content="OLB, Ophthalmic Legacy Bangladesh, ophthalmology Bangladesh, চক্ষুবিজ্ঞান, চক্ষু চিকিৎসক, surgical insights, clinical masterclass">
 <meta name="theme-color" content="#103C49">
@@ -91,10 +91,8 @@ p{margin:0 0 1em}a{color:var(--tealtx)}.wrap{max-width:1200px;margin:0 auto}
       <a href="#media"><span lang="bn">মিডিয়া</span><span lang="en">Media</span></a>
       <a href="#products"><span lang="bn">প্রোডাক্ট</span><span lang="en">Products</span></a>
       <a href="#advisors"><span lang="bn">উপদেষ্টা</span><span lang="en">Advisors</span></a>
-      <a href="#episodes"><span lang="bn">পর্বসমূহ</span><span lang="en">Episodes</span></a>
       <a href="#contact"><span lang="bn">যোগাযোগ</span><span lang="en">Contact</span></a>
     </nav>
-    <button class="cartb" type="button" data-opencart aria-label="Cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><i data-cartn></i></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-set="bn" aria-pressed="true">বাংলা</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
     <button class="menu" type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -453,7 +451,9 @@ html[data-lang=en] .statement blockquote{font-family:"Lora",serif;line-height:1.
 .btn.sm{min-height:42px;padding:0 12px;font-size:14px;justify-content:center}
 .btn.line{border-color:var(--line);color:light-dark(var(--navy),#fff);background:transparent}.btn.line:hover{border-color:var(--teal)}
 .btn.teal{background:var(--teal);color:#fff}.btn.teal:hover{background:#12676B}
-.pfil{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:22px}.pfil{display:flex;flex-wrap:wrap;gap:8px}
+.cartopen i{font-style:normal;min-width:24px;height:24px;border-radius:12px;background:var(--gold);color:#0E2A33;font:700 13px/24px "Inter",sans-serif;text-align:center;padding:0 6px}.cartopen i:empty{display:none}
+@media(max-width:720px){.cartopen{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:65;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}}
 .pfil button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:14px;color:var(--ink);min-height:22px}
 .pfil button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .pempty{grid-column:1/-1;text-align:center;padding:44px 20px;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
@@ -507,7 +507,8 @@ html[data-lang=en] .statement blockquote{font-family:"Lora",serif;line-height:1.
     <span class="kicker"><span lang="bn">প্রোডাক্ট</span><span lang="en">Products</span></span>
     <h2><span lang="bn">আমাদের প্রোডাক্ট</span><span lang="en">Our products</span></h2>
     <p class="lead" style="margin-top:12px"><span lang="bn">প্রোডাক্ট দেখুন, কার্টে যোগ করুন, আর বিস্তারিত বা মূল্য জানতে সরাসরি আমাদের জিজ্ঞেস করুন — আমরা দ্রুত উত্তর দেব।</span><span lang="en">Browse products, add them to your cart, and ask us for details or prices — we will reply quickly.</span></p>
-    <div class="pfil" id="pfil" role="group" aria-label="Category"></div>
+    <div class="ptools"><div class="pfil" id="pfil" role="group" aria-label="Category"></div>
+      <button class="btn teal cartopen" type="button" data-opencart><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.3a1.2 1.2 0 0 0 1.2.9h8.6a1.2 1.2 0 0 0 1.2-.9L20.4 8H6.3"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span lang="bn">কার্ট দেখুন</span><span lang="en">View cart</span><i data-cartn></i></button></div>
     <div class="prods" id="prods" aria-live="polite"></div>
   </div>
 </section>
@@ -694,7 +695,7 @@ footer .brand small{display:block}
   <a href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><span lang="bn">হোম</span><span lang="en">Home</span></a>
   <a href="#media"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg><span lang="bn">মিডিয়া</span><span lang="en">Media</span></a>
   <a class="wa2" data-wa href="https://wa.me/8801755619998" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
-  <a href="#products"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span lang="bn">প্রোডাক্ট</span><span lang="en">Products</span></a>
+  <a href="#products"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.3a1.2 1.2 0 0 0 1.2.9h8.6a1.2 1.2 0 0 0 1.2-.9L20.4 8H6.3"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span lang="bn">প্রোডাক্ট</span><span lang="en">Products</span></a>
   <a href="#contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span lang="bn">যোগাযোগ</span><span lang="en">Contact</span></a>
 </nav>
 <a class="wa" id="wa" href="#contact" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
@@ -904,7 +905,7 @@ const PRODS = () => DATA.products || [];
 const prodById = id => PRODS().find(p => p.id === id);
 const imgOk = f => fileOk(f) && isImg(f);
 const priceHtml = p => p.price ? `<b>${esc(p.price)}</b>` : `<b class="na">N/A</b>`;
-const BAG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+const BAG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 10.3a1.2 1.2 0 0 0 1.2.9h8.6a1.2 1.2 0 0 0 1.2-.9L20.4 8H6.3"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg>';
 const PH = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#167B80" stroke-width="1.4"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>';
 let pcat = "";
 
@@ -938,6 +939,7 @@ function toast(html) {
   if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status");
     t.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));translate:-50% 0;z-index:95;background:#103C49;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:opacity .3s";
     document.body.appendChild(t); }
+  t.style.bottom = innerWidth <= 720 ? "calc(140px + env(safe-area-inset-bottom))" : "calc(84px + env(safe-area-inset-bottom))";
   t.innerHTML = html; t.style.opacity = "1"; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = "0", 2200);
 }
 
@@ -1122,7 +1124,7 @@ document.addEventListener("click", e => { const a = e.target.closest("a[href^='#
 const EXP = [["about","আমাদের কথা","ভিশন, মিশন ও মূল্যবোধ","About","Vision, mission & values",'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
   ["activities","কার্যক্রম","ছয়টি উদ্যোগ","Activities","Our six initiatives",'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'],
   ["media","মিডিয়া","ভিডিও ও সাক্ষাৎকার","Media","Videos & interviews",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>'],
-  ["products","প্রোডাক্ট","দেখুন ও জিজ্ঞেস করুন","Products","Browse & enquire",'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'],
+  ["products","প্রোডাক্ট","দেখুন ও জিজ্ঞেস করুন","Products","Browse & enquire",'<path d="M3 4h2.2l2.3 10.3a1.2 1.2 0 0 0 1.2.9h8.6a1.2 1.2 0 0 0 1.2-.9L20.4 8H6.3"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/>'],
   ["advisors","উপদেষ্টা","ক্লিনিক্যাল উপদেষ্টামণ্ডলী","Advisors","Clinical advisors",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
   ["episodes","পর্বসমূহ","আসন্ন পর্ব ও যাত্রাপথ","Episodes","Upcoming & roadmap",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>']];
 document.getElementById("explore").innerHTML = EXP.map(([k,tb,sb,te,se,p]) => `<a href="#${k}"><i>${ico(p)}</i><span><b>${bi(tb,te)}</b><small>${bi(sb,se)}</small></span><span class="go" aria-hidden="true">→</span></a>`).join("");
