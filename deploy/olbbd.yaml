@@ -19,7 +19,7 @@ services:
         cp admin/index.php admin/.htaccess /www/admin/
         cp uploads/.htaccess /www/uploads/
         cp -r uploads/seed /www/uploads/
-        cp admin/_seed.php admin/_seed-products.json /www/admin/
+        cp admin/_seed.php admin/_seed-products.json admin/_seed-advisors.json admin/_texts-catalog.json /www/admin/
         for f in content.json settings.json; do [ -f /www/data/$$f ] || cp data/$$f /www/data/; done
         chown -R 33:33 /www/admin /www/data /www/uploads
         echo OLB_DEPLOY_OK

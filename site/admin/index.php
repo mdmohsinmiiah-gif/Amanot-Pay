@@ -19,7 +19,10 @@ const ALL_FILE = __DIR__ . '/content-all.json';     // everything incl. drafts (
 const PUB_FILE = ROOT . '/data/content.json';       // published only (read by the website)
 const SET_FILE = ROOT . '/data/settings.json';
 const UPLOAD_DIR = ROOT . '/uploads';
-const ENQ_FILE = __DIR__ . '/enquiries.json';       // product enquiries (protected)
+const ENQ_FILE = __DIR__ . '/enquiries.json';
+const TX_FILE = ROOT . '/data/texts.json';                 // website text overrides
+const TX_CAT = __DIR__ . '/_texts-catalog.json';            // every editable text (default bn/en)
+const MENUS = ['about' => 'আমাদের কথা', 'activities' => 'কার্যক্রম', 'media' => 'মিডিয়া', 'products' => 'প্রোডাক্ট', 'advisors' => 'উপদেষ্টা', 'episodes' => 'পর্বসমূহ', 'contact' => 'যোগাযোগ'];       // product enquiries (protected)
 const MAX_MB = 200;                                 // also raise upload_max_filesize in hosting if needed
 
 $TYPES = ['video' => 'ভিডিও / Video', 'interview' => 'সাক্ষাৎকার / Interview', 'activity' => 'কার্যক্রম / Activity',
@@ -162,7 +165,10 @@ try {
     $old = $idx === false ? [] : $all['advisors'][$idx];
     $a = ['id' => $id, 'name_bn' => str('name_bn', 120), 'name_en' => str('name_en', 120), 'role_bn' => str('role_bn', 200),
           'role_en' => str('role_en', 200), 'group' => ($_POST['group'] ?? '') === 'team' ? 'team' : 'advisor',
-          'order' => (int)($_POST['order'] ?? 99), 'photo' => $old['photo'] ?? '', 'published' => !empty($_POST['published'])];
+          'order' => (int)($_POST['order'] ?? 99), 'photo' => $old['photo'] ?? '', 'published' => !empty($_POST['published']),
+          'specialty_bn' => str('specialty_bn', 200), 'specialty_en' => str('specialty_en', 200), 'qual_bn' => str('qual_bn', 2000), 'qual_en' => str('qual_en', 2000),
+          'achieve_bn' => str('achieve_bn', 4000), 'achieve_en' => str('achieve_en', 4000), 'bio_bn' => str('bio_bn', 6000), 'bio_en' => str('bio_en', 6000),
+          'sample' => !empty($_POST['sample'])];
     if ($a['name_bn'] === '' && $a['name_en'] === '') throw new RuntimeException('নাম দিন।');
     if ($p = save_upload('photo', ['image/jpeg', 'image/png', 'image/webp'])) { del_file($a['photo']); $a['photo'] = $p; }
     if ($idx === false) $all['advisors'][] = $a; else $all['advisors'][$idx] = $a;
@@ -207,6 +213,23 @@ try {
     ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode(array_values($list), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); flock($fp, LOCK_UN); fclose($fp);
     go('?view=enquiries');
   }
+  if ($action === 'save_texts') {
+    check_csrf();
+    $cat = readj(TX_CAT, []); $tx = readj(TX_FILE, []); $n = 0;
+    foreach ((array)($_POST['t'] ?? []) as $k => $v) {
+      if (!isset($cat[$k]) || !is_array($v)) continue;
+      $bn = mb_substr(trim(str_replace("\r", '', (string)($v['bn'] ?? ''))), 0, 3000); $en = mb_substr(trim(str_replace("\r", '', (string)($v['en'] ?? ''))), 0, 3000);
+      $o = [];
+      if ($bn !== '' && $bn !== $cat[$k]['bn']) $o['bn'] = $bn;
+      if ($en !== '' && $en !== $cat[$k]['en']) $o['en'] = $en;
+      if ($o) { $tx[$k] = $o; $n++; } else unset($tx[$k]);
+    }
+    writej(TX_FILE, (object)$tx); go('?view=texts&g=' . (int)($_POST['g'] ?? 0), 'লেখা সংরক্ষিত হয়েছে। ওয়েবসাইটে দেখতে পেজটি রিফ্রেশ করুন।');
+  }
+  if ($action === 'reset_text') {
+    check_csrf(); $tx = readj(TX_FILE, []); unset($tx[(string)($_POST['k'] ?? '')]); writej(TX_FILE, (object)$tx);
+    go('?view=texts&g=' . (int)($_POST['g'] ?? 0), 'মূল লেখায় ফেরত নেওয়া হয়েছে।');
+  }
   if ($action === 'save_settings') {
     check_csrf();
     $settings = ['email' => filter_var(str('email', 120), FILTER_VALIDATE_EMAIL) ?: 'adminolb@gmail.com',
@@ -214,7 +237,8 @@ try {
       'social' => ['youtube' => url_ok(str('youtube', 300)), 'facebook' => url_ok(str('facebook', 300)),
                    'linkedin' => url_ok(str('linkedin', 300)), 'tiktok' => url_ok(str('tiktok', 300))],
       'whatsapp' => preg_replace('/\D/', '', str('whatsapp', 20)),
-      'whatsappText' => str('whatsappText', 200)];
+      'whatsappText' => str('whatsappText', 200), 'phone' => str('phone', 40) ?: '+880 1755-619998',
+      'menus' => array_map(fn($k) => !empty($_POST['menu_' . $k]), array_combine(array_keys(MENUS), array_keys(MENUS)))];
     writej(SET_FILE, $settings); go('?view=settings', 'সেটিংস সংরক্ষিত হয়েছে।');
   }
   if ($action === 'change_pass') {
@@ -234,6 +258,7 @@ page('ড্যাশবোর্ড', function () use ($view, $all, $settings) 
   elseif ($view === 'settings') form_settings($settings);
   elseif ($view === 'products') view_products($all);
   elseif ($view === 'enquiries') view_enquiries();
+  elseif ($view === 'texts') view_texts();
   else view_list($all);
 });
 
@@ -267,7 +292,7 @@ th{font-size:14px;color:#4D6268}.tag{font-size:13px;padding:2px 9px;border-radiu
 <header><img src="../assets/olb-logo-horizontal-reverse.svg" alt="OLB"><strong>Admin</strong><?php if (!empty($_SESSION['ok'])): ?>
 <nav><a href="index.php" class="<?= ($_GET['view'] ?? 'list') === 'list' ? 'on' : '' ?>">কনটেন্ট</a><a href="?view=edit" class="<?= ($_GET['view'] ?? '') === 'edit' ? 'on' : '' ?>">+ নতুন আপলোড</a>
 <a href="?view=products" class="<?= ($_GET['view'] ?? '') === 'products' ? 'on' : '' ?>">প্রোডাক্ট</a><a href="?view=enquiries" class="<?= ($_GET['view'] ?? '') === 'enquiries' ? 'on' : '' ?>">ইনকোয়ারি<?php $nq = count(array_filter(readj(ENQ_FILE, []), fn($e) => ($e['status'] ?? 'new') === 'new')); if ($nq) echo ' <span class="tag" style="background:#C4A36A;color:#0E2A33">' . $nq . '</span>'; ?></a>
-<a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
+<a href="?view=texts" class="<?= ($_GET['view'] ?? '') === 'texts' ? 'on' : '' ?>">ওয়েবসাইটের লেখা</a><a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
 <a href="../" target="_blank">ওয়েবসাইট দেখুন ↗</a><form method="post" style="margin:0"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><button name="action" value="logout">লগআউট</button></form></nav><?php endif; ?></header>
 <main><?php if (!empty($_SESSION['flash'])) { echo '<div class="flash">' . h($_SESSION['flash']) . '</div>'; unset($_SESSION['flash']); } $body(); ?></main>
 </body></html><?php }
@@ -330,15 +355,22 @@ function form_item(array $all): void { global $TYPES, $INITS, $SUBS;
 <div class="row"><button class="btn gold" name="action" value="save_item">সংরক্ষণ করুন</button><a class="btn" style="background:#6A7F84" href="index.php">বাতিল</a></div></div></form><?php }
 
 function view_adv(array $all): void {
-  $e = ['id' => '', 'name_bn' => '', 'name_en' => '', 'role_bn' => '', 'role_en' => '', 'group' => 'advisor', 'order' => 10, 'photo' => '', 'published' => true];
-  foreach ($all['advisors'] as $x) if ($x['id'] === ($_GET['id'] ?? '-')) $e = $x; ?>
+  $e = ['id' => '', 'name_bn' => '', 'name_en' => '', 'role_bn' => '', 'role_en' => '', 'group' => 'advisor', 'order' => 10, 'photo' => '', 'published' => true,
+        'specialty_bn' => '', 'specialty_en' => '', 'qual_bn' => '', 'qual_en' => '', 'achieve_bn' => '', 'achieve_en' => '', 'bio_bn' => '', 'bio_en' => '', 'sample' => false];
+  foreach ($all['advisors'] as $x) if ($x['id'] === ($_GET['id'] ?? '-')) $e = $x + $e; ?>
 <form method="post" enctype="multipart/form-data" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($e['id']) ?>">
 <h1><?= $e['id'] ? 'প্রোফাইল সম্পাদনা' : 'নতুন উপদেষ্টা / টিম সদস্য' ?></h1>
 <div class="grid"><label>নাম (বাংলা)<input name="name_bn" value="<?= h($e['name_bn']) ?>"></label><label>Name (English)<input name="name_en" value="<?= h($e['name_en']) ?>"></label>
 <label>পদবি (বাংলা)<input name="role_bn" value="<?= h($e['role_bn']) ?>"></label><label>Designation (English)<input name="role_en" value="<?= h($e['role_en']) ?>"></label>
 <label>বিভাগ<?= sel('group', ['advisor' => 'ক্লিনিক্যাল উপদেষ্টা', 'team' => 'টিম'], $e['group']) ?></label><label>ক্রম (ছোট সংখ্যা আগে)<input type="number" name="order" value="<?= h($e['order']) ?>"></label>
-<label>ছবি (সম্মতিসহ)<input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp"></label></div><br>
-<div class="row"><label class="chk"><input type="checkbox" name="published" value="1" <?= $e['published'] ? 'checked' : '' ?>> যাচাইকৃত — ওয়েবসাইটে প্রকাশ করুন</label>
+<label>বিশেষজ্ঞতা (বাংলা) <span class="hint">যেমন: গ্লুকোমা বিশেষজ্ঞ</span><input name="specialty_bn" value="<?= h($e['specialty_bn']) ?>"></label><label>Specialty (English)<input name="specialty_en" value="<?= h($e['specialty_en']) ?>"></label>
+<label>ছবি (সম্মতিসহ)<?php if ($e['photo']): ?> <img src="../<?= h($e['photo']) ?>" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle"><?php endif; ?><input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp"></label></div><br>
+<p class="hint">নিচের ঘরগুলোতে প্রতিটি লাইন আলাদা পয়েন্ট হিসেবে দেখাবে।</p>
+<div class="grid"><label>শিক্ষাগত যোগ্যতা (বাংলা)<textarea name="qual_bn"><?= h($e['qual_bn']) ?></textarea></label><label>Qualifications (English)<textarea name="qual_en"><?= h($e['qual_en']) ?></textarea></label>
+<label>অর্জন (বাংলা)<textarea name="achieve_bn"><?= h($e['achieve_bn']) ?></textarea></label><label>Achievements (English)<textarea name="achieve_en"><?= h($e['achieve_en']) ?></textarea></label>
+<label>পরিচিতি (বাংলা)<textarea name="bio_bn" style="min-height:120px"><?= h($e['bio_bn']) ?></textarea></label><label>About (English)<textarea name="bio_en" style="min-height:120px"><?= h($e['bio_en']) ?></textarea></label></div><br>
+<div class="row" style="gap:22px"><label class="chk"><input type="checkbox" name="published" value="1" <?= $e['published'] ? 'checked' : '' ?>> যাচাইকৃত — ওয়েবসাইটে প্রকাশ করুন</label>
+<label class="chk"><input type="checkbox" name="sample" value="1" <?= $e['sample'] ? 'checked' : '' ?>> "নমুনা প্রোফাইল" লেবেল দেখান <span class="hint">(আসল চিকিৎসকের তথ্য বসানোর পর টিক তুলে দিন)</span></label>
 <button class="btn gold" name="action" value="save_adv">সংরক্ষণ</button></div></form>
 <div class="box"><h2>তালিকা</h2><?php if (!$all['advisors']) echo '<p class="hint">এখনও কোনো প্রোফাইল নেই।</p>'; ?><table>
 <?php foreach ($all['advisors'] as $a): ?><tr><td><?php if ($a['photo']): ?><img class="thumb" style="width:44px;border-radius:50%" src="../<?= h($a['photo']) ?>" alt=""><?php endif; ?></td>
@@ -384,6 +416,25 @@ function view_enquiries(): void {
 <form method="post" onsubmit="return confirm('মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($q['id']) ?>"><button class="btn sm red" name="action" value="enq_delete">মুছুন</button></form></div></div>
 <?php endforeach; ?></div><?php }
 
+function view_texts(): void {
+  $cat = readj(TX_CAT, []); $tx = readj(TX_FILE, []);
+  $groups = []; foreach ($cat as $k => $c) $groups[$c['group']][$k] = $c;
+  $names = array_keys($groups); $g = max(0, min(count($names) - 1, (int)($_GET['g'] ?? 0))); $cur = $groups[$names[$g]] ?? []; ?>
+<div class="box"><h1>ওয়েবসাইটের লেখা</h1>
+<p class="hint">ওয়েবসাইটের প্রতিটি মেনু, শিরোনাম, বাটন ও বর্ণনা এখান থেকে বদলানো যায়। অংশ বেছে নিন, লেখা বদলান, তারপর "সংরক্ষণ" চাপুন। নতুন লাইনের জন্য Enter চাপুন; কোনো শব্দ সোনালি/গাঢ় করতে **দুই তারার মাঝে** লিখুন। বদলানো লেখা হলুদ দাগে চিহ্নিত থাকে।</p>
+<div class="row" style="gap:6px;margin-top:12px"><?php foreach ($names as $i => $n): $cnt = count(array_intersect_key($groups[$n], $tx)); ?>
+<a class="btn sm" style="<?= $i === $g ? '' : 'background:#E6F2F2;color:#103C49' ?>" href="?view=texts&g=<?= $i ?>"><?= h(explode(' · ', $n)[0]) ?><?= $cnt ? " ($cnt)" : '' ?></a><?php endforeach; ?></div></div>
+<form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="g" value="<?= $g ?>">
+<h2><?= h($names[$g] ?? '') ?></h2>
+<?php foreach ($cur as $k => $c): $o = $tx[$k] ?? []; $rows = max(1, min(6, (int)ceil(mb_strlen($c['bn']) / 70) + substr_count($c['bn'], "\n"))); ?>
+<div style="border-top:1px solid var(--line);padding:12px 0;<?= $o ? 'border-left:4px solid #C4A36A;padding-left:12px' : '' ?>">
+<div class="grid" style="grid-template-columns:1fr 1fr"><label>বাংলা<textarea name="t[<?= h($k) ?>][bn]" rows="<?= $rows ?>" style="min-height:0"><?= h($o['bn'] ?? $c['bn']) ?></textarea></label>
+<label>English<textarea name="t[<?= h($k) ?>][en]" rows="<?= $rows ?>" style="min-height:0"><?= h($o['en'] ?? $c['en']) ?></textarea></label></div>
+<?php if ($o): ?><button class="btn sm" style="background:#6A7F84;margin-top:6px" form="rs-<?= h($k) ?>">মূল লেখায় ফেরত নিন</button><?php endif; ?></div>
+<?php endforeach; ?><br><button class="btn gold" name="action" value="save_texts">সংরক্ষণ করুন</button></form>
+<?php foreach ($cur as $k => $c): if (isset($tx[$k])): ?><form id="rs-<?= h($k) ?>" method="post" style="display:none"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="action" value="reset_text"><input type="hidden" name="k" value="<?= h($k) ?>"><input type="hidden" name="g" value="<?= $g ?>"></form><?php endif; endforeach; ?>
+<?php }
+
 function form_settings(array $s): void { $so = $s['social'] ?? []; ?>
 <form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><h1>সোশ্যাল মিডিয়া ও সেটিংস</h1>
 <div class="grid">
@@ -393,8 +444,11 @@ function form_settings(array $s): void { $so = $s['social'] ?? []; ?>
 <label>TikTok লিংক<input name="tiktok" type="url" value="<?= h($so['tiktok'] ?? '') ?>" placeholder="https://www.tiktok.com/@…"></label>
 <label>WhatsApp নম্বর <span class="hint">দেশের কোডসহ, যেমন 8801XXXXXXXXX</span><input name="whatsapp" value="<?= h($s['whatsapp'] ?? '8801755619998') ?>" inputmode="numeric"></label>
 <label>WhatsApp-এর প্রথম বার্তা<input name="whatsappText" value="<?= h($s['whatsappText'] ?? 'আসসালামু আলাইকুম, OLB সম্পর্কে জানতে চাই।') ?>"></label>
+<label>মোবাইল নম্বর (ওয়েবসাইটে যেভাবে দেখাবে)<input name="phone" value="<?= h($s['phone'] ?? '+880 1755-619998') ?>"></label>
 <label>যোগাযোগ ইমেইল<input name="email" type="email" value="<?= h($s['email'] ?? 'adminolb@gmail.com') ?>"></label>
 <label>পরিচিতিমূলক ভিডিও (YouTube লিংক)<input name="introVideo" type="url" value="<?= h($s['introVideo'] ?? '') ?>"></label></div><br>
+<h2>মেনু দেখানো / লুকানো</h2><p class="hint">টিক তুলে দিলে মেনুটি ও তার পেজ ওয়েবসাইট থেকে লুকিয়ে যাবে। মেনুর নাম বদলাতে "ওয়েবসাইটের লেখা" দেখুন।</p>
+<div class="row" style="gap:18px;margin-bottom:16px"><?php foreach (MENUS as $k => $lbl): ?><label class="chk"><input type="checkbox" name="menu_<?= $k ?>" value="1" <?= (($s['menus'][$k] ?? true) !== false) ? 'checked' : '' ?>> <?= h($lbl) ?></label><?php endforeach; ?></div>
 <button class="btn gold" name="action" value="save_settings">সংরক্ষণ করুন</button></form>
 <form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><h2>পাসওয়ার্ড পরিবর্তন</h2><div class="grid">
 <label>বর্তমান পাসওয়ার্ড<input name="old" type="password" autocomplete="current-password"></label><label>নতুন পাসওয়ার্ড<input name="pass" type="password" minlength="10" autocomplete="new-password"></label>
