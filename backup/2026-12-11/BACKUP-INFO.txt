@@ -1,0 +1,20 @@
+OLB — Ophthalmic Legacy Bangladesh · www.olbbd.com
+পূর্ণ ব্যাকআপ · Full backup
+তারিখ / Date: 2026-12-11 (Asia/Tokyo)
+কোডের সংস্করণ / Code version: GitHub mdmohsinmiiah-gif/Amanot-Pay, branch olb-website, commit 27863d9
+লাইভ ডেটার চেকসাম / Live data checksum (sha256 of the server export): fed9bf5fc67927a76a91978dd0bf24874bf144216116599416b34f23efaddb3f
+
+ভেতরে যা আছে / Contents
+  site/        পুরো ওয়েবসাইট ও অ্যাডমিন প্যানেলের কোড (web root)
+  live-data/   লাইভ সার্ভার থেকে নেওয়া ডেটা — প্রোডাক্ট, উপদেষ্টা, কনটেন্ট, সেটিংস, থিম কালার
+  brand/       লোগো (SVG/PNG) ও ব্যানার
+  deploy/      Hostinger VPS-এর Docker ফাইল ও গেটওয়ে (Caddy) সেটিং
+  README-RESTORE-বাংলা.txt   কীভাবে ফেরত আনবেন
+
+ইচ্ছাকৃতভাবে বাদ রাখা / Deliberately left out
+  admin/auth.json      অ্যাডমিন পাসওয়ার্ড (নিরাপত্তার জন্য) — ফেরত আনার পর সেটআপ কোড দিয়ে নতুন অ্যাকাউন্ট খুলুন
+  admin/ratelimit.json স্প্যাম-সীমার অস্থায়ী হিসাব
+  এই মুহূর্তে লাইভে কোনো ইনকোয়ারি, আপলোড করা ছবি বা বদলানো লেখা নেই, তাই সেগুলোর ফাইল নেই।
+
+GitHub-এ এই ফোল্ডারে শুধু সেই ডেটা আছে যা ওয়েবসাইটে এমনিতেই সবার জন্য খোলা (data/)। অ্যাডমিনের নিজস্ব ফাইল
+(admin/content-all.json — খসড়াসহ) এই পাবলিক রিপোতে রাখা হয়নি; সেটি ডাউনলোড করা zip ব্যাকআপে আছে।

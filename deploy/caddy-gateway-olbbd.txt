@@ -1,0 +1,6 @@
+# Block that routes olbbd.com through the shared Caddy gateway (Docker project "halotimor" on the VPS).
+# It sits inside that project's Caddyfile, after the dhakakitchen.my block:
+      olbbd.com, www.olbbd.com {
+        encode zstd gzip
+        reverse_proxy 187.124.140.120:18096
+      }
