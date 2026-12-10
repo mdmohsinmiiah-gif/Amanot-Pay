@@ -1,0 +1,44 @@
+# OLB — Ophthalmic Legacy Bangladesh (www.olbbd.com)
+# Pulls the site from GitHub on every (re)start; data/, uploads/ and admin login are kept in the "www" volume.
+services:
+  fetch:
+    image: alpine:3.20
+    volumes:
+      - www:/www
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        apk add --no-cache curl tar >/dev/null
+        rm -rf /tmp/s && mkdir -p /tmp/s
+        curl -fsSL https://codeload.github.com/mdmohsinmiiah-gif/Amanot-Pay/tar.gz/refs/heads/olb-website | tar xz -C /tmp/s --strip-components=1
+        cd /tmp/s/site
+        mkdir -p /www/admin /www/data /www/uploads
+        cp -r index.html 404.html robots.txt sitemap.xml site.webmanifest .htaccess assets /www/
+        cp admin/index.php admin/.htaccess /www/admin/
+        cp uploads/.htaccess /www/uploads/
+        for f in content.json settings.json; do [ -f /www/data/$$f ] || cp data/$$f /www/data/; done
+        chown -R 33:33 /www/admin /www/data /www/uploads
+        echo OLB_DEPLOY_OK
+  web:
+    image: php:8.3-apache
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+    ports:
+      - "18096:80"
+    volumes:
+      - www:/var/www/html
+    command:
+      - sh
+      - -c
+      - |
+        a2enmod rewrite headers expires deflate >/dev/null
+        sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
+        printf 'upload_max_filesize=200M\npost_max_size=210M\nmemory_limit=256M\nmax_execution_time=300\nexpose_php=Off\n' > /usr/local/etc/php/conf.d/olb.ini
+        echo 'ServerTokens Prod' >> /etc/apache2/apache2.conf
+        exec apache2-foreground
+volumes:
+  www:

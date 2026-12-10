@@ -1,0 +1,17 @@
+# Disposable health check for OLB (safe to delete)
+services:
+  check:
+    image: alpine:3.20
+    command:
+      - sh
+      - -c
+      - |
+        apk add --no-cache curl >/dev/null
+        for u in / /admin/ /data/content.json /assets/favicon.svg /admin/auth.json /uploads/.htaccess; do
+          echo "CHECK $$u -> $$(curl -s -o /dev/null -w '%{http_code}' http://187.124.140.120:18096$$u)"
+        done
+        echo "TITLE: $$(curl -s http://187.124.140.120:18096/ | grep -o '<title>[^<]*')"
+        for h in www.olbbd.com olbbd.com halotimor.com www.dhakakitchen.my hallodili.com sunmoonguesthouse.com; do
+          echo "HTTPS $$h -> $$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://$$h/)"
+        done
+        sleep 600

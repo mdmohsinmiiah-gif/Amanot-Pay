@@ -1,0 +1,5 @@
+# Block direct access to private data files
+<FilesMatch "\.(json|tmp.*)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

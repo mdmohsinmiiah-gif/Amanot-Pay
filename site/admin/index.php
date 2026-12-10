@@ -1,0 +1,309 @@
+<?php
+/* =====================================================================
+   OLB Admin — simple content manager for Ophthalmic Legacy Bangladesh
+   Upload / link videos, interviews, activities, articles & photos,
+   manage advisors, social links (YouTube, Facebook, LinkedIn, TikTok,
+   WhatsApp) and the introduction video. No database needed (JSON files).
+   Requires PHP 8.0+ (any cPanel / Hostinger shared hosting).
+   ===================================================================== */
+declare(strict_types=1);
+session_name('olb_admin');
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict', 'secure' => !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https']);
+session_start();
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+
+const ROOT = __DIR__ . '/..';
+const AUTH_FILE = __DIR__ . '/auth.json';           // protected by admin/.htaccess
+const ALL_FILE = __DIR__ . '/content-all.json';     // everything incl. drafts (protected)
+const PUB_FILE = ROOT . '/data/content.json';       // published only (read by the website)
+const SET_FILE = ROOT . '/data/settings.json';
+const UPLOAD_DIR = ROOT . '/uploads';
+const MAX_MB = 200;                                 // also raise upload_max_filesize in hosting if needed
+
+$TYPES = ['video' => 'ভিডিও / Video', 'interview' => 'সাক্ষাৎকার / Interview', 'activity' => 'কার্যক্রম / Activity',
+          'article' => 'প্রবন্ধ / Article', 'photo' => 'ছবি / Photo'];
+$INITS = ['' => '— নেই / None —', 'legacy-conversations' => 'Legacy Conversations', 'clinical-masterclass' => 'Clinical Masterclass',
+          'surgical-insights' => 'Surgical Insights', 'expert-roundtable' => 'Expert Roundtable', 'next-generation' => 'Next Generation',
+          'legacy-archive' => 'Legacy Archive'];
+$SUBS = ['' => '— নেই / None —', 'cataract' => 'Cataract', 'glaucoma' => 'Glaucoma', 'retina' => 'Retina', 'cornea' => 'Cornea',
+         'paediatric' => 'Paediatric', 'oculoplasty' => 'Oculoplasty', 'neuro' => 'Neuro-ophthalmology'];
+$MIME = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'video/mp4' => 'mp4', 'video/webm' => 'webm', 'application/pdf' => 'pdf'];
+
+function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function readj(string $f, $def) { if (!is_file($f)) return $def; $d = json_decode((string)file_get_contents($f), true); return is_array($d) ? $d : $def; }
+function writej(string $f, $data): void {
+  if (!is_dir(dirname($f))) mkdir(dirname($f), 0755, true);
+  $tmp = $f . '.tmp' . bin2hex(random_bytes(4));
+  file_put_contents($tmp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+  rename($tmp, $f);
+}
+function csrf(): string { return $_SESSION['csrf'] ??= bin2hex(random_bytes(16)); }
+function check_csrf(): void { if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) { http_response_code(400); exit('Invalid request (CSRF). Reload the page.'); } }
+function str(string $k, int $max = 2000): string { return mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max); }
+function url_ok(string $u): string { return ($u === '' || preg_match('~^https://~i', $u)) ? $u : ''; }
+function go(string $q = '', string $flash = ''): void { if ($flash) $_SESSION['flash'] = $flash; header('Location: index.php' . $q); exit; }
+
+/** Save an uploaded file after checking its real type. Returns relative path or ''. */
+function save_upload(string $field, array $allowed): string {
+  global $MIME;
+  if (empty($_FILES[$field]) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) return '';
+  $f = $_FILES[$field];
+  if ($f['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Upload failed (code ' . $f['error'] . '). The file may be larger than the hosting limit.');
+  if ($f['size'] > MAX_MB * 1048576) throw new RuntimeException('File is larger than ' . MAX_MB . ' MB.');
+  $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
+  if (!isset($MIME[$mime]) || !in_array($mime, $allowed, true)) throw new RuntimeException('This file type is not allowed: ' . $mime);
+  $sub = date('Y/m');
+  $dir = UPLOAD_DIR . '/' . $sub;
+  if (!is_dir($dir)) mkdir($dir, 0755, true);
+  $name = date('Ymd-His') . '-' . bin2hex(random_bytes(5)) . '.' . $MIME[$mime];
+  if (!move_uploaded_file($f['tmp_name'], "$dir/$name")) throw new RuntimeException('Could not store the file.');
+  return "uploads/$sub/$name";
+}
+function del_file(string $rel): void {
+  if ($rel && str_starts_with($rel, 'uploads/') && !str_contains($rel, '..') && is_file(ROOT . '/' . $rel)) unlink(ROOT . '/' . $rel);
+}
+function publish(array $all): void {
+  writej(ALL_FILE, $all);
+  $items = array_values(array_filter($all['items'], fn($i) => !empty($i['published'])));
+  usort($items, fn($a, $b) => strcmp($b['date'] ?? '', $a['date'] ?? ''));
+  $adv = array_values(array_filter($all['advisors'], fn($a) => !empty($a['published'])));
+  usort($adv, fn($a, $b) => ($a['order'] ?? 99) <=> ($b['order'] ?? 99));
+  writej(PUB_FILE, ['updated' => date('c'), 'items' => $items, 'advisors' => $adv]);
+}
+
+$auth = readj(AUTH_FILE, []);
+$action = $_POST['action'] ?? '';
+
+/* ---------- first-time setup ---------- */
+if (!$auth) {
+  if ($action === 'setup') {
+    check_csrf();
+    $u = str('user', 60); $p = (string)($_POST['pass'] ?? ''); $p2 = (string)($_POST['pass2'] ?? '');
+    if ($u === '' || mb_strlen($p) < 10 || $p !== $p2) go('', 'ইউজারনেম দিন এবং কমপক্ষে ১০ অক্ষরের একই পাসওয়ার্ড দুবার লিখুন।');
+    writej(AUTH_FILE, ['user' => $u, 'hash' => password_hash($p, PASSWORD_DEFAULT)]);
+    if (!is_file(ALL_FILE)) publish(['items' => [], 'advisors' => []]);
+    session_regenerate_id(true); $_SESSION['ok'] = true; go('', 'অ্যাডমিন অ্যাকাউন্ট তৈরি হয়েছে।');
+  }
+  page('প্রথমবার সেটআপ', fn() => form_setup()); exit;
+}
+
+/* ---------- login / logout ---------- */
+if ($action === 'login') {
+  check_csrf();
+  $_SESSION['tries'] = ($_SESSION['tries'] ?? 0) + 1;
+  if ($_SESSION['tries'] > 8) { sleep(3); }
+  if (hash_equals($auth['user'], str('user', 60)) && password_verify((string)($_POST['pass'] ?? ''), $auth['hash'])) {
+    session_regenerate_id(true); $_SESSION['ok'] = true; $_SESSION['tries'] = 0; go();
+  }
+  sleep(1); go('', 'ইউজারনেম বা পাসওয়ার্ড সঠিক নয়।');
+}
+if (empty($_SESSION['ok'])) { page('লগইন', fn() => form_login()); exit; }
+if ($action === 'logout') { check_csrf(); session_destroy(); go(); }
+
+/* ---------- authenticated actions ---------- */
+$all = readj(ALL_FILE, ['items' => [], 'advisors' => []]);
+$all += ['items' => [], 'advisors' => []];
+$settings = readj(SET_FILE, []);
+
+try {
+  if ($action === 'save_item') {
+    check_csrf();
+    $id = preg_replace('/[^a-z0-9]/', '', (string)($_POST['id'] ?? '')) ?: bin2hex(random_bytes(6));
+    $idx = array_search($id, array_column($all['items'], 'id'), true);
+    $old = $idx === false ? [] : $all['items'][$idx];
+    $item = [
+      'id' => $id,
+      'type' => array_key_exists($_POST['type'] ?? '__', $TYPES) ? (string)$_POST['type'] : 'video',
+      'initiative' => array_key_exists($_POST['initiative'] ?? '__', $INITS) ? (string)$_POST['initiative'] : '',
+      'subspecialty' => array_key_exists($_POST['subspecialty'] ?? '__', $SUBS) ? (string)$_POST['subspecialty'] : '',
+      'title_bn' => str('title_bn', 200), 'title_en' => str('title_en', 200),
+      'desc_bn' => str('desc_bn'), 'desc_en' => str('desc_en'),
+      'speaker' => str('speaker', 200),
+      'date' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $_POST['date'] ?? '') ? $_POST['date'] : date('Y-m-d'),
+      'url' => url_ok(str('url', 500)),
+      'file' => $old['file'] ?? '', 'thumb' => $old['thumb'] ?? '',
+      'upcoming' => !empty($_POST['upcoming']), 'featured' => !empty($_POST['featured']),
+      'published' => !empty($_POST['published']),
+    ];
+    if ($item['title_bn'] === '' && $item['title_en'] === '') throw new RuntimeException('শিরোনাম (বাংলা বা ইংরেজি) দিন।');
+    if (!empty($_POST['remove_file'])) { del_file($item['file']); $item['file'] = ''; }
+    if ($f = save_upload('file', array_keys($MIME))) { del_file($item['file']); $item['file'] = $f; }
+    if ($t = save_upload('thumb', ['image/jpeg', 'image/png', 'image/webp'])) { del_file($item['thumb']); $item['thumb'] = $t; }
+    if ($idx === false) $all['items'][] = $item; else $all['items'][$idx] = $item;
+    publish($all); go('', 'সংরক্ষিত হয়েছে: ' . ($item['title_bn'] ?: $item['title_en']));
+  }
+  if ($action === 'delete_item') {
+    check_csrf();
+    foreach ($all['items'] as $k => $i) if ($i['id'] === ($_POST['id'] ?? '')) { del_file($i['file']); del_file($i['thumb']); unset($all['items'][$k]); }
+    $all['items'] = array_values($all['items']); publish($all); go('', 'মুছে ফেলা হয়েছে।');
+  }
+  if ($action === 'save_adv') {
+    check_csrf();
+    $id = preg_replace('/[^a-z0-9]/', '', (string)($_POST['id'] ?? '')) ?: bin2hex(random_bytes(6));
+    $idx = array_search($id, array_column($all['advisors'], 'id'), true);
+    $old = $idx === false ? [] : $all['advisors'][$idx];
+    $a = ['id' => $id, 'name_bn' => str('name_bn', 120), 'name_en' => str('name_en', 120), 'role_bn' => str('role_bn', 200),
+          'role_en' => str('role_en', 200), 'group' => ($_POST['group'] ?? '') === 'team' ? 'team' : 'advisor',
+          'order' => (int)($_POST['order'] ?? 99), 'photo' => $old['photo'] ?? '', 'published' => !empty($_POST['published'])];
+    if ($a['name_bn'] === '' && $a['name_en'] === '') throw new RuntimeException('নাম দিন।');
+    if ($p = save_upload('photo', ['image/jpeg', 'image/png', 'image/webp'])) { del_file($a['photo']); $a['photo'] = $p; }
+    if ($idx === false) $all['advisors'][] = $a; else $all['advisors'][$idx] = $a;
+    publish($all); go('?view=advisors', 'সংরক্ষিত হয়েছে।');
+  }
+  if ($action === 'delete_adv') {
+    check_csrf();
+    foreach ($all['advisors'] as $k => $a) if ($a['id'] === ($_POST['id'] ?? '')) { del_file($a['photo']); unset($all['advisors'][$k]); }
+    $all['advisors'] = array_values($all['advisors']); publish($all); go('?view=advisors', 'মুছে ফেলা হয়েছে।');
+  }
+  if ($action === 'save_settings') {
+    check_csrf();
+    $settings = ['email' => filter_var(str('email', 120), FILTER_VALIDATE_EMAIL) ?: 'adminolb@gmail.com',
+      'introVideo' => url_ok(str('introVideo', 300)),
+      'social' => ['youtube' => url_ok(str('youtube', 300)), 'facebook' => url_ok(str('facebook', 300)),
+                   'linkedin' => url_ok(str('linkedin', 300)), 'tiktok' => url_ok(str('tiktok', 300))],
+      'whatsapp' => preg_replace('/\D/', '', str('whatsapp', 20)),
+      'whatsappText' => str('whatsappText', 200)];
+    writej(SET_FILE, $settings); go('?view=settings', 'সেটিংস সংরক্ষিত হয়েছে।');
+  }
+  if ($action === 'change_pass') {
+    check_csrf();
+    $p = (string)($_POST['pass'] ?? '');
+    if (!password_verify((string)($_POST['old'] ?? ''), $auth['hash']) || mb_strlen($p) < 10 || $p !== ($_POST['pass2'] ?? ''))
+      throw new RuntimeException('পুরনো পাসওয়ার্ড সঠিক নয়, অথবা নতুন পাসওয়ার্ড ১০ অক্ষরের কম / মিলছে না।');
+    $auth['hash'] = password_hash($p, PASSWORD_DEFAULT); writej(AUTH_FILE, $auth); go('?view=settings', 'পাসওয়ার্ড বদলানো হয়েছে।');
+  }
+} catch (RuntimeException $e) { $_SESSION['flash'] = '⚠ ' . $e->getMessage(); }
+
+$view = $_GET['view'] ?? 'list';
+page('ড্যাশবোর্ড', function () use ($view, $all, $settings) {
+  nav($view);
+  if ($view === 'edit') form_item($all);
+  elseif ($view === 'advisors') view_adv($all);
+  elseif ($view === 'settings') form_settings($settings);
+  else view_list($all);
+});
+
+/* ======================= views ======================= */
+function page(string $title, callable $body): void { ?>
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title><?= h($title) ?> — OLB Admin</title><link rel="icon" href="../assets/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#103C49;--teal:#167B80;--gold:#C4A36A;--line:#D8E3E5}*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Hind Siliguri",system-ui,sans-serif;background:#F3F7F7;color:#14262C}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:40px}header nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+header nav a,header nav button{color:#E5F0F0;text-decoration:none;padding:8px 12px;border-radius:8px;background:none;border:0;font:inherit;cursor:pointer}
+header nav a.on,header nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+main{max-width:1100px;margin:24px auto;padding:0 18px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 14px;color:var(--navy)}h2{font-size:19px;margin:0 0 12px;color:var(--navy)}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #C3D3D6;border-radius:9px;width:100%;background:#fff}
+textarea{min-height:90px}.chk{display:flex;gap:8px;align-items:center;font-weight:500}.chk input{width:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:#0E2A33}.btn.red{background:#B3261E}.btn.sm{padding:6px 14px;font-size:14px}
+.flash{background:#FFF7E6;border:1px solid var(--gold);padding:12px 16px;border-radius:10px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:#4D6268}.tag{font-size:13px;padding:2px 9px;border-radius:99px;background:#E6F2F2;color:var(--teal);white-space:nowrap}
+.tag.draft{background:#F3E8E7;color:#8C2A22}.thumb{width:72px;height:44px;object-fit:cover;border-radius:6px;background:#dde}
+.hint{font-size:14px;color:#4D6268;font-weight:400}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{max-width:420px;margin:8vh auto}
+@media(max-width:700px){td:nth-child(1),th:nth-child(1),td:nth-child(4),th:nth-child(4){display:none}}
+</style></head><body>
+<header><img src="../assets/olb-logo-horizontal-reverse.svg" alt="OLB"><strong>Admin</strong><?php if (!empty($_SESSION['ok'])): ?>
+<nav><a href="index.php" class="<?= ($_GET['view'] ?? 'list') === 'list' ? 'on' : '' ?>">কনটেন্ট</a><a href="?view=edit" class="<?= ($_GET['view'] ?? '') === 'edit' ? 'on' : '' ?>">+ নতুন আপলোড</a>
+<a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
+<a href="../" target="_blank">ওয়েবসাইট দেখুন ↗</a><form method="post" style="margin:0"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><button name="action" value="logout">লগআউট</button></form></nav><?php endif; ?></header>
+<main><?php if (!empty($_SESSION['flash'])) { echo '<div class="flash">' . h($_SESSION['flash']) . '</div>'; unset($_SESSION['flash']); } $body(); ?></main>
+</body></html><?php }
+
+function nav(string $v): void {}
+
+function form_setup(): void { ?>
+<div class="box center"><h1>প্রথমবার সেটআপ</h1><p class="hint">অ্যাডমিন ইউজারনেম ও পাসওয়ার্ড তৈরি করুন। এটি একবারই দেখাবে।</p>
+<form method="post" class="grid" style="grid-template-columns:1fr"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
+<label>ইউজারনেম<input name="user" required autocomplete="username"></label>
+<label>পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)<input name="pass" type="password" required minlength="10" autocomplete="new-password"></label>
+<label>আবার পাসওয়ার্ড<input name="pass2" type="password" required minlength="10" autocomplete="new-password"></label>
+<button class="btn gold" name="action" value="setup">অ্যাকাউন্ট তৈরি করুন</button></form></div><?php }
+
+function form_login(): void { ?>
+<div class="box center"><h1>অ্যাডমিন লগইন</h1>
+<form method="post" class="grid" style="grid-template-columns:1fr"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
+<label>ইউজারনেম<input name="user" required autocomplete="username"></label>
+<label>পাসওয়ার্ড<input name="pass" type="password" required autocomplete="current-password"></label>
+<button class="btn gold" name="action" value="login">লগইন</button></form></div><?php }
+
+function view_list(array $all): void { global $TYPES;
+  $items = $all['items']; usort($items, fn($a, $b) => strcmp($b['date'], $a['date'])); ?>
+<div class="box"><div class="row" style="justify-content:space-between"><h1 style="margin:0">কনটেন্ট (<?= count($items) ?>)</h1><a class="btn gold" href="?view=edit">+ নতুন ভিডিও / সাক্ষাৎকার / কার্যক্রম</a></div>
+<?php if (!$items): ?><p class="hint" style="margin-top:16px">এখনও কিছু আপলোড করা হয়নি। “নতুন আপলোড” চাপুন।</p><?php else: ?>
+<table style="margin-top:14px"><tr><th></th><th>শিরোনাম</th><th>ধরন</th><th>তারিখ</th><th>অবস্থা</th><th></th></tr>
+<?php foreach ($items as $i): ?><tr>
+<td><?php if ($i['thumb'] || preg_match('/\.(jpe?g|png|webp)$/', $i['file'])): ?><img class="thumb" src="../<?= h($i['thumb'] ?: $i['file']) ?>" alt=""><?php endif; ?></td>
+<td><strong><?= h($i['title_bn'] ?: $i['title_en']) ?></strong><br><span class="hint"><?= h($i['title_en']) ?></span></td>
+<td><span class="tag"><?= h(explode(' / ', $TYPES[$i['type']] ?? $i['type'])[0]) ?></span></td><td><?= h($i['date']) ?></td>
+<td><?= $i['published'] ? '<span class="tag">প্রকাশিত</span>' : '<span class="tag draft">খসড়া</span>' ?><?= $i['upcoming'] ? ' <span class="tag">আসন্ন</span>' : '' ?><?= $i['featured'] ? ' <span class="tag">★</span>' : '' ?></td>
+<td><div class="row"><a class="btn sm" href="?view=edit&id=<?= h($i['id']) ?>">সম্পাদনা</a>
+<form method="post" onsubmit="return confirm('মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($i['id']) ?>"><button class="btn sm red" name="action" value="delete_item">মুছুন</button></form></div></td></tr>
+<?php endforeach; ?></table><?php endif; ?></div><?php }
+
+function sel(string $name, array $opts, string $cur): string { $o = ''; foreach ($opts as $k => $v) $o .= '<option value="' . h($k) . '"' . ($k === $cur ? ' selected' : '') . '>' . h($v) . '</option>'; return "<select name=\"$name\">$o</select>"; }
+
+function form_item(array $all): void { global $TYPES, $INITS, $SUBS;
+  $i = ['id' => '', 'type' => 'video', 'initiative' => '', 'subspecialty' => '', 'title_bn' => '', 'title_en' => '', 'desc_bn' => '', 'desc_en' => '',
+        'speaker' => '', 'date' => date('Y-m-d'), 'url' => '', 'file' => '', 'thumb' => '', 'upcoming' => false, 'featured' => false, 'published' => true];
+  foreach ($all['items'] as $x) if ($x['id'] === ($_GET['id'] ?? '-')) $i = $x; ?>
+<form method="post" enctype="multipart/form-data"><div class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($i['id']) ?>">
+<h1><?= $i['id'] ? 'সম্পাদনা' : 'নতুন আপলোড' ?></h1>
+<div class="grid"><label>ধরন<?= sel('type', $TYPES, $i['type']) ?></label><label>উদ্যোগ (Initiative)<?= sel('initiative', $INITS, $i['initiative']) ?></label>
+<label>সাবস্পেশালিটি<?= sel('subspecialty', $SUBS, $i['subspecialty']) ?></label><label>তারিখ<input type="date" name="date" value="<?= h($i['date']) ?>"></label></div><br>
+<div class="grid"><label>শিরোনাম (বাংলা)<input name="title_bn" value="<?= h($i['title_bn']) ?>"></label><label>Title (English)<input name="title_en" value="<?= h($i['title_en']) ?>"></label></div><br>
+<label>বক্তা / অতিথি (যেমন: অধ্যাপক ডা. …)<input name="speaker" value="<?= h($i['speaker']) ?>"></label><br>
+<div class="grid"><label>বিবরণ (বাংলা)<textarea name="desc_bn"><?= h($i['desc_bn']) ?></textarea></label><label>Description (English)<textarea name="desc_en"><?= h($i['desc_en']) ?></textarea></label></div>
+</div><div class="box"><h2>ভিডিও / ফাইল</h2><p class="hint">যেকোনো একটি দিন: লিংক (YouTube, Facebook, TikTok, LinkedIn) <b>অথবা</b> সরাসরি ফাইল আপলোড। বড় ভিডিওর জন্য YouTube-এ আপলোড করে লিংক দেওয়াই সবচেয়ে দ্রুত ও সাশ্রয়ী।</p>
+<label>লিংক (https://…)<input name="url" type="url" value="<?= h($i['url']) ?>" placeholder="https://www.youtube.com/watch?v=…"></label><br>
+<div class="grid"><label>ফাইল আপলোড <span class="hint">ছবি JPG/PNG/WebP, ভিডিও MP4/WebM, PDF — সর্বোচ্চ <?= MAX_MB ?> MB</span><input type="file" name="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.pdf"></label>
+<label>থাম্বনেইল ছবি (ঐচ্ছিক)<input type="file" name="thumb" accept=".jpg,.jpeg,.png,.webp"></label></div>
+<?php if ($i['file']): ?><p class="row">বর্তমান ফাইল: <a href="../<?= h($i['file']) ?>" target="_blank"><?= h(basename($i['file'])) ?></a> <label class="chk"><input type="checkbox" name="remove_file" value="1"> ফাইলটি সরান</label></p><?php endif; ?>
+</div><div class="box"><div class="row" style="gap:22px">
+<label class="chk"><input type="checkbox" name="published" value="1" <?= $i['published'] ? 'checked' : '' ?>> ওয়েবসাইটে প্রকাশ করুন</label>
+<label class="chk"><input type="checkbox" name="featured" value="1" <?= $i['featured'] ? 'checked' : '' ?>> ★ ফিচার্ড (উপরে দেখাবে)</label>
+<label class="chk"><input type="checkbox" name="upcoming" value="1" <?= $i['upcoming'] ? 'checked' : '' ?>> আসন্ন পর্ব হিসেবে দেখান</label></div>
+<p class="hint">মনে রাখুন: রোগীর ছবি/ফুটেজ ও সাক্ষাৎকারের জন্য লিখিত সম্মতি নিয়েছেন কি না নিশ্চিত করুন। স্পনসরড কনটেন্ট হলে বিবরণে উল্লেখ করুন।</p>
+<div class="row"><button class="btn gold" name="action" value="save_item">সংরক্ষণ করুন</button><a class="btn" style="background:#6A7F84" href="index.php">বাতিল</a></div></div></form><?php }
+
+function view_adv(array $all): void {
+  $e = ['id' => '', 'name_bn' => '', 'name_en' => '', 'role_bn' => '', 'role_en' => '', 'group' => 'advisor', 'order' => 10, 'photo' => '', 'published' => true];
+  foreach ($all['advisors'] as $x) if ($x['id'] === ($_GET['id'] ?? '-')) $e = $x; ?>
+<form method="post" enctype="multipart/form-data" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($e['id']) ?>">
+<h1><?= $e['id'] ? 'প্রোফাইল সম্পাদনা' : 'নতুন উপদেষ্টা / টিম সদস্য' ?></h1>
+<div class="grid"><label>নাম (বাংলা)<input name="name_bn" value="<?= h($e['name_bn']) ?>"></label><label>Name (English)<input name="name_en" value="<?= h($e['name_en']) ?>"></label>
+<label>পদবি (বাংলা)<input name="role_bn" value="<?= h($e['role_bn']) ?>"></label><label>Designation (English)<input name="role_en" value="<?= h($e['role_en']) ?>"></label>
+<label>বিভাগ<?= sel('group', ['advisor' => 'ক্লিনিক্যাল উপদেষ্টা', 'team' => 'টিম'], $e['group']) ?></label><label>ক্রম (ছোট সংখ্যা আগে)<input type="number" name="order" value="<?= h($e['order']) ?>"></label>
+<label>ছবি (সম্মতিসহ)<input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp"></label></div><br>
+<div class="row"><label class="chk"><input type="checkbox" name="published" value="1" <?= $e['published'] ? 'checked' : '' ?>> যাচাইকৃত — ওয়েবসাইটে প্রকাশ করুন</label>
+<button class="btn gold" name="action" value="save_adv">সংরক্ষণ</button></div></form>
+<div class="box"><h2>তালিকা</h2><?php if (!$all['advisors']) echo '<p class="hint">এখনও কোনো প্রোফাইল নেই।</p>'; ?><table>
+<?php foreach ($all['advisors'] as $a): ?><tr><td><?php if ($a['photo']): ?><img class="thumb" style="width:44px;border-radius:50%" src="../<?= h($a['photo']) ?>" alt=""><?php endif; ?></td>
+<td><strong><?= h($a['name_bn'] ?: $a['name_en']) ?></strong><br><span class="hint"><?= h($a['role_bn'] ?: $a['role_en']) ?></span></td><td><?= $a['group'] === 'team' ? 'টিম' : 'উপদেষ্টা' ?></td>
+<td><?= $a['published'] ? '<span class="tag">প্রকাশিত</span>' : '<span class="tag draft">খসড়া</span>' ?></td>
+<td><div class="row"><a class="btn sm" href="?view=advisors&id=<?= h($a['id']) ?>">সম্পাদনা</a><form method="post" onsubmit="return confirm('মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($a['id']) ?>"><button class="btn sm red" name="action" value="delete_adv">মুছুন</button></form></div></td></tr><?php endforeach; ?></table></div><?php }
+
+function form_settings(array $s): void { $so = $s['social'] ?? []; ?>
+<form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><h1>সোশ্যাল মিডিয়া ও সেটিংস</h1>
+<div class="grid">
+<label>YouTube চ্যানেল লিংক<input name="youtube" type="url" value="<?= h($so['youtube'] ?? '') ?>" placeholder="https://www.youtube.com/@…"></label>
+<label>Facebook পেজ লিংক<input name="facebook" type="url" value="<?= h($so['facebook'] ?? '') ?>" placeholder="https://www.facebook.com/…"></label>
+<label>LinkedIn পেজ লিংক<input name="linkedin" type="url" value="<?= h($so['linkedin'] ?? '') ?>" placeholder="https://www.linkedin.com/company/…"></label>
+<label>TikTok লিংক<input name="tiktok" type="url" value="<?= h($so['tiktok'] ?? '') ?>" placeholder="https://www.tiktok.com/@…"></label>
+<label>WhatsApp নম্বর <span class="hint">দেশের কোডসহ, যেমন 8801XXXXXXXXX</span><input name="whatsapp" value="<?= h($s['whatsapp'] ?? '8801755619998') ?>" inputmode="numeric"></label>
+<label>WhatsApp-এর প্রথম বার্তা<input name="whatsappText" value="<?= h($s['whatsappText'] ?? 'আসসালামু আলাইকুম, OLB সম্পর্কে জানতে চাই।') ?>"></label>
+<label>যোগাযোগ ইমেইল<input name="email" type="email" value="<?= h($s['email'] ?? 'adminolb@gmail.com') ?>"></label>
+<label>পরিচিতিমূলক ভিডিও (YouTube লিংক)<input name="introVideo" type="url" value="<?= h($s['introVideo'] ?? '') ?>"></label></div><br>
+<button class="btn gold" name="action" value="save_settings">সংরক্ষণ করুন</button></form>
+<form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><h2>পাসওয়ার্ড পরিবর্তন</h2><div class="grid">
+<label>বর্তমান পাসওয়ার্ড<input name="old" type="password" autocomplete="current-password"></label><label>নতুন পাসওয়ার্ড<input name="pass" type="password" minlength="10" autocomplete="new-password"></label>
+<label>আবার নতুন পাসওয়ার্ড<input name="pass2" type="password" minlength="10" autocomplete="new-password"></label></div><br>
+<button class="btn" name="action" value="change_pass">পাসওয়ার্ড বদলান</button></form><?php }
