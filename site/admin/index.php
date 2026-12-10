@@ -79,6 +79,8 @@ $action = $_POST['action'] ?? '';
 if (!$auth) {
   if ($action === 'setup') {
     check_csrf();
+    $need = (string)getenv('OLB_SETUP_CODE');
+    if ($need !== '' && !hash_equals($need, trim((string)($_POST['code'] ?? '')))) { sleep(2); go('', 'সেটআপ কোডটি সঠিক নয়।'); }
     $u = str('user', 60); $p = (string)($_POST['pass'] ?? ''); $p2 = (string)($_POST['pass2'] ?? '');
     if ($u === '' || mb_strlen($p) < 10 || $p !== $p2) go('', 'ইউজারনেম দিন এবং কমপক্ষে ১০ অক্ষরের একই পাসওয়ার্ড দুবার লিখুন।');
     writej(AUTH_FILE, ['user' => $u, 'hash' => password_hash($p, PASSWORD_DEFAULT)]);
@@ -223,6 +225,7 @@ function nav(string $v): void {}
 function form_setup(): void { ?>
 <div class="box center"><h1>প্রথমবার সেটআপ</h1><p class="hint">অ্যাডমিন ইউজারনেম ও পাসওয়ার্ড তৈরি করুন। এটি একবারই দেখাবে।</p>
 <form method="post" class="grid" style="grid-template-columns:1fr"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
+<?php if (getenv('OLB_SETUP_CODE')): ?><label>সেটআপ কোড <span class="hint">(Claude আপনাকে যে কোড দিয়েছে)</span><input name="code" required autocomplete="off"></label><?php endif; ?>
 <label>ইউজারনেম<input name="user" required autocomplete="username"></label>
 <label>পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)<input name="pass" type="password" required minlength="10" autocomplete="new-password"></label>
 <label>আবার পাসওয়ার্ড<input name="pass2" type="password" required minlength="10" autocomplete="new-password"></label>

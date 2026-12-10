@@ -27,6 +27,8 @@ services:
     depends_on:
       fetch:
         condition: service_completed_successfully
+    environment:
+      OLB_SETUP_CODE: ${OLB_SETUP_CODE:-}
     ports:
       - "18096:80"
     volumes:
@@ -39,6 +41,7 @@ services:
         sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
         printf 'upload_max_filesize=200M\npost_max_size=210M\nmemory_limit=256M\nmax_execution_time=300\nexpose_php=Off\n' > /usr/local/etc/php/conf.d/olb.ini
         echo 'ServerTokens Prod' >> /etc/apache2/apache2.conf
+        echo "PassEnv OLB_SETUP_CODE" > /etc/apache2/conf-enabled/olb-env.conf
         exec apache2-foreground
 volumes:
   www:
