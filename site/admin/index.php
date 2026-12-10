@@ -264,6 +264,20 @@ try {
     check_csrf(); $tx = readj(TX_FILE, []); unset($tx[(string)($_POST['k'] ?? '')]); writej(TX_FILE, (object)$tx);
     go('?view=texts&g=' . (int)($_POST['g'] ?? 0), 'মূল লেখায় ফেরত নেওয়া হয়েছে।');
   }
+  if ($action === 'save_logo') {
+    check_csrf();
+    $cur = readj(SET_FILE, []); $g = $cur['logo'] ?? [];
+    if (!empty($_POST['reset_logo'])) { del_file($g['image'] ?? ''); del_file($g['favicon'] ?? ''); $g = []; }
+    else {
+      if (!empty($_POST['remove_image'])) { del_file($g['image'] ?? ''); $g['image'] = ''; }
+      if (!empty($_POST['remove_favicon'])) { del_file($g['favicon'] ?? ''); $g['favicon'] = ''; }
+      if ($p = save_upload('logo', ['image/png', 'image/jpeg', 'image/webp'])) { del_file($g['image'] ?? ''); $g['image'] = $p; }
+      if ($p = save_upload('favicon', ['image/png', 'image/jpeg', 'image/webp'])) { del_file($g['favicon'] ?? ''); $g['favicon'] = $p; }
+      $g['name'] = str('name', 40); $g['tagline'] = str('tagline', 80);
+      $g['showText'] = !empty($_POST['showText']); $g['plate'] = !empty($_POST['plate']);
+    }
+    writej(SET_FILE, array_merge($cur, ['logo' => $g])); go('?view=logo', 'লোগো সংরক্ষিত হয়েছে। ওয়েবসাইট রিফ্রেশ করে দেখুন।');
+  }
   if ($action === 'save_theme') {
     check_csrf();
     $ok = fn($c) => preg_match('/^#[0-9a-fA-F]{6}$/', (string)$c) ? strtoupper($c) : null;
@@ -331,6 +345,7 @@ page('ড্যাশবোর্ড', function () use ($view, $all, $settings) 
   elseif ($view === 'texts') view_texts();
   elseif ($view === 'slides') view_slides($all, $settings);
   elseif ($view === 'theme') view_theme($settings);
+  elseif ($view === 'logo') view_logo($settings);
   else view_list($all);
 });
 
@@ -364,7 +379,7 @@ th{font-size:14px;color:#4D6268}.tag{font-size:13px;padding:2px 9px;border-radiu
 <header><img src="../assets/olb-logo-horizontal-reverse.svg" alt="OLB"><strong>Admin</strong><?php if (!empty($_SESSION['ok'])): ?>
 <nav><a href="index.php" class="<?= ($_GET['view'] ?? 'list') === 'list' ? 'on' : '' ?>">কনটেন্ট</a><a href="?view=edit" class="<?= ($_GET['view'] ?? '') === 'edit' ? 'on' : '' ?>">+ নতুন আপলোড</a>
 <a href="?view=products" class="<?= ($_GET['view'] ?? '') === 'products' ? 'on' : '' ?>">প্রোডাক্ট</a><a href="?view=enquiries" class="<?= ($_GET['view'] ?? '') === 'enquiries' ? 'on' : '' ?>">ইনকোয়ারি<?php $nq = count(array_filter(readj(ENQ_FILE, []), fn($e) => ($e['status'] ?? 'new') === 'new')); if ($nq) echo ' <span class="tag" style="background:#C4A36A;color:#0E2A33">' . $nq . '</span>'; ?></a>
-<a href="?view=slides" class="<?= ($_GET['view'] ?? '') === 'slides' ? 'on' : '' ?>">স্লাইড / ব্যানার</a><a href="?view=theme" class="<?= ($_GET['view'] ?? '') === 'theme' ? 'on' : '' ?>">থিম কালার</a><a href="?view=texts" class="<?= ($_GET['view'] ?? '') === 'texts' ? 'on' : '' ?>">ওয়েবসাইটের লেখা</a><a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
+<a href="?view=slides" class="<?= ($_GET['view'] ?? '') === 'slides' ? 'on' : '' ?>">স্লাইড / ব্যানার</a><a href="?view=logo" class="<?= ($_GET['view'] ?? '') === 'logo' ? 'on' : '' ?>">লোগো</a><a href="?view=theme" class="<?= ($_GET['view'] ?? '') === 'theme' ? 'on' : '' ?>">থিম কালার</a><a href="?view=texts" class="<?= ($_GET['view'] ?? '') === 'texts' ? 'on' : '' ?>">ওয়েবসাইটের লেখা</a><a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
 <a href="../" target="_blank">ওয়েবসাইট দেখুন ↗</a><form method="post" style="margin:0"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><button name="action" value="logout">লগআউট</button></form></nav><?php endif; ?></header>
 <main><?php if (!empty($_SESSION['flash'])) { echo '<div class="flash">' . h($_SESSION['flash']) . '</div>'; unset($_SESSION['flash']); } $body(); ?></main>
 </body></html><?php }
@@ -538,6 +553,26 @@ function view_slides(array $all, array $s): void {
 <td><?php if ($x['image']): ?><img class="thumb" src="../<?= h($x['image']) ?>" alt=""><?php endif; ?></td><td><strong><?= h($x['title_bn'] ?: $x['title_en']) ?></strong><br><span class="hint">ক্রম <?= (int)$x['order'] ?> · <?= $x['layout'] === 'full' ? 'পূর্ণ ছবি' : 'ছবি পাশে' ?></span></td>
 <td><?= $x['published'] ? '<span class="tag">দেখাচ্ছে</span>' : '<span class="tag draft">খসড়া</span>' ?></td>
 <td><div class="row"><a class="btn sm" href="?view=slides&id=<?= h($x['id']) ?>">সম্পাদনা</a><form method="post" onsubmit="return confirm('ব্যানারটি মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($x['id']) ?>"><button class="btn sm red" name="action" value="delete_slide">মুছুন</button></form></div></td></tr><?php endforeach; ?></table></div><?php endif; ?>
+<?php }
+
+function view_logo(array $s): void {
+  $g = ($s['logo'] ?? []) + ['image' => '', 'favicon' => '', 'name' => '', 'tagline' => '', 'showText' => true, 'plate' => false]; ?>
+<form method="post" enctype="multipart/form-data" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><h1>লোগো ও ওয়েবসাইটের নাম</h1>
+<p class="hint">এখানে লোগো বদলালে হেডার ও ফুটার — দুই জায়গাতেই নতুন লোগো দেখাবে। স্বচ্ছ (transparent) ব্যাকগ্রাউন্ডের PNG সবচেয়ে ভালো দেখায়। হেডারের রং গাঢ়, তাই সাদা বা হালকা রঙের লোগো ভালো মানায়; গাঢ় রঙের লোগো হলে নিচের "সাদা ব্যাকগ্রাউন্ড" টিক দিন।</p>
+<h2>বর্তমান লোগো</h2>
+<div style="display:flex;align-items:center;gap:14px;background:#103C49;border-radius:12px;padding:14px 18px;margin-bottom:16px;width:max-content;max-width:100%">
+<?php if ($g['image']): ?><img src="../<?= h($g['image']) ?>" alt="" style="height:48px;max-width:240px;object-fit:contain;<?= $g['plate'] ? 'background:#fff;border-radius:10px;padding:4px 8px' : '' ?>"><?php else: ?><img src="../assets/favicon.svg" alt="" style="height:48px"><?php endif; ?>
+<?php if ($g['showText']): ?><span style="color:#fff"><b style="font:700 22px Lora,serif"><?= h($g['name'] ?: 'OLB') ?></b><br><small style="color:#9FD3D2;font-size:11px;letter-spacing:.06em"><?= h($g['tagline'] ?: 'OPHTHALMIC LEGACY BANGLADESH') ?></small></span><?php endif; ?></div>
+<div class="grid"><label>নতুন লোগো আপলোড <span class="hint">PNG/JPG/WebP — উচ্চতা কমপক্ষে ১০০ পিক্সেল</span><input type="file" name="logo" accept=".png,.jpg,.jpeg,.webp"></label>
+<label>ব্রাউজার ট্যাবের আইকন (favicon) <span class="hint">বর্গাকার PNG, যেমন ৫১২×৫১২</span><?php if ($g['favicon']): ?> <img src="../<?= h($g['favicon']) ?>" alt="" style="width:28px;height:28px;vertical-align:middle"><?php endif; ?><input type="file" name="favicon" accept=".png,.jpg,.jpeg,.webp"></label>
+<label>ওয়েবসাইটের নাম (লোগোর পাশে) <span class="hint">ফাঁকা রাখলে "OLB"</span><input name="name" value="<?= h($g['name']) ?>" placeholder="OLB"></label>
+<label>ট্যাগলাইন (হেডারে নামের নিচে) <span class="hint">ফুটারের বাংলা লাইনটি "ওয়েবসাইটের লেখা" থেকে বদলান</span><input name="tagline" value="<?= h($g['tagline']) ?>" placeholder="OPHTHALMIC LEGACY BANGLADESH"></label></div><br>
+<div class="row" style="gap:22px"><label class="chk"><input type="checkbox" name="showText" value="1" <?= $g['showText'] ? 'checked' : '' ?>> লোগোর পাশে নাম ও ট্যাগলাইন দেখান <span class="hint">(লোগোর ভেতরেই নাম লেখা থাকলে টিক তুলে দিন)</span></label>
+<label class="chk"><input type="checkbox" name="plate" value="1" <?= $g['plate'] ? 'checked' : '' ?>> লোগোর পেছনে সাদা ব্যাকগ্রাউন্ড</label>
+<?php if ($g['image']): ?><label class="chk"><input type="checkbox" name="remove_image" value="1"> আপলোড করা লোগো সরান</label><?php endif; ?>
+<?php if ($g['favicon']): ?><label class="chk"><input type="checkbox" name="remove_favicon" value="1"> আপলোড করা favicon সরান</label><?php endif; ?></div><br>
+<div class="row"><button class="btn gold" name="action" value="save_logo">লোগো সংরক্ষণ করুন</button>
+<button class="btn" style="background:#6A7F84" name="reset_logo" value="1" onclick="this.form.action.value='save_logo';return confirm('মূল OLB লোগোতে ফেরত যাবেন?')">মূল OLB লোগোতে ফেরত যান</button><input type="hidden" name="action" value="save_logo"></div></form>
 <?php }
 
 function view_theme(array $s): void {

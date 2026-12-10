@@ -74,7 +74,7 @@ p{margin:0 0 1em}a{color:var(--tealtx)}.wrap{max-width:1200px;margin:0 auto}
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--kp103c49) 96%,transparent);backdrop-filter:blur(8px);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:68px;padding:0 max(5vw,18px);max-width:none}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;--lid:#fff}
-.brand svg{width:46px;height:46px}.brand b{font:700 24px/1 "Lora",serif;letter-spacing:.04em}
+.brand svg{width:46px;height:46px}.brand img.blogo{height:48px;width:auto;max-width:240px;object-fit:contain;display:block}.brand img.blogo.plate{background:#fff;border-radius:10px;padding:4px 8px}.brand b{font:700 24px/1 "Lora",serif;letter-spacing:.04em}
 .brand small{display:block;font:500 12px/1.3 "Inter",sans-serif;color:var(--ks9fd3d2);letter-spacing:.06em}
 .nav{display:flex;gap:4px;margin-left:auto}.nav a{color:#E5F0F0;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:16px}
 .nav a:hover,.nav a.on{background:rgba(255,255,255,.1);color:#fff}
@@ -86,7 +86,7 @@ p{margin:0 0 1em}a{color:var(--tealtx)}.wrap{max-width:1200px;margin:0 auto}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home" aria-label="OLB home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>OLB</b><small>OPHTHALMIC LEGACY BANGLADESH</small></span></a>
+    <a class="brand" href="#home" aria-label="OLB home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>OLB</b><small data-brandtag>OPHTHALMIC LEGACY BANGLADESH</small></span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#about"><span lang="bn" data-t="t5426f39f">আমাদের কথা</span><span lang="en" data-t="t5426f39f">About</span></a>
       <a href="#activities"><span lang="bn" data-t="tf66043ca">কার্যক্রম</span><span lang="en" data-t="tf66043ca">Activities</span></a>
@@ -676,7 +676,7 @@ footer .brand small{display:block}
   html{scroll-padding-top:64px}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   .top .wrap{min-height:60px;gap:10px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-  .brand svg{width:40px;height:40px}.brand b{font-size:22px}
+  .brand svg{width:40px;height:40px}.brand img.blogo{height:40px;max-width:170px}.brand b{font-size:22px}
   .nav{top:60px!important;max-height:calc(100dvh - 60px - 66px)}
   .lang button{padding:9px 12px}
   .band{padding:52px 18px}
@@ -733,7 +733,7 @@ footer .brand small{display:block}
 <script>
 {
 /* Defaults — the live site reads data/settings.json and data/content.json, written by the admin panel (/admin). */
-let SET = { phone:"+880 1755-619998", menus:{}, builtin:{}, email:"adminolb@gmail.com", introVideo:"", social:{youtube:"",facebook:"",linkedin:"",tiktok:""}, whatsapp:"8801755619998", whatsappText:"আসসালামু আলাইকুম, OLB সম্পর্কে জানতে চাই।" };
+let SET = { logo:{}, phone:"+880 1755-619998", menus:{}, builtin:{}, email:"adminolb@gmail.com", introVideo:"", social:{youtube:"",facebook:"",linkedin:"",tiktok:""}, whatsapp:"8801755619998", whatsappText:"আসসালামু আলাইকুম, OLB সম্পর্কে জানতে চাই।" };
 let DATA = { items:[], advisors:[], products:[], slides:[] };
 
 const root = document.documentElement;
@@ -766,7 +766,22 @@ const SOC = {
   whatsapp:["WhatsApp", document.querySelector("#wa path").getAttribute("d").replace(/^/, '<path d="') + '"/>']
 };
 const waLink = () => SET.whatsapp ? `https://wa.me/${encodeURIComponent(SET.whatsapp)}?text=${encodeURIComponent(SET.whatsappText || "")}` : "";
+/* ---- logo & site name from the admin (settings.logo) ---- */
+function applyBrand() {
+  const g = SET.logo || {}, img = fileOk(g.image) && isImg(g.image) ? g.image : "";
+  document.querySelectorAll(".brand").forEach(a => {
+    const svg = a.querySelector("svg"); let im = a.querySelector("img.blogo");
+    if (img) { if (!im) { svg.insertAdjacentHTML("afterend", '<img class="blogo" alt="">'); im = a.querySelector("img.blogo"); }
+      im.src = img; im.alt = g.name || "OLB"; im.classList.toggle("plate", !!g.plate); svg.style.display = "none"; }
+    else { svg.style.display = ""; if (im) im.remove(); }
+    a.querySelector("span").hidden = g.showText === false;
+    if (g.name) a.querySelectorAll("b").forEach(b => b.textContent = g.name);
+  });
+  if (g.tagline) document.querySelectorAll("[data-brandtag]").forEach(x => x.textContent = g.tagline);
+  if (fileOk(g.favicon) && isImg(g.favicon)) document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l => { l.href = g.favicon; l.removeAttribute("type"); });
+}
 function renderSocial() {
+  applyBrand();
   const w = waLink();
   const links = { ...SET.social, whatsapp: waLink() };
   const html = Object.entries(SOC).map(([k,[name,path]]) => {
