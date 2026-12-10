@@ -19,6 +19,7 @@ const ALL_FILE = __DIR__ . '/content-all.json';     // everything incl. drafts (
 const PUB_FILE = ROOT . '/data/content.json';       // published only (read by the website)
 const SET_FILE = ROOT . '/data/settings.json';
 const UPLOAD_DIR = ROOT . '/uploads';
+const ENQ_FILE = __DIR__ . '/enquiries.json';       // product enquiries (protected)
 const MAX_MB = 200;                                 // also raise upload_max_filesize in hosting if needed
 
 $TYPES = ['video' => 'ভিডিও / Video', 'interview' => 'সাক্ষাৎকার / Interview', 'activity' => 'কার্যক্রম / Activity',
@@ -60,6 +61,18 @@ function save_upload(string $field, array $allowed): string {
   if (!move_uploaded_file($f['tmp_name'], "$dir/$name")) throw new RuntimeException('Could not store the file.');
   return "uploads/$sub/$name";
 }
+/** Save several uploaded images from one multiple-file field. */
+function save_uploads(string $field, array $allowed, int $max = 12): array {
+  if (empty($_FILES[$field]['name']) || !is_array($_FILES[$field]['name'])) return [];
+  $out = []; $n = count($_FILES[$field]['name']);
+  for ($k = 0; $k < $n && count($out) < $max; $k++) {
+    if ($_FILES[$field]['error'][$k] === UPLOAD_ERR_NO_FILE) continue;
+    $_FILES['__one'] = ['name' => $_FILES[$field]['name'][$k], 'type' => $_FILES[$field]['type'][$k], 'tmp_name' => $_FILES[$field]['tmp_name'][$k],
+                        'error' => $_FILES[$field]['error'][$k], 'size' => $_FILES[$field]['size'][$k]];
+    if ($r = save_upload('__one', $allowed)) $out[] = $r;
+  }
+  return $out;
+}
 function del_file(string $rel): void {
   if ($rel && str_starts_with($rel, 'uploads/') && !str_contains($rel, '..') && is_file(ROOT . '/' . $rel)) unlink(ROOT . '/' . $rel);
 }
@@ -69,7 +82,9 @@ function publish(array $all): void {
   usort($items, fn($a, $b) => strcmp($b['date'] ?? '', $a['date'] ?? ''));
   $adv = array_values(array_filter($all['advisors'], fn($a) => !empty($a['published'])));
   usort($adv, fn($a, $b) => ($a['order'] ?? 99) <=> ($b['order'] ?? 99));
-  writej(PUB_FILE, ['updated' => date('c'), 'items' => $items, 'advisors' => $adv]);
+  $prods = array_values(array_filter($all['products'] ?? [], fn($p) => !empty($p['published'])));
+  usort($prods, fn($a, $b) => (($b['featured'] ?? false) <=> ($a['featured'] ?? false)) ?: (($a['order'] ?? 99) <=> ($b['order'] ?? 99)));
+  writej(PUB_FILE, ['updated' => date('c'), 'items' => $items, 'advisors' => $adv, 'products' => $prods]);
 }
 
 $auth = readj(AUTH_FILE, []);
@@ -104,8 +119,8 @@ if (empty($_SESSION['ok'])) { page('লগইন', fn() => form_login()); exit; 
 if ($action === 'logout') { check_csrf(); session_destroy(); go(); }
 
 /* ---------- authenticated actions ---------- */
-$all = readj(ALL_FILE, ['items' => [], 'advisors' => []]);
-$all += ['items' => [], 'advisors' => []];
+$all = readj(ALL_FILE, ['items' => [], 'advisors' => [], 'products' => []]);
+$all += ['items' => [], 'advisors' => [], 'products' => []];
 $settings = readj(SET_FILE, []);
 
 try {
@@ -158,6 +173,40 @@ try {
     foreach ($all['advisors'] as $k => $a) if ($a['id'] === ($_POST['id'] ?? '')) { del_file($a['photo']); unset($all['advisors'][$k]); }
     $all['advisors'] = array_values($all['advisors']); publish($all); go('?view=advisors', 'মুছে ফেলা হয়েছে।');
   }
+  if ($action === 'save_prod') {
+    check_csrf();
+    $id = preg_replace('/[^a-z0-9]/', '', (string)($_POST['id'] ?? '')) ?: bin2hex(random_bytes(6));
+    $idx = array_search($id, array_column($all['products'], 'id'), true);
+    $old = $idx === false ? [] : $all['products'][$idx];
+    $imgs = $old['images'] ?? [];
+    $drop = array_map('strval', (array)($_POST['drop_img'] ?? []));
+    foreach ($imgs as $k => $im) if (in_array($im, $drop, true)) { del_file($im); unset($imgs[$k]); }
+    $imgs = array_values($imgs);
+    $cover = (string)($_POST['cover'] ?? '');
+    if ($cover !== '' && ($ci = array_search($cover, $imgs, true)) !== false) { array_splice($imgs, $ci, 1); array_unshift($imgs, $cover); }
+    $imgs = array_merge($imgs, save_uploads('images', ['image/jpeg', 'image/png', 'image/webp'], max(0, 12 - count($imgs))));
+    $pr = ['id' => $id, 'name_bn' => str('name_bn', 160), 'name_en' => str('name_en', 160), 'category' => str('category', 80),
+      'sku' => str('sku', 60), 'desc_bn' => str('desc_bn', 6000), 'desc_en' => str('desc_en', 6000), 'price' => str('price', 60),
+      'order' => (int)($_POST['order'] ?? 10), 'images' => $imgs, 'featured' => !empty($_POST['featured']), 'published' => !empty($_POST['published'])];
+    if ($pr['name_bn'] === '' && $pr['name_en'] === '') throw new RuntimeException('প্রোডাক্টের নাম দিন।');
+    if ($idx === false) $all['products'][] = $pr; else $all['products'][$idx] = $pr;
+    publish($all); go('?view=products', 'প্রোডাক্ট সংরক্ষিত হয়েছে: ' . ($pr['name_bn'] ?: $pr['name_en']));
+  }
+  if ($action === 'delete_prod') {
+    check_csrf();
+    foreach ($all['products'] as $k => $p) if ($p['id'] === ($_POST['id'] ?? '')) { foreach ($p['images'] ?? [] as $im) del_file($im); unset($all['products'][$k]); }
+    $all['products'] = array_values($all['products']); publish($all); go('?view=products', 'প্রোডাক্ট মুছে ফেলা হয়েছে।');
+  }
+  if ($action === 'enq_status' || $action === 'enq_delete') {
+    check_csrf();
+    $fp = fopen(ENQ_FILE, 'c+'); flock($fp, LOCK_EX);
+    $list = json_decode((string)stream_get_contents($fp), true) ?: [];
+    foreach ($list as $k => $e) if (($e['id'] ?? '') === ($_POST['id'] ?? '')) {
+      if ($action === 'enq_delete') unset($list[$k]); else $list[$k]['status'] = ($e['status'] ?? 'new') === 'done' ? 'new' : 'done';
+    }
+    ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode(array_values($list), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); flock($fp, LOCK_UN); fclose($fp);
+    go('?view=enquiries');
+  }
   if ($action === 'save_settings') {
     check_csrf();
     $settings = ['email' => filter_var(str('email', 120), FILTER_VALIDATE_EMAIL) ?: 'adminolb@gmail.com',
@@ -183,6 +232,8 @@ page('ড্যাশবোর্ড', function () use ($view, $all, $settings) 
   if ($view === 'edit') form_item($all);
   elseif ($view === 'advisors') view_adv($all);
   elseif ($view === 'settings') form_settings($settings);
+  elseif ($view === 'products') view_products($all);
+  elseif ($view === 'enquiries') view_enquiries();
   else view_list($all);
 });
 
@@ -215,6 +266,7 @@ th{font-size:14px;color:#4D6268}.tag{font-size:13px;padding:2px 9px;border-radiu
 </style></head><body>
 <header><img src="../assets/olb-logo-horizontal-reverse.svg" alt="OLB"><strong>Admin</strong><?php if (!empty($_SESSION['ok'])): ?>
 <nav><a href="index.php" class="<?= ($_GET['view'] ?? 'list') === 'list' ? 'on' : '' ?>">কনটেন্ট</a><a href="?view=edit" class="<?= ($_GET['view'] ?? '') === 'edit' ? 'on' : '' ?>">+ নতুন আপলোড</a>
+<a href="?view=products" class="<?= ($_GET['view'] ?? '') === 'products' ? 'on' : '' ?>">প্রোডাক্ট</a><a href="?view=enquiries" class="<?= ($_GET['view'] ?? '') === 'enquiries' ? 'on' : '' ?>">ইনকোয়ারি<?php $nq = count(array_filter(readj(ENQ_FILE, []), fn($e) => ($e['status'] ?? 'new') === 'new')); if ($nq) echo ' <span class="tag" style="background:#C4A36A;color:#0E2A33">' . $nq . '</span>'; ?></a>
 <a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
 <a href="../" target="_blank">ওয়েবসাইট দেখুন ↗</a><form method="post" style="margin:0"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><button name="action" value="logout">লগআউট</button></form></nav><?php endif; ?></header>
 <main><?php if (!empty($_SESSION['flash'])) { echo '<div class="flash">' . h($_SESSION['flash']) . '</div>'; unset($_SESSION['flash']); } $body(); ?></main>
@@ -293,6 +345,44 @@ function view_adv(array $all): void {
 <td><strong><?= h($a['name_bn'] ?: $a['name_en']) ?></strong><br><span class="hint"><?= h($a['role_bn'] ?: $a['role_en']) ?></span></td><td><?= $a['group'] === 'team' ? 'টিম' : 'উপদেষ্টা' ?></td>
 <td><?= $a['published'] ? '<span class="tag">প্রকাশিত</span>' : '<span class="tag draft">খসড়া</span>' ?></td>
 <td><div class="row"><a class="btn sm" href="?view=advisors&id=<?= h($a['id']) ?>">সম্পাদনা</a><form method="post" onsubmit="return confirm('মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($a['id']) ?>"><button class="btn sm red" name="action" value="delete_adv">মুছুন</button></form></div></td></tr><?php endforeach; ?></table></div><?php }
+
+function view_products(array $all): void {
+  $e = ['id' => '', 'name_bn' => '', 'name_en' => '', 'category' => '', 'sku' => '', 'desc_bn' => '', 'desc_en' => '', 'price' => '', 'order' => 10, 'images' => [], 'featured' => false, 'published' => true];
+  foreach ($all['products'] as $x) if ($x['id'] === ($_GET['id'] ?? '-')) $e = $x; ?>
+<form method="post" enctype="multipart/form-data"><div class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($e['id']) ?>">
+<h1><?= $e['id'] ? 'প্রোডাক্ট সম্পাদনা' : 'নতুন প্রোডাক্ট' ?></h1>
+<div class="grid"><label>প্রোডাক্টের নাম (বাংলা)<input name="name_bn" value="<?= h($e['name_bn']) ?>"></label><label>Product name (English)<input name="name_en" value="<?= h($e['name_en']) ?>"></label>
+<label>ক্যাটাগরি <span class="hint">যেমন: বই, যন্ত্রপাতি, কোর্স</span><input name="category" value="<?= h($e['category']) ?>"></label><label>কোড / SKU (ঐচ্ছিক)<input name="sku" value="<?= h($e['sku']) ?>"></label>
+<label>মূল্য <span class="hint">ফাঁকা রাখলে ওয়েবসাইটে "N/A" দেখাবে। যেমন: ৳ 2,500</span><input name="price" value="<?= h($e['price']) ?>" placeholder="N/A"></label><label>ক্রম (ছোট সংখ্যা আগে)<input type="number" name="order" value="<?= h($e['order']) ?>"></label></div><br>
+<div class="grid"><label>বিবরণ (বাংলা)<textarea name="desc_bn" style="min-height:140px"><?= h($e['desc_bn']) ?></textarea></label><label>Description (English)<textarea name="desc_en" style="min-height:140px"><?= h($e['desc_en']) ?></textarea></label></div></div>
+<div class="box"><h2>ছবি (একাধিক, সর্বোচ্চ ১২টি)</h2>
+<?php if ($e['images']): ?><div class="row" style="gap:14px;margin-bottom:14px"><?php foreach ($e['images'] as $n => $im): ?>
+<div style="border:1px solid var(--line);border-radius:10px;padding:8px;width:150px"><img src="../<?= h($im) ?>" alt="" style="width:100%;height:100px;object-fit:cover;border-radius:6px">
+<label class="chk"><input type="radio" name="cover" value="<?= h($im) ?>" <?= $n === 0 ? 'checked' : '' ?>> প্রধান ছবি</label>
+<label class="chk"><input type="checkbox" name="drop_img[]" value="<?= h($im) ?>"> মুছুন</label></div><?php endforeach; ?></div><?php endif; ?>
+<label>নতুন ছবি যোগ করুন <span class="hint">একসাথে কয়েকটি বেছে নিতে পারেন — JPG/PNG/WebP</span><input type="file" name="images[]" multiple accept=".jpg,.jpeg,.png,.webp"></label></div>
+<div class="box"><div class="row" style="gap:22px"><label class="chk"><input type="checkbox" name="published" value="1" <?= $e['published'] ? 'checked' : '' ?>> ওয়েবসাইটে প্রকাশ করুন</label>
+<label class="chk"><input type="checkbox" name="featured" value="1" <?= $e['featured'] ? 'checked' : '' ?>> ★ ফিচার্ড</label>
+<button class="btn gold" name="action" value="save_prod">সংরক্ষণ করুন</button><?php if ($e['id']): ?><a class="btn" style="background:#6A7F84" href="?view=products">নতুন প্রোডাক্ট</a><?php endif; ?></div></div></form>
+<div class="box"><h2>প্রোডাক্ট তালিকা (<?= count($all['products']) ?>)</h2><?php if (!$all['products']) echo '<p class="hint">এখনও কোনো প্রোডাক্ট নেই।</p>'; ?><table>
+<?php foreach ($all['products'] as $p): ?><tr><td><?php if (!empty($p['images'][0])): ?><img class="thumb" src="../<?= h($p['images'][0]) ?>" alt=""><?php endif; ?></td>
+<td><strong><?= h($p['name_bn'] ?: $p['name_en']) ?></strong><br><span class="hint"><?= h($p['category']) ?> · <?= count($p['images'] ?? []) ?> ছবি</span></td><td><?= h($p['price'] !== '' ? $p['price'] : 'N/A') ?></td>
+<td><?= $p['published'] ? '<span class="tag">প্রকাশিত</span>' : '<span class="tag draft">খসড়া</span>' ?></td>
+<td><div class="row"><a class="btn sm" href="?view=products&id=<?= h($p['id']) ?>">সম্পাদনা</a><form method="post" onsubmit="return confirm('প্রোডাক্টটি মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($p['id']) ?>"><button class="btn sm red" name="action" value="delete_prod">মুছুন</button></form></div></td></tr><?php endforeach; ?></table></div><?php }
+
+function view_enquiries(): void {
+  $list = readj(ENQ_FILE, []); usort($list, fn($a, $b) => strcmp($b['time'] ?? '', $a['time'] ?? ''));
+  $TY = ['info' => 'প্রোডাক্ট সম্পর্কে জানতে চান', 'price' => 'মূল্য জানতে চান', 'cart' => 'কার্টের কোটেশন / অর্ডার অনুরোধ']; ?>
+<div class="box"><h1>ইনকোয়ারি (<?= count($list) ?>)</h1><p class="hint">ওয়েবসাইট থেকে আসা প্রোডাক্ট ও মূল্যের প্রশ্ন এবং কার্টের অনুরোধ এখানে জমা হয়। ফোন নম্বরে চাপ দিলে WhatsApp খুলবে।</p>
+<?php if (!$list) echo '<p class="hint">এখনও কোনো ইনকোয়ারি আসেনি।</p>'; foreach ($list as $q): $wa = preg_replace('/\D/', '', $q['phone'] ?? ''); ?>
+<div style="border:1px solid var(--line);border-left:4px solid <?= ($q['status'] ?? 'new') === 'done' ? '#9DB3B7' : '#C4A36A' ?>;border-radius:12px;padding:16px;margin-top:14px">
+<div class="row" style="justify-content:space-between"><strong><?= h($TY[$q['type'] ?? ''] ?? '') ?></strong><span class="hint"><?= h(str_replace('T', ' ', substr($q['time'] ?? '', 0, 16))) ?></span></div>
+<p style="margin:8px 0"><?= h($q['name'] ?? '') ?> · <?php if ($wa): ?><a href="https://wa.me/<?= h($wa) ?>" target="_blank"><?= h($q['phone']) ?></a><?php endif; ?><?= !empty($q['email']) ? ' · <a href="mailto:' . h($q['email']) . '">' . h($q['email']) . '</a>' : '' ?></p>
+<ul style="margin:6px 0 8px;padding-left:20px"><?php foreach ($q['items'] ?? [] as $it): ?><li><?= h($it['name'] ?? '') ?> × <?= (int)($it['qty'] ?? 1) ?></li><?php endforeach; ?></ul>
+<?php if (!empty($q['message'])): ?><p style="white-space:pre-line;background:#F3F7F7;padding:10px;border-radius:8px;margin:0 0 10px"><?= h($q['message']) ?></p><?php endif; ?>
+<div class="row"><form method="post"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($q['id']) ?>"><button class="btn sm" name="action" value="enq_status"><?= ($q['status'] ?? 'new') === 'done' ? 'আবার নতুন করুন' : '✓ উত্তর দেওয়া হয়েছে' ?></button></form>
+<form method="post" onsubmit="return confirm('মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($q['id']) ?>"><button class="btn sm red" name="action" value="enq_delete">মুছুন</button></form></div></div>
+<?php endforeach; ?></div><?php }
 
 function form_settings(array $s): void { $so = $s['social'] ?? []; ?>
 <form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><h1>সোশ্যাল মিডিয়া ও সেটিংস</h1>
