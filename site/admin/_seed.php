@@ -22,6 +22,8 @@ $adv = array_values(array_filter($all['advisors'], fn($a) => !empty($a['publishe
 usort($adv, fn($a, $b) => ($a['order'] ?? 99) <=> ($b['order'] ?? 99));
 $prods = array_values(array_filter($all['products'], fn($p) => !empty($p['published'])));
 usort($prods, fn($a, $b) => (($b['featured'] ?? false) <=> ($a['featured'] ?? false)) ?: (($a['order'] ?? 99) <=> ($b['order'] ?? 99)));
-$w("$root/data/content.json", ['updated' => date('c'), 'items' => $items, 'advisors' => $adv, 'products' => $prods]);
+$slides = array_values(array_filter($all['slides'] ?? [], fn($x) => !empty($x['published'])));
+usort($slides, fn($a, $b) => ($a['order'] ?? 5) <=> ($b['order'] ?? 5));
+$w("$root/data/content.json", ['updated' => date('c'), 'items' => $items, 'advisors' => $adv, 'products' => $prods, 'slides' => $slides]);
 touch($marker); touch($markerA);
 echo "seed: added $n products, $na advisors\n";

@@ -22,6 +22,11 @@ const UPLOAD_DIR = ROOT . '/uploads';
 const ENQ_FILE = __DIR__ . '/enquiries.json';
 const TX_FILE = ROOT . '/data/texts.json';                 // website text overrides
 const TX_CAT = __DIR__ . '/_texts-catalog.json';            // every editable text (default bn/en)
+const THEME_CSS = ROOT . '/data/theme.css';
+const THEME_MAP = __DIR__ . '/_theme-map.json';
+const PRESETS = ['classic' => ['OLB ক্লাসিক (নেভি · টিল · সোনালি)', '#103C49', '#167B80', '#C4A36A'], 'royal' => ['রয়্যাল ব্লু', '#0F2C5C', '#1F6FB2', '#E0A526'],
+  'emerald' => ['এমারেল্ড সবুজ', '#0E3B2E', '#1E8A5C', '#D4A64A'], 'maroon' => ['মেরুন', '#4A1426', '#A8324E', '#D9B26A'], 'slate' => ['স্লেট ও কমলা', '#1F2937', '#0E7490', '#F59E0B'],
+  'plum' => ['বেগুনি', '#2E1A47', '#6D4BA8', '#E3B04B']];
 const MENUS = ['about' => 'আমাদের কথা', 'activities' => 'কার্যক্রম', 'media' => 'মিডিয়া', 'products' => 'প্রোডাক্ট', 'advisors' => 'উপদেষ্টা', 'episodes' => 'পর্বসমূহ', 'contact' => 'যোগাযোগ'];       // product enquiries (protected)
 const MAX_MB = 200;                                 // also raise upload_max_filesize in hosting if needed
 
@@ -79,6 +84,33 @@ function save_uploads(string $field, array $allowed, int $max = 12): array {
 function del_file(string $rel): void {
   if ($rel && str_starts_with($rel, 'uploads/') && !str_contains($rel, '..') && is_file(ROOT . '/' . $rel)) unlink(ROOT . '/' . $rel);
 }
+/* ---- theme colours: derive every shade from the three chosen base colours ---- */
+function hex2hsl(string $h): array {
+  $r = hexdec(substr($h, 1, 2)) / 255; $g = hexdec(substr($h, 3, 2)) / 255; $b = hexdec(substr($h, 5, 2)) / 255;
+  $mx = max($r, $g, $b); $mn = min($r, $g, $b); $l = ($mx + $mn) / 2; $d = $mx - $mn; $hh = 0; $ss = 0;
+  if ($d > 0) { $ss = $d / (1 - abs(2 * $l - 1));
+    if ($mx == $r) $hh = 60 * fmod(($g - $b) / $d, 6); elseif ($mx == $g) $hh = 60 * (($b - $r) / $d + 2); else $hh = 60 * (($r - $g) / $d + 4); }
+  return [fmod($hh + 360, 360), $ss, $l];
+}
+function hsl2hex(float $h, float $s, float $l): string {
+  $s = max(0, min(1, $s)); $l = max(0, min(1, $l)); $h = fmod($h + 360, 360);
+  $c = (1 - abs(2 * $l - 1)) * $s; $x = $c * (1 - abs(fmod($h / 60, 2) - 1)); $m = $l - $c / 2;
+  [$r, $g, $b] = $h < 60 ? [$c, $x, 0] : ($h < 120 ? [$x, $c, 0] : ($h < 180 ? [0, $c, $x] : ($h < 240 ? [0, $x, $c] : ($h < 300 ? [$x, 0, $c] : [$c, 0, $x]))));
+  return sprintf('#%02X%02X%02X', round(($r + $m) * 255), round(($g + $m) * 255), round(($b + $m) * 255));
+}
+function write_theme(array $base): void {
+  $map = readj(THEME_MAP, []); $css = [];
+  foreach (['p', 's', 'a'] as $f) {
+    [$h0, $s0, $l0] = hex2hsl($map['base'][$f]); [$h1, $s1, $l1] = hex2hsl($base[$f]);
+    foreach ($map['fam'][$f] as $shade) {
+      [$h, $sx, $l] = hex2hsl($shade);
+      $ns = $s0 > 0.01 ? $s1 * ($sx / $s0) : $sx;
+      $css[] = $map['var'][strtoupper($shade)] . ':' . ($shade === $map['base'][$f] ? strtoupper($base[$f]) : hsl2hex($h1 + ($h - $h0), $ns, $l1 + ($l - $l0)));
+    }
+  }
+  if (!is_dir(dirname(THEME_CSS))) mkdir(dirname(THEME_CSS), 0755, true);
+  file_put_contents(THEME_CSS, "/* OLB theme — written by the admin panel */\n:root{" . implode(';', $css) . "}\n", LOCK_EX);
+}
 function publish(array $all): void {
   writej(ALL_FILE, $all);
   $items = array_values(array_filter($all['items'], fn($i) => !empty($i['published'])));
@@ -87,7 +119,9 @@ function publish(array $all): void {
   usort($adv, fn($a, $b) => ($a['order'] ?? 99) <=> ($b['order'] ?? 99));
   $prods = array_values(array_filter($all['products'] ?? [], fn($p) => !empty($p['published'])));
   usort($prods, fn($a, $b) => (($b['featured'] ?? false) <=> ($a['featured'] ?? false)) ?: (($a['order'] ?? 99) <=> ($b['order'] ?? 99)));
-  writej(PUB_FILE, ['updated' => date('c'), 'items' => $items, 'advisors' => $adv, 'products' => $prods]);
+  $slides = array_values(array_filter($all['slides'] ?? [], fn($x) => !empty($x['published'])));
+  usort($slides, fn($a, $b) => ($a['order'] ?? 5) <=> ($b['order'] ?? 5));
+  writej(PUB_FILE, ['updated' => date('c'), 'items' => $items, 'advisors' => $adv, 'products' => $prods, 'slides' => $slides]);
 }
 
 $auth = readj(AUTH_FILE, []);
@@ -122,8 +156,8 @@ if (empty($_SESSION['ok'])) { page('লগইন', fn() => form_login()); exit; 
 if ($action === 'logout') { check_csrf(); session_destroy(); go(); }
 
 /* ---------- authenticated actions ---------- */
-$all = readj(ALL_FILE, ['items' => [], 'advisors' => [], 'products' => []]);
-$all += ['items' => [], 'advisors' => [], 'products' => []];
+$all = readj(ALL_FILE, ['items' => [], 'advisors' => [], 'products' => [], 'slides' => []]);
+$all += ['items' => [], 'advisors' => [], 'products' => [], 'slides' => []];
 $settings = readj(SET_FILE, []);
 
 try {
@@ -230,6 +264,42 @@ try {
     check_csrf(); $tx = readj(TX_FILE, []); unset($tx[(string)($_POST['k'] ?? '')]); writej(TX_FILE, (object)$tx);
     go('?view=texts&g=' . (int)($_POST['g'] ?? 0), 'মূল লেখায় ফেরত নেওয়া হয়েছে।');
   }
+  if ($action === 'save_theme') {
+    check_csrf();
+    $ok = fn($c) => preg_match('/^#[0-9a-fA-F]{6}$/', (string)$c) ? strtoupper($c) : null;
+    $pre = PRESETS[$_POST['preset'] ?? ''] ?? null;
+    $base = $pre && ($_POST['use'] ?? '') === 'preset' ? ['p' => $pre[1], 's' => $pre[2], 'a' => $pre[3]]
+          : ['p' => $ok($_POST['c_p'] ?? '') ?? '#103C49', 's' => $ok($_POST['c_s'] ?? '') ?? '#167B80', 'a' => $ok($_POST['c_a'] ?? '') ?? '#C4A36A'];
+    if ($base === ['p' => '#103C49', 's' => '#167B80', 'a' => '#C4A36A']) { @unlink(THEME_CSS); } else write_theme($base);
+    writej(SET_FILE, array_merge(readj(SET_FILE, []), ['theme' => $base]));
+    go('?view=theme', 'থিম কালার সংরক্ষিত হয়েছে। ওয়েবসাইট রিফ্রেশ করে দেখুন।');
+  }
+  if ($action === 'save_builtin') {
+    check_csrf(); $b = [];
+    foreach (['b1', 'b2', 'b3'] as $k) $b[$k] = ['show' => !empty($_POST["show_$k"]), 'order' => (int)($_POST["order_$k"] ?? 10)];
+    writej(SET_FILE, array_merge(readj(SET_FILE, []), ['builtin' => $b])); go('?view=slides', 'স্লাইডের ক্রম ও দেখানো সংরক্ষিত হয়েছে।');
+  }
+  if ($action === 'save_slide') {
+    check_csrf();
+    $id = preg_replace('/[^a-z0-9]/', '', (string)($_POST['id'] ?? '')) ?: bin2hex(random_bytes(6));
+    $idx = array_search($id, array_column($all['slides'], 'id'), true);
+    $old = $idx === false ? [] : $all['slides'][$idx];
+    $lnk = fn($k) => preg_match('~^(#[\w-]*|https://|tel:|mailto:)~i', $v = str($k, 300)) ? $v : '';
+    $x = ['id' => $id, 'layout' => ($_POST['layout'] ?? '') === 'full' ? 'full' : 'split', 'order' => (int)($_POST['order'] ?? 5),
+      'badge_bn' => str('badge_bn', 80), 'badge_en' => str('badge_en', 80), 'title_bn' => str('title_bn', 200), 'title_en' => str('title_en', 200),
+      'text_bn' => str('text_bn', 600), 'text_en' => str('text_en', 600), 'btn1_bn' => str('btn1_bn', 60), 'btn1_en' => str('btn1_en', 60), 'btn1_link' => $lnk('btn1_link'),
+      'btn2_bn' => str('btn2_bn', 60), 'btn2_en' => str('btn2_en', 60), 'btn2_link' => $lnk('btn2_link'), 'image' => $old['image'] ?? '', 'published' => !empty($_POST['published'])];
+    if ($x['title_bn'] === '' && $x['title_en'] === '') throw new RuntimeException('স্লাইডের শিরোনাম দিন।');
+    if (!empty($_POST['remove_image'])) { del_file($x['image']); $x['image'] = ''; }
+    if ($p = save_upload('image', ['image/jpeg', 'image/png', 'image/webp'])) { del_file($x['image']); $x['image'] = $p; }
+    if ($idx === false) $all['slides'][] = $x; else $all['slides'][$idx] = $x;
+    publish($all); go('?view=slides', 'ব্যানার সংরক্ষিত হয়েছে।');
+  }
+  if ($action === 'delete_slide') {
+    check_csrf();
+    foreach ($all['slides'] as $k => $x) if ($x['id'] === ($_POST['id'] ?? '')) { del_file($x['image']); unset($all['slides'][$k]); }
+    $all['slides'] = array_values($all['slides']); publish($all); go('?view=slides', 'ব্যানার মুছে ফেলা হয়েছে।');
+  }
   if ($action === 'save_settings') {
     check_csrf();
     $settings = ['email' => filter_var(str('email', 120), FILTER_VALIDATE_EMAIL) ?: 'adminolb@gmail.com',
@@ -239,7 +309,7 @@ try {
       'whatsapp' => preg_replace('/\D/', '', str('whatsapp', 20)),
       'whatsappText' => str('whatsappText', 200), 'phone' => str('phone', 40) ?: '+880 1755-619998',
       'menus' => array_map(fn($k) => !empty($_POST['menu_' . $k]), array_combine(array_keys(MENUS), array_keys(MENUS)))];
-    writej(SET_FILE, $settings); go('?view=settings', 'সেটিংস সংরক্ষিত হয়েছে।');
+    writej(SET_FILE, array_merge(readj(SET_FILE, []), $settings)); go('?view=settings', 'সেটিংস সংরক্ষিত হয়েছে।');
   }
   if ($action === 'change_pass') {
     check_csrf();
@@ -259,6 +329,8 @@ page('ড্যাশবোর্ড', function () use ($view, $all, $settings) 
   elseif ($view === 'products') view_products($all);
   elseif ($view === 'enquiries') view_enquiries();
   elseif ($view === 'texts') view_texts();
+  elseif ($view === 'slides') view_slides($all, $settings);
+  elseif ($view === 'theme') view_theme($settings);
   else view_list($all);
 });
 
@@ -292,7 +364,7 @@ th{font-size:14px;color:#4D6268}.tag{font-size:13px;padding:2px 9px;border-radiu
 <header><img src="../assets/olb-logo-horizontal-reverse.svg" alt="OLB"><strong>Admin</strong><?php if (!empty($_SESSION['ok'])): ?>
 <nav><a href="index.php" class="<?= ($_GET['view'] ?? 'list') === 'list' ? 'on' : '' ?>">কনটেন্ট</a><a href="?view=edit" class="<?= ($_GET['view'] ?? '') === 'edit' ? 'on' : '' ?>">+ নতুন আপলোড</a>
 <a href="?view=products" class="<?= ($_GET['view'] ?? '') === 'products' ? 'on' : '' ?>">প্রোডাক্ট</a><a href="?view=enquiries" class="<?= ($_GET['view'] ?? '') === 'enquiries' ? 'on' : '' ?>">ইনকোয়ারি<?php $nq = count(array_filter(readj(ENQ_FILE, []), fn($e) => ($e['status'] ?? 'new') === 'new')); if ($nq) echo ' <span class="tag" style="background:#C4A36A;color:#0E2A33">' . $nq . '</span>'; ?></a>
-<a href="?view=texts" class="<?= ($_GET['view'] ?? '') === 'texts' ? 'on' : '' ?>">ওয়েবসাইটের লেখা</a><a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
+<a href="?view=slides" class="<?= ($_GET['view'] ?? '') === 'slides' ? 'on' : '' ?>">স্লাইড / ব্যানার</a><a href="?view=theme" class="<?= ($_GET['view'] ?? '') === 'theme' ? 'on' : '' ?>">থিম কালার</a><a href="?view=texts" class="<?= ($_GET['view'] ?? '') === 'texts' ? 'on' : '' ?>">ওয়েবসাইটের লেখা</a><a href="?view=advisors" class="<?= ($_GET['view'] ?? '') === 'advisors' ? 'on' : '' ?>">উপদেষ্টা ও টিম</a><a href="?view=settings" class="<?= ($_GET['view'] ?? '') === 'settings' ? 'on' : '' ?>">সোশ্যাল ও সেটিংস</a>
 <a href="../" target="_blank">ওয়েবসাইট দেখুন ↗</a><form method="post" style="margin:0"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><button name="action" value="logout">লগআউট</button></form></nav><?php endif; ?></header>
 <main><?php if (!empty($_SESSION['flash'])) { echo '<div class="flash">' . h($_SESSION['flash']) . '</div>'; unset($_SESSION['flash']); } $body(); ?></main>
 </body></html><?php }
@@ -433,6 +505,59 @@ function view_texts(): void {
 <?php if ($o): ?><button class="btn sm" style="background:#6A7F84;margin-top:6px" form="rs-<?= h($k) ?>">মূল লেখায় ফেরত নিন</button><?php endif; ?></div>
 <?php endforeach; ?><br><button class="btn gold" name="action" value="save_texts">সংরক্ষণ করুন</button></form>
 <?php foreach ($cur as $k => $c): if (isset($tx[$k])): ?><form id="rs-<?= h($k) ?>" method="post" style="display:none"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="action" value="reset_text"><input type="hidden" name="k" value="<?= h($k) ?>"><input type="hidden" name="g" value="<?= $g ?>"></form><?php endif; endforeach; ?>
+<?php }
+
+function view_slides(array $all, array $s): void {
+  $B = $s['builtin'] ?? []; $BN = ['b1' => 'স্লাইড ১ — ব্র্যান্ড (চোখের লোগো)', 'b2' => 'স্লাইড ২ — ভিডিও (OLB TV)', 'b3' => 'স্লাইড ৩ — যুক্ত হোন (নেটওয়ার্ক)'];
+  $e = ['id' => '', 'layout' => 'split', 'order' => 5, 'badge_bn' => '', 'badge_en' => '', 'title_bn' => '', 'title_en' => '', 'text_bn' => '', 'text_en' => '',
+        'btn1_bn' => '', 'btn1_en' => '', 'btn1_link' => '', 'btn2_bn' => '', 'btn2_en' => '', 'btn2_link' => '', 'image' => '', 'published' => true];
+  foreach ($all['slides'] as $x) if ($x['id'] === ($_GET['id'] ?? '-')) $e = $x + $e; ?>
+<div class="box"><h1>হোম পেজের স্লাইড / ব্যানার</h1>
+<p class="hint">হোম পেজের স্লাইডারে কোন স্লাইড কোন ক্রমে দেখাবে তা এখান থেকে ঠিক করুন। ছোট সংখ্যা আগে দেখায়। নিচে নিজের ছবি দিয়ে যত খুশি নতুন ব্যানার যোগ করুন। তৈরি-করা ৩টি স্লাইডের লেখা বদলাতে "ওয়েবসাইটের লেখা" → "হোম: স্লাইড ও পরিচিতি" দেখুন।</p>
+<form method="post"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><table><tr><th>তৈরি-করা স্লাইড</th><th>দেখাবে</th><th>ক্রম</th></tr>
+<?php foreach ($BN as $k => $lbl): $c = $B[$k] ?? []; ?><tr><td><?= h($lbl) ?></td><td><input type="checkbox" name="show_<?= $k ?>" value="1" <?= ($c['show'] ?? true) ? 'checked' : '' ?> style="width:auto"></td>
+<td><input type="number" name="order_<?= $k ?>" value="<?= h($c['order'] ?? (int)substr($k, 1) * 10) ?>" style="width:90px"></td></tr><?php endforeach; ?>
+<?php foreach ($all['slides'] as $x): ?><tr><td><strong><?= h($x['title_bn'] ?: $x['title_en']) ?></strong> <span class="tag"><?= $x['layout'] === 'full' ? 'পূর্ণ ছবি' : 'ছবি পাশে' ?></span> <?= $x['published'] ? '' : '<span class="tag draft">খসড়া</span>' ?></td><td>—</td><td><?= (int)$x['order'] ?></td></tr><?php endforeach; ?></table><br>
+<button class="btn" name="action" value="save_builtin">ক্রম ও দেখানো সংরক্ষণ করুন</button></form></div>
+<form method="post" enctype="multipart/form-data"><div class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($e['id']) ?>">
+<h2><?= $e['id'] ? 'ব্যানার সম্পাদনা' : '+ নতুন কাস্টম ব্যানার' ?></h2>
+<div class="grid"><label>ডিজাইন<?= sel('layout', ['split' => 'ছবি পাশে (বাঁয়ে লেখা, ডানে ছবি)', 'full' => 'পূর্ণ ছবি (পুরো ব্যানার জুড়ে ছবি, উপরে লেখা)'], $e['layout']) ?></label>
+<label>ক্রম <span class="hint">তৈরি-করা স্লাইডগুলো ১০, ২০, ৩০ — প্রথমে দেখাতে ৫ দিন</span><input type="number" name="order" value="<?= h($e['order']) ?>"></label>
+<label>ছবি <span class="hint">পূর্ণ ছবি: ১৯২০×৮০০, পাশে: ১২০০×৯০০ — JPG/PNG/WebP</span><?php if ($e['image']): ?> <img src="../<?= h($e['image']) ?>" alt="" style="height:44px;border-radius:6px;vertical-align:middle"><?php endif; ?><input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></label></div>
+<?php if ($e['image']): ?><label class="chk"><input type="checkbox" name="remove_image" value="1"> ছবি সরান</label><?php endif; ?><br>
+<div class="grid"><label>ছোট লেবেল (বাংলা) <span class="hint">যেমন: নতুন</span><input name="badge_bn" value="<?= h($e['badge_bn']) ?>"></label><label>Badge (English)<input name="badge_en" value="<?= h($e['badge_en']) ?>"></label>
+<label>শিরোনাম (বাংলা) <span class="hint">**দুই তারার মাঝে** = সোনালি শব্দ</span><textarea name="title_bn" rows="2" style="min-height:0"><?= h($e['title_bn']) ?></textarea></label><label>Title (English)<textarea name="title_en" rows="2" style="min-height:0"><?= h($e['title_en']) ?></textarea></label>
+<label>বর্ণনা (বাংলা)<textarea name="text_bn" rows="3" style="min-height:0"><?= h($e['text_bn']) ?></textarea></label><label>Text (English)<textarea name="text_en" rows="3" style="min-height:0"><?= h($e['text_en']) ?></textarea></label>
+<label>প্রথম বাটন (বাংলা)<input name="btn1_bn" value="<?= h($e['btn1_bn']) ?>"></label><label>Button 1 (English)<input name="btn1_en" value="<?= h($e['btn1_en']) ?>"></label>
+<label>প্রথম বাটনের লিংক <span class="hint">যেমন: #products, #contact বা https://…</span><input name="btn1_link" value="<?= h($e['btn1_link']) ?>"></label><span></span>
+<label>দ্বিতীয় বাটন (বাংলা)<input name="btn2_bn" value="<?= h($e['btn2_bn']) ?>"></label><label>Button 2 (English)<input name="btn2_en" value="<?= h($e['btn2_en']) ?>"></label>
+<label>দ্বিতীয় বাটনের লিংক<input name="btn2_link" value="<?= h($e['btn2_link']) ?>"></label></div><br>
+<div class="row"><label class="chk"><input type="checkbox" name="published" value="1" <?= $e['published'] ? 'checked' : '' ?>> ওয়েবসাইটে দেখান</label>
+<button class="btn gold" name="action" value="save_slide">ব্যানার সংরক্ষণ করুন</button><?php if ($e['id']): ?><a class="btn" style="background:#6A7F84" href="?view=slides">নতুন ব্যানার</a><?php endif; ?></div></div></form>
+<?php if ($all['slides']): ?><div class="box"><h2>কাস্টম ব্যানার</h2><table><?php foreach ($all['slides'] as $x): ?><tr>
+<td><?php if ($x['image']): ?><img class="thumb" src="../<?= h($x['image']) ?>" alt=""><?php endif; ?></td><td><strong><?= h($x['title_bn'] ?: $x['title_en']) ?></strong><br><span class="hint">ক্রম <?= (int)$x['order'] ?> · <?= $x['layout'] === 'full' ? 'পূর্ণ ছবি' : 'ছবি পাশে' ?></span></td>
+<td><?= $x['published'] ? '<span class="tag">দেখাচ্ছে</span>' : '<span class="tag draft">খসড়া</span>' ?></td>
+<td><div class="row"><a class="btn sm" href="?view=slides&id=<?= h($x['id']) ?>">সম্পাদনা</a><form method="post" onsubmit="return confirm('ব্যানারটি মুছে ফেলবেন?')"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= h($x['id']) ?>"><button class="btn sm red" name="action" value="delete_slide">মুছুন</button></form></div></td></tr><?php endforeach; ?></table></div><?php endif; ?>
+<?php }
+
+function view_theme(array $s): void {
+  $t = $s['theme'] ?? ['p' => '#103C49', 's' => '#167B80', 'a' => '#C4A36A']; [, , $lp] = hex2hsl($t['p']); ?>
+<form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><h1>থিম কালার</h1>
+<p class="hint">পুরো ওয়েবসাইটের রং তিনটি মূল রং থেকে তৈরি হয় — এগুলো বদলালে হেডার, ব্যানার, বাটন, কার্ড, ফুটারসহ সব জায়গার হালকা-গাঢ় শেডও নিজে থেকে মিলিয়ে বদলে যায়।</p>
+<h2>১. তৈরি-করা থিম থেকে বেছে নিন</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<?php foreach (PRESETS as $k => [$lbl, $p, $sc, $a]): $on = strtoupper($t['p']) === $p && strtoupper($t['s']) === $sc && strtoupper($t['a']) === $a; ?>
+<label style="border:2px solid <?= $on ? '#C4A36A' : 'var(--line)' ?>;border-radius:12px;padding:12px;cursor:pointer;font-weight:500"><span class="row" style="gap:8px"><input type="radio" name="preset" value="<?= $k ?>" <?= $on ? 'checked' : '' ?> style="width:auto"> <?= h($lbl) ?></span>
+<span style="display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:8px"><i style="flex:3;background:<?= $p ?>"></i><i style="flex:2;background:<?= $sc ?>"></i><i style="flex:1;background:<?= $a ?>"></i></span></label><?php endforeach; ?></div><br>
+<button class="btn gold" name="use" value="preset" onclick="this.form.action.value='save_theme'">এই থিম প্রয়োগ করুন</button><input type="hidden" name="action" value="save_theme"></form>
+<form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="action" value="save_theme"><input type="hidden" name="use" value="custom">
+<h2>২. নিজের পছন্দের রং দিন</h2><div class="grid">
+<label>মূল রং (হেডার, ব্যানার, ফুটার) <span class="hint">গাঢ় রং ভালো দেখায়</span><input type="color" name="c_p" value="<?= h($t['p']) ?>" style="height:56px;padding:4px"></label>
+<label>দ্বিতীয় রং (বাটন, আইকন, লিংক)<input type="color" name="c_s" value="<?= h($t['s']) ?>" style="height:56px;padding:4px"></label>
+<label>হাইলাইট রং (সোনালি অংশ, মূল বাটন)<input type="color" name="c_a" value="<?= h($t['a']) ?>" style="height:56px;padding:4px"></label></div>
+<?php if ($lp > 0.4): ?><p class="flash">⚠ মূল রংটি বেশ হালকা — সাদা লেখা পড়তে কষ্ট হতে পারে। আরও গাঢ় রং বেছে নিন।</p><?php endif; ?><br>
+<div class="row"><button class="btn gold">রং সংরক্ষণ করুন</button></div></form>
+<form method="post" class="box"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="action" value="save_theme"><input type="hidden" name="use" value="preset"><input type="hidden" name="preset" value="classic">
+<p class="hint" style="margin:0 0 10px">লোগো ফাইল, ব্যানারের ছবি ও প্রোডাক্টের ছবির রং বদলাবে না — শুধু ওয়েবসাইটের ডিজাইনের রং বদলায়।</p><button class="btn" style="background:#6A7F84">মূল OLB রঙে ফেরত যান</button></form>
 <?php }
 
 function form_settings(array $s): void { $so = $s['social'] ?? []; ?>
